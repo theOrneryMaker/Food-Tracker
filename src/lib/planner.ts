@@ -296,3 +296,28 @@ export function batchesFor(recipe: Recipe, people: number): number {
   const exact = people / Math.max(1, recipe.servings)
   return Math.max(0.5, Math.ceil(exact * 2 - 1e-9) / 2)
 }
+
+/**
+ * Drops one day onto another: the two trade their meals and food profiles,
+ * planned or not. Prepped lunches stay on the weekdays chosen in the setup.
+ */
+export function moveDay(plan: WeekPlan, from: number, to: number): WeekPlan {
+  if (from === to) return plan
+  const movable = (d: DayPlan) => {
+    const meals = Object.fromEntries(Object.entries(d.meals).filter(([, slot]) => d.enabled && !slot?.prep)) as DayPlan['meals']
+    return { profiles: d.profiles, meals, planned: Object.keys(meals).length > 0 }
+  }
+  const take = (target: DayPlan, src: DayPlan): DayPlan => {
+    const c = movable(src)
+    const prep = target.enabled && target.meals.lunch?.prep ? target.meals.lunch : undefined
+    return {
+      enabled: c.planned || !!prep,
+      profiles: c.planned ? c.profiles : target.profiles,
+      meals: { ...c.meals, ...(prep ? { lunch: prep } : {}) },
+    }
+  }
+  const days = [...plan.days]
+  days[to] = take(plan.days[to], plan.days[from])
+  days[from] = take(plan.days[from], plan.days[to])
+  return { ...plan, days }
+}

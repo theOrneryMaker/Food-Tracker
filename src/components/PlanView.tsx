@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { PlanSettings, PlannableMeal, PrepKey, WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, PREP_KEYS, prepName } from '../types'
 import { RECIPES, getRecipe, profileLabel } from '../lib/recipes'
@@ -8,6 +8,7 @@ import {
   prepAdvice,
   prepDays,
   prepServings,
+  moveDay,
   rerollPrep,
   rerollSlot,
   setPrep,
@@ -51,6 +52,51 @@ export function PlanView({
   }
 
   const locked = !!plan?.locked
+
+  // Dragging a day by its handle: the card follows the finger; dropping it on another day trades the two.
+  const [drag, setDrag] = useState<{ from: number; dy: number; over: number | null } | null>(null)
+  const start = useRef({ y: 0, scroll: 0 })
+  const dayAt = (y: number, from: number) => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-day]')) {
+      const r = el.getBoundingClientRect()
+      const di = Number(el.dataset.day)
+      if (di !== from && y >= r.top && y <= r.bottom) return di
+    }
+    return null
+  }
+  const dragHandlers = (di: number) => ({
+    onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
+      e.currentTarget.setPointerCapture(e.pointerId)
+      start.current = { y: e.clientY, scroll: window.scrollY }
+      setDrag({ from: di, dy: 0, over: null })
+    },
+    onPointerMove: (e: PointerEvent<HTMLButtonElement>) => {
+      if (drag?.from !== di) return
+      if (e.clientY < 90) window.scrollBy(0, -12)
+      else if (e.clientY > window.innerHeight - 110) window.scrollBy(0, 12)
+      setDrag({ from: di, dy: e.clientY - start.current.y + window.scrollY - start.current.scroll, over: dayAt(e.clientY, di) })
+    },
+    onPointerUp: () => {
+      if (plan && drag?.from === di && drag.over !== null) setPlan(moveDay(plan, di, drag.over))
+      setDrag(null)
+    },
+    onPointerCancel: () => setDrag(null),
+    onKeyDown: (e: KeyboardEvent<HTMLButtonElement>) => {
+      const to = e.key === 'ArrowUp' ? di - 1 : e.key === 'ArrowDown' ? di + 1 : -1
+      if (plan && to >= 0 && to < 7) {
+        e.preventDefault()
+        setPlan(moveDay(plan, di, to))
+      }
+    },
+  })
+  const handle = (di: number) =>
+    !locked && (
+      <button type="button" className="drag-handle" aria-label={`Move ${DAY_NAMES[di]}: drag onto another day, or use the arrow keys`} {...dragHandlers(di)}>
+        ⠿
+      </button>
+    )
+  const dragStyle = (di: number) => (drag?.from === di ? { transform: `translateY(${drag.dy}px)` } : undefined)
+  const dragClass = (di: number) => (drag?.from === di ? ' dragging' : drag?.over === di ? ' drop-target' : '')
   const lockedMeals = plan
     ? plan.days.reduce((n, d) => n + (d.enabled ? Object.values(d.meals).filter((m) => m?.locked && !m.prep).length : 0), 0) +
       PREP_KEYS.filter((k) => plan.prep?.[k]?.locked && prepDays(plan.days, k).length).length
@@ -171,15 +217,29 @@ export function PlanView({
           </section>
         )
       })}
+      {!locked && <p className="muted small">Drag a day by ⠿ onto another day to trade them. Prepped lunches stay on their days.</p>}
       {plan.days.map((day, di) => {
-        if (!day.enabled) return null
-        const meals = PLANNABLE_MEALS.filter((m) => day.meals[m])
-        if (!meals.length) return null
+        const meals = day.enabled ? PLANNABLE_MEALS.filter((m) => day.meals[m]) : []
+        if (!meals.length)
+          return (
+            <section key={di} data-day={di} className={'card day empty-day' + dragClass(di)} style={dragStyle(di)}>
+              <header className="row-between">
+                <span className="day-title">
+                  {handle(di)}
+                  <h2>{DAY_NAMES[di]}</h2>
+                </span>
+                <span className="muted">Not planned</span>
+              </header>
+            </section>
+          )
         const dayKcal = meals.reduce((sum, m) => sum + (getRecipe(day.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0), 0)
         return (
-          <section key={di} className="card day">
+          <section key={di} data-day={di} className={'card day' + dragClass(di)} style={dragStyle(di)}>
             <header className="row-between">
-              <h2>{DAY_NAMES[di]}</h2>
+              <span className="day-title">
+                {handle(di)}
+                <h2>{DAY_NAMES[di]}</h2>
+              </span>
               <span className="muted">≈ {round(dayKcal)} kcal/person</span>
             </header>
             {day.profiles.length > 0 && (

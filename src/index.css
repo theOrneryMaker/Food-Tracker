@@ -249,3 +249,11 @@ input[type='search'], input[type='number'], .add-extra input {
 .keeps-line.bad { color: var(--warn); }
 .recipe-list .keeps-line { margin-top: 2px; }
 .meal-label small { display: inline-block; margin-left: 8px; color: var(--accent); font-size: 0.7rem; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+/* dragging days */
+.day-title { display: flex; align-items: center; gap: 6px; }
+.drag-handle { touch-action: none; cursor: grab; background: none; border: 0; color: var(--muted); font-size: 1.3rem; line-height: 1; padding: 6px 6px 6px 0; margin: -6px 0; }
+.card.day.dragging { position: relative; z-index: 5; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 1; transition: none; }
+.card.day.drop-target { outline: 3px dashed var(--accent); outline-offset: 2px; }
+.card.day.empty-day { padding: 10px 14px; opacity: 0.75; }
+.card.day.empty-day h2 { font-size: 1rem; }

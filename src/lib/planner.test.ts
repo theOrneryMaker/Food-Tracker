@@ -14,6 +14,7 @@ import {
   togglePrepLock,
   toggleSlotLock,
   usageOf,
+  moveDay,
 } from './planner'
 import { plannedBatches } from './grocery'
 import type { PlanSettings } from '../types'
@@ -225,5 +226,36 @@ describe('lunch prep', () => {
     expect(prepAdvice(r(4, true), [0, 1, 2, 3, 4])).toEqual({ status: 'freeze', fridge: [0, 1, 2, 3], freeze: [4] })
     expect(prepAdvice(r(3, false), [0, 2, 4]).status).toBe('bad')
     expect(prepAdvice(r(3, false), [2, 3, 4]).status).toBe('ok')
+  })
+})
+
+describe('moveDay', () => {
+  const week = () => {
+    const s = defaultSettings()
+    s.days = s.days.map((d, i) => ({ ...d, meals: ['lunch', 'dinner'], prep: i < 3 ? 'A' : null, enabled: i !== 4 }))
+    return generatePlan(RECIPES, s, seeded(12))
+  }
+
+  it('trades two days\' meals, keeping prepped lunches on their weekdays', () => {
+    const plan = week()
+    const moved = moveDay(plan, 0, 3) // Monday (prep lunch) <-> Thursday
+    expect(moved.days[3].meals.dinner).toBe(plan.days[0].meals.dinner)
+    expect(moved.days[0].meals.dinner).toBe(plan.days[3].meals.dinner)
+    expect(moved.days[0].meals.lunch).toBe(plan.days[0].meals.lunch) // prep stays Monday
+    expect(moved.days[3].meals.lunch).toBeUndefined() // Thursday's own lunch went to Monday's prep day: dropped
+    expect(moved.days[1]).toBe(plan.days[1])
+    expect(moveDay(moveDay(plan, 1, 5), 5, 1).days.map((d) => d.meals.dinner)).toEqual(plan.days.map((d) => d.meals.dinner))
+  })
+
+  it('moves a day onto a day that is not planned', () => {
+    const plan = week()
+    const moved = moveDay(plan, 6, 4) // Sunday -> Friday (unplanned)
+    expect(moved.days[4]).toMatchObject({ enabled: true, meals: plan.days[6].meals })
+    expect(moved.days[6].enabled).toBe(false)
+    expect(moved.days[6].meals).toEqual({})
+    // a prep day emptied by a move keeps its prepped lunch
+    const fromPrep = moveDay(plan, 1, 4)
+    expect(fromPrep.days[1]).toMatchObject({ enabled: true, meals: { lunch: plan.days[1].meals.lunch } })
+    expect(fromPrep.days[4].meals).toEqual({ dinner: plan.days[1].meals.dinner })
   })
 })
