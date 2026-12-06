@@ -58,7 +58,9 @@ KID = {"mississippi-pot-roast", "smoked-chuck-burnt-ends", "dinosaur-cornbread",
  "sheet-pan-lemon-chicken", "spaghetti-meat-sauce", "turkey-meatballs-marinara", "chicken-fajitas", "stuffed-peppers",
  "chicken-thighs-root-veg", "beef-broccoli-stir-fry", "salmon-roasted-broccoli", "black-bean-tacos", "turkey-chili",
  "hummus-veggie-plate", "apple-peanut-butter", "hard-boiled-eggs", "pb-energy-bites", "cottage-cheese-pineapple",
- "turkey-cheese-rollups", "edamame-sea-salt", "ham-mushroom-fried-rice"}
+ "turkey-cheese-rollups", "edamame-sea-salt", "ham-mushroom-fried-rice",
+ "classic-meatloaf", "ham-swiss-baked-penne", "slow-cooker-chicken-burrito-bowls", "pierogi-casserole",
+ "microwave-baked-potato", "cauliflower-mac-and-cheese", "honey-garlic-pork-chops", "takeout-chicken-fried-rice", "poor-mans-steak"}
 ALLERGEN_FLAGS = ["dairy", "egg", "gluten", "soy", "peanut", "tree_nut", "fish", "shellfish", "sesame"]
 ANIMAL = {"meat", "poultry", "fish", "shellfish", "pork"}
 

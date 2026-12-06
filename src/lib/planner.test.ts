@@ -166,10 +166,12 @@ describe('likes and dislikes', () => {
     const favorites = candidatesFor(RECIPES, 'dinner', []).slice(0, 3).map((r) => r.id)
     let fav = 0
     let plain = 0
-    for (let seed = 1; seed <= 400; seed++) {
-      const id = generatePlan(RECIPES, s, seeded(seed), null, { favorites }).days[0].meals.dinner!.recipeId!
+    const a = seeded(1)
+    const b = seeded(2)
+    for (let i = 0; i < 400; i++) {
+      const id = generatePlan(RECIPES, s, a, null, { favorites }).days[0].meals.dinner!.recipeId!
       if (favorites.includes(id)) fav++
-      plain += favorites.includes(generatePlan(RECIPES, s, seeded(seed)).days[0].meals.dinner!.recipeId!) ? 1 : 0
+      plain += favorites.includes(generatePlan(RECIPES, s, b).days[0].meals.dinner!.recipeId!) ? 1 : 0
     }
     expect(fav).toBeGreaterThan(plain * 2)
   })
