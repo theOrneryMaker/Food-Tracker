@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import type { WeekPlan } from '../types'
 import { getRecipe } from '../lib/recipes'
-import { buildGroceryList, groceryText, itemAmountText, plannedBatches, type ExtraItem } from '../lib/grocery'
+import { buildGroceryList, groceryText, itemAmountText, type ExtraItem } from '../lib/grocery'
+import { plannedRecipes } from '../lib/planner'
+import { prepName } from '../types'
 import { formatBatches } from '../lib/format'
 import { usePersistentState } from '../lib/storage'
 
@@ -18,7 +20,7 @@ export function GroceryView({ plan, goToPlan }: { plan: WeekPlan | null; goToPla
   const [status, setStatus] = useState('')
 
   const aisles = useMemo(() => (plan ? buildGroceryList(plan, getRecipe) : []), [plan])
-  const batches = useMemo(() => (plan ? [...plannedBatches(plan, getRecipe).values()] : []), [plan])
+  const cooks = useMemo(() => (plan ? plannedRecipes(plan, getRecipe) : []), [plan])
   // A new week starts with nothing checked; swapping single meals keeps checks.
   const have = plan && checks.planCreatedAt === plan.createdAt ? checks.have : {}
   const setHave = (key: string, value: boolean) =>
@@ -159,10 +161,15 @@ export function GroceryView({ plan, goToPlan }: { plan: WeekPlan | null; goToPla
       <section className="card no-print">
         <h2>Cooking this week</h2>
         <ul className="plain">
-          {batches.map(({ recipe, batches: b }) => (
-            <li key={recipe.id}>
+          {cooks.map(({ recipe, batches: b, servings, times, prep }) => (
+            <li key={`${recipe.id}:${prep ?? servings}`}>
+              {prep && `🥡 ${prepName(prep)}: `}
               {recipe.name}
-              <span className="muted"> · {formatBatches(b) || '1 batch'}</span>
+              <span className="muted">
+                {' '}
+                · {servings} servings, {formatBatches(b) || '1 batch'}
+                {times > 1 && `, ${times} times`}
+              </span>
             </li>
           ))}
         </ul>

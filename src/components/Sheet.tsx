@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 
 /** Full-height panel that slides over the app; closes with the back button or Escape. */
-export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Sheet({ title, onClose, children, action }: { title: string; onClose: () => void; children: ReactNode; action?: ReactNode }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -18,6 +18,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
           ‹ Back
         </button>
         <h2>{title}</h2>
+        {action}
       </header>
       <div className="sheet-body">{children}</div>
     </div>

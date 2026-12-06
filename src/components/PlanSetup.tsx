@@ -1,40 +1,85 @@
 import { useState } from 'react'
-import type { DaySettings, PlanSettings, PlannableMeal } from '../types'
-import { DAY_NAMES, PLANNABLE_MEALS } from '../types'
+import type { DaySettings, PlanSettings, PlannableMeal, PrepKey } from '../types'
+import { DAY_NAMES, PLANNABLE_MEALS, PREP_KEYS, prepName } from '../types'
 import { PROFILES, RECIPES, profileLabel } from '../lib/recipes'
-import { candidatesFor } from '../lib/planner'
+import { DEFAULT_PREP_PEOPLE, candidatesFor, prepCandidates, prepDays } from '../lib/planner'
 import { ChipGroup, toggle } from './Chips'
 
-const MEAL_OPTIONS = PLANNABLE_MEALS.map((m) => ({ id: m, label: m[0].toUpperCase() + m.slice(1) }))
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+const MEAL_OPTIONS = PLANNABLE_MEALS.map((m) => ({ id: m, label: cap(m) }))
 const PROFILE_OPTIONS = PROFILES.map((p) => ({ id: p.id, label: p.label }))
+const DAY_OPTIONS = DAY_NAMES.map((d, i) => ({ id: String(i), label: d.slice(0, 3) }))
 
-function summary(d: DaySettings): string {
+export function Stepper({ value, onChange, label, min = 1, max = 20 }: { value: number; onChange: (n: number) => void; label: string; min?: number; max?: number }) {
+  return (
+    <div className="stepper">
+      <button type="button" aria-label={`Fewer: ${label}`} onClick={() => onChange(Math.max(min, value - 1))}>
+        −
+      </button>
+      <output aria-label={label}>{value}</output>
+      <button type="button" aria-label={`More: ${label}`} onClick={() => onChange(Math.min(max, value + 1))}>
+        +
+      </button>
+    </div>
+  )
+}
+
+function summary(d: DaySettings, people: number): string {
   if (!d.enabled) return 'Not planning'
-  const meals = d.meals.length ? MEAL_OPTIONS.filter((m) => d.meals.includes(m.id)).map((m) => m.label).join(', ') : 'No meals'
+  const meals = MEAL_OPTIONS.filter((m) => d.meals.includes(m.id) || (m.id === 'lunch' && d.prep)).map((m) => {
+    if (m.id === 'lunch' && d.prep) return `Lunch (🥡 ${prepName(d.prep)})`
+    const n = d.servings?.[m.id]
+    return n && n !== people ? `${m.label} for ${n}` : m.label
+  })
   const profiles = d.profiles.length ? ` · ${d.profiles.map(profileLabel).join(', ')}` : ''
-  return meals + profiles
+  return (meals.length ? meals.join(', ') : 'No meals') + profiles
 }
 
 /** Warn when a day's profile mix leaves a meal with too few recipes to choose from. */
 function thinMeals(d: DaySettings): string[] {
   if (!d.enabled) return []
   return d.meals
+    .filter((m) => !(m === 'lunch' && d.prep))
     .map((m) => [m, candidatesFor(RECIPES, m, d.profiles).length] as const)
     .filter(([, n]) => n < 2)
     .map(([m, n]) => `${m}: ${n === 0 ? 'no recipes match' : 'only 1 recipe matches'}`)
 }
 
-function DayEditor({ day, onChange }: { day: DaySettings; onChange: (d: DaySettings) => void }) {
+function DayEditor({ day, people, onChange }: { day: DaySettings; people: number; onChange: (d: DaySettings) => void }) {
   const warnings = thinMeals(day)
+  const servingMeals = PLANNABLE_MEALS.filter((m) => day.meals.includes(m) && !(m === 'lunch' && day.prep))
   return (
     <div className="day-editor">
       <span className="field-label">Meals</span>
       <ChipGroup
         label="Meals"
         options={MEAL_OPTIONS}
-        selected={day.meals}
-        onToggle={(id) => onChange({ ...day, meals: toggle(day.meals, id as PlannableMeal) })}
+        selected={day.prep ? [...new Set([...day.meals, 'lunch' as const])] : day.meals}
+        onToggle={(id) => {
+          const meals = toggle(day.meals, id as PlannableMeal)
+          // turning lunch off on a prep day takes the day off the prep
+          if (id === 'lunch' && day.prep) onChange({ ...day, meals: meals.filter((m) => m !== 'lunch'), prep: null })
+          else onChange({ ...day, meals })
+        }}
       />
+      {day.prep && <p className="muted small">Lunch is 🥡 {prepName(day.prep)}. Change it under Lunch prep.</p>}
+      {servingMeals.length > 0 && (
+        <>
+          <span className="field-label">Servings</span>
+          <div className="servings-grid">
+            {servingMeals.map((m) => (
+              <div key={m} className="row-between">
+                <span>{cap(m)}</span>
+                <Stepper
+                  label={`${m} servings`}
+                  value={day.servings?.[m] ?? people}
+                  onChange={(n) => onChange({ ...day, servings: { ...day.servings, [m]: n } })}
+                />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
       <span className="field-label">Food profile</span>
       <ChipGroup
         label="Food profile"
@@ -51,6 +96,48 @@ function DayEditor({ day, onChange }: { day: DaySettings; onChange: (d: DaySetti
   )
 }
 
+/** Bulk lunches: who eats them and which days each prep covers. */
+function PrepEditor({ settings, onChange }: { settings: PlanSettings; onChange: (s: PlanSettings) => void }) {
+  const people = settings.prepPeople ?? DEFAULT_PREP_PEOPLE
+  const setDay = (key: PrepKey, di: number) => {
+    const on = settings.days[di].prep === key && settings.days[di].enabled
+    onChange({
+      ...settings,
+      days: settings.days.map((d, i) => {
+        if (i !== di) return d
+        if (on) return { ...d, prep: null, meals: d.meals.filter((m) => m !== 'lunch') }
+        return { ...d, enabled: true, prep: key, meals: d.meals.includes('lunch') ? d.meals : [...d.meals, 'lunch'] }
+      }),
+    })
+  }
+  const anyPrep = PREP_KEYS.some((k) => prepDays(settings.days, k).length > 0)
+  return (
+    <div className="card prep-setup">
+      <h2>🥡 Lunch prep</h2>
+      <p className="muted small">Cook lunch once and pack it for several days. Pick the days each prep covers.</p>
+      <div className="row-between">
+        <label>People eating prepped lunch</label>
+        <Stepper label="People eating prepped lunch" value={people} onChange={(n) => onChange({ ...settings, prepPeople: n })} />
+      </div>
+      {PREP_KEYS.map((key) => {
+        const days = prepDays(settings.days, key)
+        const profiles = [...new Set(days.flatMap((i) => settings.days[i].profiles))]
+        const n = days.length ? prepCandidates(RECIPES, profiles).length : null
+        return (
+          <div key={key}>
+            <span className="field-label">
+              {prepName(key)} days{days.length > 0 && ` · ${people * days.length} servings`}
+            </span>
+            <ChipGroup label={`${prepName(key)} days`} options={DAY_OPTIONS} selected={days.map(String)} onToggle={(id) => setDay(key, Number(id))} />
+            {n === 0 && <p className="warn">No lunch recipes match the food profiles on these days.</p>}
+          </div>
+        )
+      })}
+      {!anyPrep && <p className="muted small">No prep this week. Lunches are planned day by day.</p>}
+    </div>
+  )
+}
+
 export function PlanSetup({
   settings,
   onChange,
@@ -63,24 +150,25 @@ export function PlanSetup({
   const [open, setOpen] = useState<number | 'all' | null>(null)
   const setDay = (i: number, d: DaySettings) =>
     onChange({ ...settings, days: settings.days.map((x, j) => (j === i ? d : x)) })
-  // "Every day" edits start from Monday's choices and copy to all planned days.
+  // "Every day" edits start from the first planned day's choices and copy to all planned days.
   const template = settings.days.find((d) => d.enabled) ?? settings.days[0]
-  const anything = settings.days.some((d) => d.enabled && d.meals.length > 0)
+  const anything = settings.days.some((d) => d.enabled && (d.meals.length > 0 || d.prep))
 
   return (
     <section className="setup">
       <div className="card row-between">
-        <label htmlFor="people">People eating</label>
-        <div className="stepper">
-          <button type="button" aria-label="Fewer people" onClick={() => onChange({ ...settings, people: Math.max(1, settings.people - 1) })}>
-            −
-          </button>
-          <output id="people">{settings.people}</output>
-          <button type="button" aria-label="More people" onClick={() => onChange({ ...settings, people: Math.min(20, settings.people + 1) })}>
-            +
-          </button>
-        </div>
+        <label>
+          Servings per meal
+          <small className="muted block">Change any meal on a day below</small>
+        </label>
+        <Stepper
+          label="Servings per meal"
+          value={settings.people}
+          onChange={(n) => onChange({ ...settings, people: n })}
+        />
       </div>
+
+      <PrepEditor settings={settings} onChange={onChange} />
 
       <div className="card">
         <button type="button" className="day-head" aria-expanded={open === 'all'} onClick={() => setOpen(open === 'all' ? null : 'all')}>
@@ -89,9 +177,15 @@ export function PlanSetup({
         </button>
         {open === 'all' && (
           <DayEditor
-            day={template}
+            day={{ ...template, prep: null }}
+            people={settings.people}
             onChange={(d) =>
-              onChange({ ...settings, days: settings.days.map((x) => (x.enabled ? { ...x, meals: d.meals, profiles: d.profiles } : x)) })
+              onChange({
+                ...settings,
+                days: settings.days.map((x) =>
+                  x.enabled ? { ...x, meals: x.prep && !d.meals.includes('lunch') ? [...d.meals, 'lunch'] : d.meals, profiles: d.profiles, servings: d.servings } : x,
+                ),
+              })
             }
           />
         )}
@@ -102,14 +196,14 @@ export function PlanSetup({
           <div className="row-between">
             <button type="button" className="day-head" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
               <strong>{DAY_NAMES[i]}</strong>
-              <span className="muted">{summary(day)}</span>
+              <span className="muted">{summary(day, settings.people)}</span>
             </button>
             <label className="switch">
               <input type="checkbox" checked={day.enabled} onChange={(e) => setDay(i, { ...day, enabled: e.target.checked })} />
               <span className="sr-only">Plan {DAY_NAMES[i]}</span>
             </label>
           </div>
-          {open === i && day.enabled && <DayEditor day={day} onChange={(d) => setDay(i, d)} />}
+          {open === i && day.enabled && <DayEditor day={day} people={settings.people} onChange={(d) => setDay(i, d)} />}
           {open !== i && thinMeals(day).length > 0 && <p className="warn">{thinMeals(day).join('; ')}</p>}
         </div>
       ))}
