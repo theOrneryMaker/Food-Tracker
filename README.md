@@ -31,11 +31,16 @@ npm run build    # production build in dist/
 
 Stack: Vite, React, TypeScript, vite-plugin-pwa.
 
-## Hosting (Cloudflare Pages)
+## Hosting (Cloudflare Workers, static assets)
 
-1. Sign in at dash.cloudflare.com (a free account works).
-2. Go to **Workers & Pages → Create → Pages → Connect to Git**, and give Cloudflare access to `food-tracker`.
-3. Build settings: framework preset **React (Vite)**, build command `npm run build`, output directory `dist`.
-4. Save and deploy. Every merge to `main` redeploys automatically, and each pull request gets its own preview link.
+The site is a static build served by Cloudflare Workers Builds; `wrangler.jsonc` tells Cloudflare to serve `dist/` as a single-page app.
+
+In the Cloudflare dashboard, under the `food-tracker` Worker's **Settings → Build**:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (the default)
+- Production branch: `main`
+
+Every merge to `main` redeploys automatically. The Worker name in the dashboard must match `name` in `wrangler.jsonc`.
 
 To install on a phone, open the site, then use **Share → Add to Home Screen** (iPhone) or **⋮ → Install app** (Android).
