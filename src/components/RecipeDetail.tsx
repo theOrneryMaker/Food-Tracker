@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { Macros, Recipe } from '../types'
 import { NUTRITION_SOURCE, profileLabel } from '../lib/recipes'
-import { formatAmount, round } from '../lib/format'
+import { formatAmount, round, storageText } from '../lib/format'
+import { useFavorites } from '../lib/favorites'
 
 const ALLERGEN_LABELS: Record<string, string> = {
   tree_nut: 'tree nuts',
@@ -35,8 +36,12 @@ export function RecipeDetail({ recipe }: { recipe: Recipe }) {
   const g = parseFloat(grams)
   const per100 = recipe.nutrition.per100g
   const time = recipe.prepMinutes + recipe.cookMinutes
+  const { isDisliked } = useFavorites()
   return (
     <article className="recipe-detail">
+      {isDisliked(recipe.id) && (
+        <p className="kept-out">👎 Kept out of the random rotation. You can still pick it by hand. Tap 👎 again to put it back.</p>
+      )}
       {recipe.description && <p className="lead">{recipe.description}</p>}
       <p className="meta">
         {recipe.cuisine} · {time} min ({recipe.prepMinutes} prep, {recipe.cookMinutes} cook) · serves {recipe.servings}
@@ -52,6 +57,10 @@ export function RecipeDetail({ recipe }: { recipe: Recipe }) {
       {recipe.allergens.length > 0 && (
         <p className="allergens">Contains: {recipe.allergens.map((a) => ALLERGEN_LABELS[a] ?? a).join(', ')}</p>
       )}
+      <p className="keeps">
+        🥡 {storageText(recipe)}
+        {recipe.storage.tip && <span className="muted"> {recipe.storage.tip}</span>}
+      </p>
 
       <h3>Calories</h3>
       <table className="macros">

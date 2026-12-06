@@ -44,3 +44,20 @@ export function formatBatches(b: number): string {
   if (b === 0.5) return 'half batch'
   return `${formatQuantity(b)} batches`
 }
+
+/** "Keeps 4 days in the fridge · freezes well" */
+export function storageText(r: { storage: { fridgeDays: number; freezes: boolean } }): string {
+  const { fridgeDays: d, freezes } = r.storage
+  const fridge = d === 0 ? 'Best made fresh' : d >= 30 ? 'Keeps for weeks' : `Keeps ${d} ${d === 1 ? 'day' : 'days'} in the fridge`
+  return `${fridge} · ${freezes ? 'freezes well' : 'don’t freeze'}`
+}
+
+const SHORT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+/** "Mon–Wed", "Mon, Wed, Fri" */
+export function dayRange(days: number[]): string {
+  if (!days.length) return ''
+  const consecutive = days.every((d, i) => i === 0 || d === days[i - 1] + 1)
+  if (consecutive && days.length > 2) return `${SHORT_DAYS[days[0]]}–${SHORT_DAYS[days[days.length - 1]]}`
+  return days.map((d) => SHORT_DAYS[d]).join(', ')
+}

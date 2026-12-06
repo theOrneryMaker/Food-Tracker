@@ -10,6 +10,13 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Food Tracker</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('food-tracker:v1:theme')) || 'light'
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,5 +1,5 @@
 import type { Recipe, WeekPlan } from '../types'
-import { batchesFor } from './planner'
+import { plannedRecipes } from './planner'
 import { formatAmount } from './format'
 
 export const AISLE_ORDER = [
@@ -35,17 +35,11 @@ export interface GroceryAisle {
   items: GroceryItem[]
 }
 
-/** Recipe ids in the plan with how many batches of each to make in total. */
+/** Recipes in the plan with how many batches of each to make in total this week. */
 export function plannedBatches(plan: WeekPlan, getRecipe: (id: string) => Recipe | undefined) {
   const out = new Map<string, { recipe: Recipe; batches: number }>()
-  for (const day of plan.days) {
-    if (!day.enabled) continue
-    for (const slot of Object.values(day.meals)) {
-      const recipe = slot?.recipeId ? getRecipe(slot.recipeId) : undefined
-      if (!recipe) continue
-      const prev = out.get(recipe.id)
-      out.set(recipe.id, { recipe, batches: (prev?.batches ?? 0) + batchesFor(recipe, plan.people) })
-    }
+  for (const { recipe, batches, times } of plannedRecipes(plan, getRecipe)) {
+    out.set(recipe.id, { recipe, batches: (out.get(recipe.id)?.batches ?? 0) + batches * times })
   }
   return out
 }
