@@ -1,0 +1,114 @@
+import { useState } from 'react'
+import type { Macros, Recipe } from '../types'
+import { NUTRITION_SOURCE, profileLabel } from '../lib/recipes'
+import { formatAmount, round } from '../lib/format'
+
+const ALLERGEN_LABELS: Record<string, string> = {
+  tree_nut: 'tree nuts',
+  peanut: 'peanuts',
+  shellfish: 'shellfish',
+  fish: 'fish',
+  gluten: 'gluten',
+  soy: 'soy',
+  sesame: 'sesame',
+  dairy: 'dairy',
+  egg: 'egg',
+}
+
+function MacroRow({ label, m, sub }: { label: string; m: Macros; sub?: string }) {
+  return (
+    <tr>
+      <th scope="row">
+        {label}
+        {sub && <small>{sub}</small>}
+      </th>
+      <td className="kcal">{round(m.kcal)}</td>
+      <td>{round(m.protein)}</td>
+      <td>{round(m.carbs)}</td>
+      <td>{round(m.fat)}</td>
+    </tr>
+  )
+}
+
+export function RecipeDetail({ recipe }: { recipe: Recipe }) {
+  const [grams, setGrams] = useState('')
+  const g = parseFloat(grams)
+  const per100 = recipe.nutrition.per100g
+  const time = recipe.prepMinutes + recipe.cookMinutes
+  return (
+    <article className="recipe-detail">
+      {recipe.description && <p className="lead">{recipe.description}</p>}
+      <p className="meta">
+        {recipe.cuisine} · {time} min ({recipe.prepMinutes} prep, {recipe.cookMinutes} cook) · serves {recipe.servings}
+        {recipe.servingNote && ` (${recipe.servingNote})`}
+      </p>
+      <div className="tags">
+        {recipe.profiles.map((p) => (
+          <span key={p} className="tag">
+            {profileLabel(p)}
+          </span>
+        ))}
+      </div>
+      {recipe.allergens.length > 0 && (
+        <p className="allergens">Contains: {recipe.allergens.map((a) => ALLERGEN_LABELS[a] ?? a).join(', ')}</p>
+      )}
+
+      <h3>Calories</h3>
+      <table className="macros">
+        <thead>
+          <tr>
+            <th />
+            <th>kcal</th>
+            <th>Protein g</th>
+            <th>Carbs g</th>
+            <th>Fat g</th>
+          </tr>
+        </thead>
+        <tbody>
+          <MacroRow label="Per serving" m={recipe.nutrition.perServing} sub={`about ${recipe.servingWeightG} g`} />
+          <MacroRow label="Whole recipe" m={recipe.nutrition.total} sub={`about ${recipe.totalWeightG} g`} />
+          <MacroRow label="Per 100 g" m={per100} />
+        </tbody>
+      </table>
+      <label className="weigh">
+        Weighed portion
+        <span>
+          <input
+            type="number"
+            inputMode="decimal"
+            min="0"
+            placeholder="grams"
+            value={grams}
+            onChange={(e) => setGrams(e.target.value)}
+          />
+          <output>{g > 0 ? `${round((per100.kcal * g) / 100)} kcal` : ''}</output>
+        </span>
+      </label>
+      {recipe.weightIsEstimate && (
+        <p className="fine">
+          Weights are estimates. For accurate per-gram numbers, weigh the finished dish. Source: {NUTRITION_SOURCE.name}.
+        </p>
+      )}
+
+      <h3>Ingredients</h3>
+      <ul className="ingredients">
+        {recipe.ingredients.map((i, idx) => (
+          <li key={idx}>
+            <span className="amt">{i.displayQuantity ? `${i.displayQuantity} ${i.unit === 'each' ? '' : i.unit}` : formatAmount(i.quantity, i.unit)}</span>{' '}
+            {i.name}
+            {i.note && <span className="note">, {i.note}</span>}
+            {i.optional && <span className="note"> (optional)</span>}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Steps</h3>
+      <ol className="steps">
+        {recipe.steps.map((s, idx) => (
+          <li key={idx}>{s}</li>
+        ))}
+      </ol>
+      {recipe.notes && <p className="fine">Note: {recipe.notes}</p>}
+    </article>
+  )
+}
