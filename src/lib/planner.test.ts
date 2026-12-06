@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { RECIPES, getRecipe } from './recipes'
-import { batchesFor, candidatesFor, defaultSettings, generatePlan, rerollSlot, usageOf } from './planner'
+import { batchesFor, candidatesFor, defaultSettings, generatePlan, plannedRecipes, rerollSlot, setSlot, toggleSlotLock, usageOf } from './planner'
 import type { PlanSettings } from '../types'
 
 function seeded(seed: number) {
@@ -69,5 +69,38 @@ describe('batchesFor', () => {
     expect(batchesFor(r(6), 4)).toBe(1)
     expect(batchesFor(r(2), 5)).toBe(2.5)
     expect(batchesFor(r(12), 1)).toBe(0.5)
+  })
+})
+
+describe('locking', () => {
+  it('keeps locked meals when the week is regenerated', () => {
+    const s = defaultSettings()
+    const first = generatePlan(RECIPES, s, seeded(11))
+    const keep = first.days[3].meals.dinner!.recipeId
+    const withLock = toggleSlotLock(first, 3, 'dinner')
+    for (let seed = 1; seed < 20; seed++) {
+      const next = generatePlan(RECIPES, s, seeded(seed), withLock)
+      expect(next.days[3].meals.dinner).toEqual({ recipeId: keep, locked: true })
+      // the kept recipe isn't repeated on another night
+      expect(next.days.filter((d) => d.meals.dinner?.recipeId === keep)).toHaveLength(1)
+    }
+  })
+
+  it('drops a locked meal whose day is no longer planned', () => {
+    const s = defaultSettings()
+    const plan = toggleSlotLock(generatePlan(RECIPES, s, seeded(4)), 0, 'dinner')
+    s.days[0].enabled = false
+    expect(generatePlan(RECIPES, s, seeded(4), plan).days[0].meals).toEqual({})
+  })
+
+  it('lists each planned recipe once with where it is served', () => {
+    let plan = generatePlan(RECIPES, defaultSettings(), seeded(8))
+    plan = setSlot(plan, 1, 'dinner', plan.days[0].meals.dinner!.recipeId)
+    const list = plannedRecipes(plan, getRecipe)
+    expect(list).toHaveLength(6)
+    expect(list[0].servedAt).toEqual([
+      { day: 0, meal: 'dinner' },
+      { day: 1, meal: 'dinner' },
+    ])
   })
 })

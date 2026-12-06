@@ -2,11 +2,12 @@ import { useState } from 'react'
 import type { PlanSettings, PlannableMeal, WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS } from '../types'
 import { RECIPES, getRecipe, profileLabel } from '../lib/recipes'
-import { batchesFor, generatePlan, rerollSlot, setSlot } from '../lib/planner'
+import { batchesFor, generatePlan, rerollSlot, setSlot, toggleSlotLock } from '../lib/planner'
 import { formatBatches, round } from '../lib/format'
 import { PlanSetup } from './PlanSetup'
 import { Sheet } from './Sheet'
 import { RecipePicker } from './RecipePicker'
+import type { PrintMode } from './PrintSheets'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
@@ -16,23 +17,28 @@ export function PlanView({
   plan,
   setPlan,
   openRecipe,
+  print,
 }: {
   settings: PlanSettings
   setSettings: (s: PlanSettings) => void
   plan: WeekPlan | null
   setPlan: (p: WeekPlan | null) => void
   openRecipe: (id: string) => void
+  print: (mode: PrintMode) => void
 }) {
   const [editing, setEditing] = useState(plan === null)
   const [picking, setPicking] = useState<{ day: number; meal: PlannableMeal } | null>(null)
 
   const generate = () => {
-    setPlan(generatePlan(RECIPES, settings))
+    setPlan(generatePlan(RECIPES, settings, Math.random, plan))
     setEditing(false)
     window.scrollTo({ top: 0 })
   }
 
-  if (editing || !plan) {
+  const locked = !!plan?.locked
+  const lockedMeals = plan ? plan.days.reduce((n, d) => n + (d.enabled ? Object.values(d.meals).filter((m) => m?.locked).length : 0), 0) : 0
+
+  if ((editing && !locked) || !plan) {
     return (
       <>
         <div className="view-head">
@@ -53,13 +59,30 @@ export function PlanView({
     <>
       <div className="view-head">
         <h1>This week</h1>
-        <button type="button" className="link" onClick={() => setEditing(true)}>
-          Change setup
+        {!locked && (
+          <button type="button" className="link" onClick={() => setEditing(true)}>
+            Change setup
+          </button>
+        )}
+      </div>
+      <div className={locked ? 'lock-bar on' : 'lock-bar'}>
+        <span>
+          {locked
+            ? '🔒 Week locked. Meals can’t be swapped or regenerated.'
+            : `Amounts for ${plan.people} ${plan.people === 1 ? 'person' : 'people'}. Tap 🔄 to swap a meal, 🔓 to keep it when you regenerate.`}
+        </span>
+        <button type="button" className={locked ? '' : 'primary'} onClick={() => setPlan({ ...plan, locked: !locked })}>
+          {locked ? 'Unlock' : '🔒 Lock week'}
         </button>
       </div>
-      <p className="muted intro">
-        Amounts for {plan.people} {plan.people === 1 ? 'person' : 'people'}. Tap 🔄 to swap a meal, or the name to see the recipe.
-      </p>
+      <div className="toolbar">
+        <button type="button" onClick={() => print('menu')}>
+          🖨️ Print menu
+        </button>
+        <button type="button" onClick={() => print('recipes')}>
+          🖨️ Print recipes
+        </button>
+      </div>
       {plan.days.map((day, di) => {
         if (!day.enabled) return null
         const meals = PLANNABLE_MEALS.filter((m) => day.meals[m])
@@ -82,10 +105,11 @@ export function PlanView({
             )}
             <ul className="slots">
               {meals.map((m) => {
-                const recipe = getRecipe(day.meals[m]?.recipeId)
+                const slot = day.meals[m]!
+                const recipe = getRecipe(slot.recipeId)
                 const batch = recipe ? formatBatches(batchesFor(recipe, plan.people)) : ''
                 return (
-                  <li key={m} className="slot">
+                  <li key={m} className={slot.locked ? 'slot locked' : 'slot'}>
                     <span className="meal-label">{cap(m)}</span>
                     {recipe ? (
                       <button type="button" className="slot-recipe" onClick={() => openRecipe(recipe.id)}>
@@ -98,14 +122,29 @@ export function PlanView({
                     ) : (
                       <span className="slot-recipe warn">No recipe matches this day's profile.</span>
                     )}
-                    <span className="slot-actions">
-                      <button type="button" className="icon-btn" aria-label={`Swap ${m} on ${DAY_NAMES[di]}`} onClick={() => setPlan(rerollSlot(RECIPES, plan, di, m))}>
-                        🔄
-                      </button>
-                      <button type="button" className="icon-btn" aria-label={`Choose ${m} on ${DAY_NAMES[di]}`} onClick={() => setPicking({ day: di, meal: m })}>
-                        ☰
-                      </button>
-                    </span>
+                    {!locked && (
+                      <span className="slot-actions">
+                        <button
+                          type="button"
+                          className={slot.locked ? 'icon-btn on' : 'icon-btn'}
+                          aria-pressed={!!slot.locked}
+                          aria-label={`${slot.locked ? 'Unlock' : 'Lock'} ${m} on ${DAY_NAMES[di]}`}
+                          onClick={() => setPlan(toggleSlotLock(plan, di, m))}
+                        >
+                          {slot.locked ? '🔒' : '🔓'}
+                        </button>
+                        {!slot.locked && (
+                          <>
+                            <button type="button" className="icon-btn" aria-label={`Swap ${m} on ${DAY_NAMES[di]}`} onClick={() => setPlan(rerollSlot(RECIPES, plan, di, m))}>
+                              🔄
+                            </button>
+                            <button type="button" className="icon-btn" aria-label={`Choose ${m} on ${DAY_NAMES[di]}`} onClick={() => setPicking({ day: di, meal: m })}>
+                              ☰
+                            </button>
+                          </>
+                        )}
+                      </span>
+                    )}
                   </li>
                 )
               })}
@@ -113,9 +152,11 @@ export function PlanView({
           </section>
         )
       })}
-      <button type="button" className="primary big" onClick={generate}>
-        🎲 Generate a new week
-      </button>
+      {!locked && (
+        <button type="button" className="primary big" onClick={generate}>
+          🎲 Generate a new week{lockedMeals > 0 && ` (keeps ${lockedMeals} locked)`}
+        </button>
+      )}
       {picking && (
         <Sheet title={`Choose ${picking.meal} for ${DAY_NAMES[picking.day]}`} onClose={() => setPicking(null)}>
           <RecipePicker

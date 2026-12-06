@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { PlanSettings, WeekPlan } from './types'
+import type { PlanSettings, Theme, WeekPlan } from './types'
 import { defaultSettings } from './lib/planner'
 import { getRecipe } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
@@ -8,8 +8,15 @@ import { GroceryView } from './components/GroceryView'
 import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
+import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
 
 type Tab = 'plan' | 'groceries' | 'recipes'
+const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
+  light: { next: 'dark', icon: '☀️', label: 'Light' },
+  dark: { next: 'auto', icon: '🌙', label: 'Dark' },
+  auto: { next: 'light', icon: '🌗', label: 'Auto' },
+}
+
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'plan', label: 'Plan', icon: '📅' },
   { id: 'groceries', label: 'Groceries', icon: '🛒' },
@@ -20,6 +27,8 @@ export default function App() {
   const [tab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
   const [settings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
+  const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
+  const [printMode, setPrintMode] = useState<PrintMode | null>(null)
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const recipe = getRecipe(recipeId)
 
@@ -27,11 +36,32 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }, [tab])
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#2a2c30' : '#2f7d4f')
+  }, [theme])
+
+  // Printing the menu or recipes: render that sheet, print, then go back.
+  useEffect(() => {
+    if (!printMode) return
+    document.body.dataset.print = printMode
+    const done = () => setPrintMode(null)
+    window.addEventListener('afterprint', done)
+    const t = setTimeout(() => window.print(), 50)
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('afterprint', done)
+      delete document.body.dataset.print
+    }
+  }, [printMode])
+
   return (
+    <>
     <div className="app">
       <main className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
-          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} />
+          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
         )}
         {tab === 'groceries' && <GroceryView plan={plan} goToPlan={() => setTab('plan')} />}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} />}
@@ -43,6 +73,10 @@ export default function App() {
             {t.label}
           </button>
         ))}
+        <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
+          <span aria-hidden="true">{THEMES[theme].icon}</span>
+          {THEMES[theme].label}
+        </button>
       </nav>
       {recipe && (
         <Sheet title={recipe.name} onClose={() => setRecipeId(null)}>
@@ -50,5 +84,8 @@ export default function App() {
         </Sheet>
       )}
     </div>
+    {plan && printMode === 'menu' && <PrintMenu plan={plan} />}
+    {plan && printMode === 'recipes' && <PrintRecipes plan={plan} />}
+    </>
   )
 }

@@ -72,6 +72,8 @@ export interface PlanSettings {
 
 export interface PlannedMeal {
   recipeId: string | null // null: nothing in the pool matched
+  /** Kept when the week is regenerated. */
+  locked?: boolean
 }
 
 export interface DayPlan {
@@ -84,4 +86,8 @@ export interface WeekPlan {
   createdAt: string
   people: number
   days: DayPlan[] // 7, Monday first
+  /** Whole week locked: no swapping or regenerating until unlocked. */
+  locked?: boolean
 }
+
+export type Theme = 'light' | 'dark' | 'auto'
