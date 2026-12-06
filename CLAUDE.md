@@ -5,8 +5,8 @@ A family meal planner (weekly plan generator, grocery list, recipes with calorie
 ## Working with Josh
 
 - Settle the details of a change with him before building. Then build it on a branch and pull request.
-- **Previews:** don't send him to Cloudflare. Build a preview and publish it as the Claude artifact "Food Tracker preview" for him to try: `npx vite build --base ./ --outDir <dir>`, remove `sw.js`, `workbox-*.js`, `registerSW.js` and `manifest.webmanifest` and their tags in `index.html`, then publish the files. Printing is blocked inside artifacts, so show printouts as PDFs instead.
-- **Only merge when Josh says so.** Merging to `main` deploys the live site (Cloudflare Workers Builds, config in `wrangler.jsonc`, dashboard build command `npm run build`). Cloudflare's builds of pull request branches fail and can be ignored; only `main` matters.
+- **Previews:** Build a preview and publish it as the Claude artifact "Food Tracker preview" for him to try: `npx vite build --base ./ --outDir <dir>`, remove `sw.js`, `workbox-*.js`, `registerSW.js` and `manifest.webmanifest` and their tags in `index.html`, then publish the files. Printing is blocked inside artifacts, so show printouts as PDFs instead.
+- **Only merge when Josh says so.** Merging to `main` deploys the live site on GitHub Pages (`.github/workflows/pages.yml`, https://theornerymaker.github.io/Food-Tracker/). Josh shut down the old Cloudflare hosting on 2026-12-06; don't bring it back.
 - Josh finds dashboard instructions hard to follow. Do setup steps yourself where you can.
 
 ## Adding recipes

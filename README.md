@@ -35,16 +35,10 @@ npm run build    # production build in dist/
 
 Stack: Vite, React, TypeScript, vite-plugin-pwa.
 
-## Hosting (Cloudflare Workers, static assets)
+## Hosting (GitHub Pages)
 
-The site is a static build served by Cloudflare Workers Builds; `wrangler.jsonc` tells Cloudflare to serve `dist/` as a single-page app.
+The site is a static build published to GitHub Pages by `.github/workflows/pages.yml`, at https://theornerymaker.github.io/Food-Tracker/. Every push to `main` runs the tests, builds, and redeploys. In the repo's **Settings → Pages**, the source must be **GitHub Actions**.
 
-In the Cloudflare dashboard, under the `food-tracker` Worker's **Settings → Build**:
-
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy` (the default)
-- Production branch: `main`
-
-Every merge to `main` redeploys automatically. The Worker name in the dashboard must match `name` in `wrangler.jsonc`.
+The build also publishes `recipes.json`, which installed apps check for newer recipes each time they open.
 
 To install on a phone, open the site, then use **Share → Add to Home Screen** (iPhone) or **⋮ → Install app** (Android).
