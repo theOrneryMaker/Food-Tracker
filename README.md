@@ -18,6 +18,8 @@ Plans and checkmarks are saved in the browser on each device. There is no server
 
 ## Recipe data
 
+To add recipes, see [tools/recipe-pool/README.md](tools/recipe-pool/README.md).
+
 `src/data/recipes.json` holds the 60-recipe starter pool. Calories come from the USDA SR28 database (raw ingredient weight × USDA per-100 g values); recipe weights are estimates.
 
 ## Development
