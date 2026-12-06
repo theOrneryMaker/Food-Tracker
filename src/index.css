@@ -259,3 +259,4 @@ input[type='search'], input[type='number'], .add-extra input {
 .card.day.drop-target { outline: 3px dashed var(--accent); outline-offset: 2px; }
 .card.day.empty-day { padding: 10px 14px; opacity: 0.75; }
 .card.day.empty-day h2 { font-size: 1rem; }
+.small-note { font-size: 0.85rem; text-align: center; margin: 18px 0 4px; }

@@ -1,6 +1,8 @@
 {
   "schemaVersion": 1,
   "generated": "2026-12-06",
+  "updated": "2026-12-06T20:31:02Z",
+  "version": "6674b8360857",
   "nutritionSource": {
     "name": "USDA National Nutrient Database for Standard Reference, Release 28 (SR28)",
     "publisher": "U.S. Department of Agriculture, Agricultural Research Service",

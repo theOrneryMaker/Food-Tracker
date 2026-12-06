@@ -1,3 +1,4 @@
+import hashlib
 import json, os, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -131,8 +132,12 @@ for key in sorted(used):
                             per100g={("carbs" if k == "carb" else k): f[k] or 0 for k in NUT_KEYS},
                             unitGrams=units, flags=sorted(fl), note=NOTES.get(key, "")))
 
+# The app checks the website for a newer recipes.json each time it opens.
+# "version" changes whenever the recipes change; "updated" says which copy is newer.
+content_version = hashlib.sha256(json.dumps([ingredients, out_recipes], sort_keys=True).encode()).hexdigest()[:12]
 data = dict(
     schemaVersion=1, generated=datetime.date.today().isoformat(),
+    updated=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), version=content_version,
     nutritionSource=dict(name="USDA National Nutrient Database for Standard Reference, Release 28 (SR28)",
         publisher="U.S. Department of Agriculture, Agricultural Research Service", license="Public domain (U.S. government work)",
         method="Calories and macros are summed from each ingredient's raw weight x its USDA per-100 g values. "

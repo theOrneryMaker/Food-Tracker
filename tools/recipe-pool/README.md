@@ -38,6 +38,7 @@ This is the how-to for adding recipes, written so any Claude session (or person)
    ```
    Look over the printed row for each new recipe (kcal per serving, profiles) and make sure it makes sense.
 5. **Ship it the way Josh wants:** open a pull request, put the app on the Claude artifact preview for him to try (see `CLAUDE.md`), and merge only after he says so. Merging to `main` deploys the live site.
+   The build also publishes the list as `/recipes.json` on the site. Installed apps check that file each time they open and switch to newer recipes on their own (they keep a copy for offline use), so nobody has to reinstall. `build.py` stamps `version` and `updated`, which is how the app tells the newer list apart; don't edit them by hand.
 6. Tell Josh what you added, with calories per serving, and anything you guessed (servings, weights, stand-in ingredients).
 
 ## How calories are worked out

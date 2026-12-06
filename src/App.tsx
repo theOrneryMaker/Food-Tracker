@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { PlanSettings, Theme, WeekPlan } from './types'
 import { defaultSettings } from './lib/planner'
-import { getRecipe } from './lib/recipes'
+import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
 import { PlanView } from './components/PlanView'
 import { GroceryView } from './components/GroceryView'
@@ -32,6 +32,15 @@ export default function App() {
   const [printMode, setPrintMode] = useState<PrintMode | null>(null)
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const recipe = getRecipe(recipeId)
+  const recipesRevision = useRecipesRevision()
+
+  // Check the website for newer recipes when the app opens or comes back to the screen.
+  useEffect(() => {
+    void refreshRecipes()
+    const onShow = () => document.visibilityState === 'visible' && void refreshRecipes()
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [])
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -66,7 +75,7 @@ export default function App() {
           <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
         </button>
       </header>
-      <main className={recipe ? 'behind-sheet' : ''}>
+      <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
           <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
         )}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PROFILES, RECIPES } from '../lib/recipes'
+import { PROFILES, RECIPES, recipesUpdated } from '../lib/recipes'
 import { PLANNABLE_MEALS } from '../types'
 import { round } from '../lib/format'
 import { ChipGroup, toggle } from './Chips'
@@ -62,6 +62,7 @@ export function RecipesView({ openRecipe }: { openRecipe: (id: string) => void }
               ? 'Nothing kept out. Open a recipe and tap 👎 to keep it out of the random rotation.'
               : 'No recipes match.'}</li>}
       </ul>
+      <p className="muted small-note">Recipes updated {new Date(recipesUpdated() + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}. New ones arrive on their own when the app opens.</p>
     </>
   )
 }
