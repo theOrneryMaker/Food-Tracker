@@ -3,6 +3,10 @@
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "food-tracker",
   "compatibility_date": "2026-12-01",
+  // Serve the app at food-tracker.<account>.workers.dev, and give each
+  // pull request its own preview link.
+  "workers_dev": true,
+  "preview_urls": true,
   // Static site only: Cloudflare serves the Vite build output, no Worker code.
   "assets": {
     "directory": "./dist",
