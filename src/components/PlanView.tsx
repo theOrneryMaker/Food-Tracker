@@ -123,22 +123,26 @@ export function PlanView({
     <>
       <div className="view-head">
         <h1>This week</h1>
+      </div>
+      <div className="plan-actions">
         {!locked && (
-          <button type="button" className="link" onClick={() => setEditing(true)}>
-            Change setup
+          <button type="button" onClick={() => setEditing(true)}>
+            ⚙️ Change setup
           </button>
         )}
-      </div>
-      <div className={locked ? 'lock-bar on' : 'lock-bar'}>
-        <span>
-          {locked
-            ? '🔒 Week locked. Meals can’t be swapped or regenerated.'
-            : 'Tap 🔄 to swap a meal, 🔓 to keep it when you regenerate.'}
-        </span>
-        <button type="button" className={locked ? '' : 'primary'} onClick={() => setPlan({ ...plan, locked: !locked })}>
+        <button
+          type="button"
+          className={locked ? 'end' : 'primary end'}
+          onClick={() => setPlan({ ...plan, locked: !locked })}
+        >
           {locked ? 'Unlock' : '🔒 Lock week'}
         </button>
       </div>
+      <p className={locked ? 'lock-bar on' : 'lock-bar'}>
+        {locked
+          ? '🔒 Week locked. Meals can’t be swapped or regenerated.'
+          : 'Tap 🔄 to swap a meal, 🔓 to keep it when you regenerate.'}
+      </p>
       <div className="toolbar">
         <button type="button" onClick={() => print('menu')}>
           🖨️ Print menu
