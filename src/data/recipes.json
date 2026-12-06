@@ -3639,6 +3639,11 @@
           "fiber": 1.2
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Add the bacon just before eating so it stays crisp."
+      },
       "ingredients": [
         {
           "ingredientId": "bacon",
@@ -3771,6 +3776,11 @@
           "fat": 6.1,
           "fiber": 1.3
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze in single portions; add a splash of water when reheating."
       },
       "ingredients": [
         {
@@ -3999,6 +4009,11 @@
           "fiber": 1.6
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Barley soaks up broth: add a little water when reheating."
+      },
       "ingredients": [
         {
           "ingredientId": "dried_mushrooms",
@@ -4180,6 +4195,11 @@
           "fat": 2.0,
           "fiber": 1.5
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -4374,6 +4394,11 @@
           "fiber": 0.4
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze the curry without rice for best texture."
+      },
       "ingredients": [
         {
           "ingredientId": "canola_oil",
@@ -4555,6 +4580,11 @@
           "fat": 3.0,
           "fiber": 1.9
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Cool the rice quickly and get it in the fridge within 2 hours."
       },
       "ingredients": [
         {
@@ -4785,6 +4815,11 @@
           "fiber": 0.4
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze with some of the cooking juices so it stays moist."
+      },
       "ingredients": [
         {
           "ingredientId": "chuck",
@@ -4899,6 +4934,11 @@
           "fat": 6.7,
           "fiber": 1.0
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Cream sauce can split after freezing; stir well when reheating."
       },
       "ingredients": [
         {
@@ -5117,6 +5157,11 @@
           "fiber": 0.3
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
       "ingredients": [
         {
           "ingredientId": "chuck",
@@ -5250,6 +5295,11 @@
           "fat": 8.6,
           "fiber": 1.4
         }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": true,
+        "tip": "Wrap pieces tightly before freezing."
       },
       "ingredients": [
         {
@@ -5445,6 +5495,11 @@
           "fiber": 1.6
         }
       },
+      "storage": {
+        "fridgeDays": 7,
+        "freezes": false,
+        "tip": "Keep in the brine, in a closed jar."
+      },
       "ingredients": [
         {
           "ingredientId": "cherry_tomato",
@@ -5609,6 +5664,11 @@
           "fat": 6.3,
           "fiber": 0.8
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -5835,6 +5895,11 @@
           "fiber": 1.1
         }
       },
+      "storage": {
+        "fridgeDays": 30,
+        "freezes": true,
+        "tip": "Keep in a closed jar."
+      },
       "ingredients": [
         {
           "ingredientId": "cider_vinegar",
@@ -6028,6 +6093,11 @@
           "fiber": 0.7
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Best eaten fresh; reheats a little rubbery."
+      },
       "ingredients": [
         {
           "ingredientId": "olive_oil",
@@ -6183,6 +6253,11 @@
           "fiber": 2.6
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Add fresh berries the morning you eat it."
+      },
       "ingredients": [
         {
           "ingredientId": "oats",
@@ -6315,6 +6390,11 @@
           "fiber": 1.4
         }
       },
+      "storage": {
+        "fridgeDays": 2,
+        "freezes": false,
+        "tip": "Pack the granola separately so it stays crunchy."
+      },
       "ingredients": [
         {
           "ingredientId": "greek_yogurt",
@@ -6434,6 +6514,11 @@
           "fat": 2.8,
           "fiber": 2.1
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Add a splash of milk when reheating."
       },
       "ingredients": [
         {
@@ -6568,6 +6653,11 @@
           "fat": 4.7,
           "fiber": 1.4
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -6738,6 +6828,11 @@
           "fiber": 0.3
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze on a tray, then bag; microwave from frozen about 1 minute."
+      },
       "ingredients": [
         {
           "ingredientId": "turkey_sausage",
@@ -6894,6 +6989,11 @@
           "fat": 3.8,
           "fiber": 2.6
         }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": true,
+        "tip": "Freeze with paper between them; toast from frozen."
       },
       "ingredients": [
         {
@@ -7065,6 +7165,11 @@
           "fiber": 4.4
         }
       },
+      "storage": {
+        "fridgeDays": 0,
+        "freezes": false,
+        "tip": "Make it fresh: avocado browns and toast goes soggy."
+      },
       "ingredients": [
         {
           "ingredientId": "ww_bread",
@@ -7195,6 +7300,11 @@
           "fat": 7.4,
           "fiber": 3.4
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Wrap each in foil or plastic before freezing."
       },
       "ingredients": [
         {
@@ -7354,6 +7464,11 @@
           "fiber": 1.2
         }
       },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": true,
+        "tip": "Freeze portions in jars; thaw overnight and shake."
+      },
       "ingredients": [
         {
           "ingredientId": "banana",
@@ -7469,6 +7584,11 @@
           "fat": 5.0,
           "fiber": 1.0
         }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": true,
+        "tip": "Freeze without the eggs; cook eggs fresh."
       },
       "ingredients": [
         {
@@ -7626,6 +7746,11 @@
           "fat": 4.8,
           "fiber": 0.9
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Pack dressing and cucumbers separately so greens stay crisp."
       },
       "ingredients": [
         {
@@ -7831,6 +7956,11 @@
           "fiber": 2.7
         }
       },
+      "storage": {
+        "fridgeDays": 2,
+        "freezes": false,
+        "tip": "Wrap tightly; keep wet fillings in the middle so the tortilla stays dry."
+      },
       "ingredients": [
         {
           "ingredientId": "ww_tortilla",
@@ -7959,6 +8089,11 @@
           "fat": 3.6,
           "fiber": 3.6
         }
+      },
+      "storage": {
+        "fridgeDays": 5,
+        "freezes": false,
+        "tip": "Holds up well; add avocado the day you eat it."
       },
       "ingredients": [
         {
@@ -8141,6 +8276,11 @@
           "fiber": 0.5
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Pack the tuna salad and lettuce separately."
+      },
       "ingredients": [
         {
           "ingredientId": "tuna",
@@ -8293,6 +8433,11 @@
           "fat": 1.3,
           "fiber": 1.9
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -8522,6 +8667,11 @@
           "fiber": 5.2
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Pack the filling and bread separately and assemble at lunch."
+      },
       "ingredients": [
         {
           "ingredientId": "chickpeas",
@@ -8688,6 +8838,11 @@
           "fat": 3.2,
           "fiber": 2.3
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze without lettuce, salsa or sour cream; add those fresh."
       },
       "ingredients": [
         {
@@ -8894,6 +9049,11 @@
           "fiber": 1.1
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Add fresh basil the day you eat it."
+      },
       "ingredients": [
         {
           "ingredientId": "pasta",
@@ -9049,6 +9209,11 @@
           "fiber": 2.2
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Pack the filling and bread separately and assemble at lunch."
+      },
       "ingredients": [
         {
           "ingredientId": "egg",
@@ -9203,6 +9368,11 @@
           "fat": 1.2,
           "fiber": 1.3
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Pasta goes soft: freeze without it or cook it fresh."
       },
       "ingredients": [
         {
@@ -9447,6 +9617,11 @@
           "fiber": 1.9
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Pack dressing and crunchy toppings separately."
+      },
       "ingredients": [
         {
           "ingredientId": "chicken_breast",
@@ -9648,6 +9823,11 @@
           "fiber": 1.4
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Potatoes soften a little after freezing."
+      },
       "ingredients": [
         {
           "ingredientId": "chicken_breast",
@@ -9813,6 +9993,11 @@
           "fat": 2.7,
           "fiber": 2.6
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -10043,6 +10228,11 @@
           "fiber": 1.1
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Eat cold or reheat gently; reheated salmon dries out."
+      },
       "ingredients": [
         {
           "ingredientId": "salmon",
@@ -10210,6 +10400,11 @@
           "fat": 3.3,
           "fiber": 0.9
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze without rice for best texture."
       },
       "ingredients": [
         {
@@ -10402,6 +10597,11 @@
           "fiber": 1.3
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze the sauce and pasta separately if you can."
+      },
       "ingredients": [
         {
           "ingredientId": "pasta",
@@ -10545,6 +10745,11 @@
           "fat": 3.6,
           "fiber": 6.0
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze the filling only; build tacos fresh."
       },
       "ingredients": [
         {
@@ -10750,6 +10955,11 @@
           "fiber": 0.6
         }
       },
+      "storage": {
+        "fridgeDays": 2,
+        "freezes": false,
+        "tip": "Zucchini noodles go watery; best eaten within 2 days."
+      },
       "ingredients": [
         {
           "ingredientId": "shrimp",
@@ -10927,6 +11137,11 @@
           "fat": 4.0,
           "fiber": 2.7
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -11117,6 +11332,11 @@
           "fiber": 1.8
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
       "ingredients": [
         {
           "ingredientId": "pork_tenderloin",
@@ -11283,6 +11503,11 @@
           "fat": 5.0,
           "fiber": 1.7
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze the filling only; warm tortillas fresh."
       },
       "ingredients": [
         {
@@ -11501,6 +11726,11 @@
           "fiber": 1.6
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Tofu turns spongy after freezing."
+      },
       "ingredients": [
         {
           "ingredientId": "tofu",
@@ -11716,6 +11946,11 @@
           "fiber": 1.2
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze each pepper wrapped; reheat covered."
+      },
       "ingredients": [
         {
           "ingredientId": "red_pepper",
@@ -11884,6 +12119,11 @@
           "fat": 4.9,
           "fiber": 0.9
         }
+      },
+      "storage": {
+        "fridgeDays": 2,
+        "freezes": false,
+        "tip": "Cod dries out when reheated; best within 2 days."
       },
       "ingredients": [
         {
@@ -12062,6 +12302,11 @@
           "fiber": 1.3
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
       "ingredients": [
         {
           "ingredientId": "chicken_thigh",
@@ -12238,6 +12483,11 @@
           "fat": 3.3,
           "fiber": 2.3
         }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Cream sauce splits after freezing."
       },
       "ingredients": [
         {
@@ -12418,6 +12668,11 @@
           "fiber": 1.1
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
       "ingredients": [
         {
           "ingredientId": "ground_turkey",
@@ -12588,6 +12843,11 @@
           "fiber": 2.8
         }
       },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Pack the hummus in its own small container."
+      },
       "ingredients": [
         {
           "ingredientId": "hummus",
@@ -12695,6 +12955,11 @@
           "fiber": 2.7
         }
       },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": "A squeeze of lemon on the apple slows browning."
+      },
       "ingredients": [
         {
           "ingredientId": "apple",
@@ -12791,6 +13056,11 @@
           "fiber": 0.0
         }
       },
+      "storage": {
+        "fridgeDays": 7,
+        "freezes": false,
+        "tip": "Keep them in the shell until you eat them."
+      },
       "ingredients": [
         {
           "ingredientId": "egg",
@@ -12886,6 +13156,11 @@
           "fat": 34.9,
           "fiber": 8.4
         }
+      },
+      "storage": {
+        "fridgeDays": 30,
+        "freezes": true,
+        "tip": "Keep in a sealed container at room temperature."
       },
       "ingredients": [
         {
@@ -12992,6 +13267,11 @@
           "fat": 23.7,
           "fiber": 5.6
         }
+      },
+      "storage": {
+        "fridgeDays": 7,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {
@@ -13124,6 +13404,11 @@
           "fiber": 0.5
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": "Pack the pineapple separately."
+      },
       "ingredients": [
         {
           "ingredientId": "cottage",
@@ -13202,6 +13487,11 @@
           "fat": 7.1,
           "fiber": 8.9
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": false,
+        "tip": "Keep at room temperature in a loosely closed container; they soften in the fridge."
       },
       "ingredients": [
         {
@@ -13323,6 +13613,11 @@
           "fiber": 0.2
         }
       },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": ""
+      },
       "ingredients": [
         {
           "ingredientId": "deli_turkey",
@@ -13431,6 +13726,11 @@
           "fat": 4.7,
           "fiber": 4.8
         }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
       },
       "ingredients": [
         {

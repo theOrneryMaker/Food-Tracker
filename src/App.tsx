@@ -8,7 +8,7 @@ import { GroceryView } from './components/GroceryView'
 import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
-import { FavoriteButton } from './lib/favorites'
+import { DislikeButton, FavoriteButton } from './lib/favorites'
 import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
 
 type Tab = 'plan' | 'groceries' | 'recipes'
@@ -82,7 +82,12 @@ export default function App() {
         ))}
       </nav>
       {recipe && (
-        <Sheet title={recipe.name} onClose={() => setRecipeId(null)} action={<FavoriteButton id={recipe.id} name={recipe.name} />}>
+        <Sheet title={recipe.name} onClose={() => setRecipeId(null)} action={
+            <span className="sheet-actions">
+              <DislikeButton id={recipe.id} name={recipe.name} />
+              <FavoriteButton id={recipe.id} name={recipe.name} />
+            </span>
+          }>
           <RecipeDetail recipe={recipe} />
         </Sheet>
       )}

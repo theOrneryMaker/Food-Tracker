@@ -24,6 +24,7 @@ This is the how-to for adding recipes, written so any Claude session (or person)
    - Ingredient lines: `(catalog_key, quantity, unit, note[, opts])`. Units: `g`, `oz` and `lb` always work; anything else (`cup`, `tbsp`, `each`, `can`...) needs a gram weight in the catalog entry. "To taste" items use quantity `0`, unit `""` and `G` (garnish).
    - Options: `{"absorb": f}` for pasta, rice and grains boiled in water that isn't listed (use `PASTA_ABSORB`, `RICE_ABSORB`...); `{"calc": [(key, grams)]}` when what's eaten differs from what's bought (for example bacon that cooks down).
    - `source=`: for Josh's recipes, `DRIVE + "<file name or link>"` (marks it as his); otherwise a short description. Set realistic `prep`/`cook` minutes (they drive the Quick profile) and `servings`. Use `cooked_factor` for meats that lose weight when roasted or smoked.
+   - Add the recipe to `STORAGE` in `storage.py`: days it keeps in the fridge (FoodSafety.gov leftovers chart, or fewer if it goes soggy), whether it freezes, and an optional packing tip. The app uses this for lunch prep. `build.py` stops if a recipe has no entry.
    - Kid friendly is hand-picked: add the id to `KID` in `build.py` only if Josh says so or it's clearly mild and familiar, and say which you tagged.
 3. **Add missing ingredients** to `CAT` in `catalog.py`: `key: (USDA NDB number, display name, aisle constant, flags, unit weights in grams)`.
    - Find the NDB number: `python3 tools/recipe-pool/sr.py 'chicken&breast&raw'` (`&`-separated regexes). Prefer the raw form of foods.

@@ -69,6 +69,13 @@ h3 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }
 .fav-btn { margin-left: auto; flex: none; background: none; border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; font-size: 1.3rem; line-height: 1; color: var(--muted); }
 .fav-btn.on { color: #d6455d; border-color: #d6455d; }
 .fav-mark { color: #d6455d; }
+.sheet-actions { margin-left: auto; display: flex; gap: 8px; flex: none; }
+.sheet-actions .fav-btn { margin-left: 0; }
+.dislike-btn { flex: none; background: none; border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; font-size: 1.1rem; line-height: 1; filter: grayscale(1); opacity: 0.6; }
+.dislike-btn.on { filter: none; opacity: 1; border-color: var(--warn, #b5651d); background: color-mix(in srgb, #b5651d 12%, transparent); }
+.dislike-mark { font-size: 0.85em; }
+.kept-out { background: color-mix(in srgb, #b5651d 12%, var(--card)); border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; font-size: 0.92rem; }
+.keeps { margin: 6px 0 0; font-size: 0.92rem; }
 .empty-line { padding: 14px 2px; }
 .view-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .intro { margin: 0 0 14px; }
@@ -228,3 +235,17 @@ input[type='search'], input[type='number'], .add-extra input {
 .print-recipe ul, .print-recipe ol { padding-left: 1.2em; margin: 0; }
 .print-recipe li { margin-bottom: 1.5pt; }
 .print-recipe .fine { font-size: 0.85em; color: #555; margin: 3pt 0 0; }
+
+/* round 4: servings, lunch prep */
+.small { font-size: 0.85rem; }
+.block { display: block; }
+.servings-grid { display: grid; gap: 6px; }
+.servings-grid .stepper button { width: 34px; height: 34px; font-size: 1.1rem; }
+.prep-setup h2, .prep-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.prep-setup .row-between { margin: 8px 0 2px; }
+.prep-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.prep-card .slot { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.keeps-line { font-size: 0.85rem; margin: 6px 0 0; }
+.keeps-line.bad { color: var(--warn); }
+.recipe-list .keeps-line { margin-top: 2px; }
+.meal-label small { display: inline-block; margin-left: 8px; color: var(--accent); font-size: 0.7rem; font-weight: 400; text-transform: none; letter-spacing: 0; }

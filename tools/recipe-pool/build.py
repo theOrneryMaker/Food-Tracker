@@ -5,6 +5,7 @@ OUT = os.path.join(HERE, '..', '..', 'src', 'data', 'recipes.json')
 from sr import info
 from catalog import CAT, CUSTOM, NOTES
 from recipes import RECIPES
+from storage import STORAGE
 
 UNIVERSAL = {"g": 1, "oz": 28.3495, "lb": 453.592}
 NUT_KEYS = ["kcal", "protein", "carb", "fat", "fiber"]
@@ -63,6 +64,8 @@ ANIMAL = {"meat", "poultry", "fish", "shellfish", "pork"}
 
 out_recipes, used = [], set()
 problems = []
+missing = [r['id'] for r in RECIPES if r['id'] not in STORAGE]
+if missing: sys.exit(f'add these to STORAGE in storage.py: {missing}')
 for r in RECIPES:
     lines, tot, flags, raw_w, absorb_w = [], {k: 0.0 for k in NUT_KEYS}, set(), 0.0, 0.0
     for ln in r["ingredients"]:
@@ -115,6 +118,7 @@ for r in RECIPES:
         servings=s, servingNote=r["servingNote"],
         totalWeightG=round(total_w), servingWeightG=round(total_w / s), weightIsEstimate=True,
         nutrition=dict(total=rd(tot), perServing=rd(per, 1), per100g=rd({k: v * 100 / total_w for k, v in tot.items()}, 1)),
+        storage=dict(fridgeDays=STORAGE[r["id"]][0], freezes=STORAGE[r["id"]][1], tip=STORAGE[r["id"]][2]),
         ingredients=lines, steps=r["steps"], notes=r["notes"]))
 
 ingredients = []

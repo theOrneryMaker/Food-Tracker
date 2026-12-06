@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { WeekPlan } from '../types'
-import { DAY_NAMES, PLANNABLE_MEALS } from '../types'
+import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
 import { getRecipe, profileLabel } from '../lib/recipes'
-import { plannedRecipes } from '../lib/planner'
-import { formatAmount, formatBatches, round } from '../lib/format'
+import { plannedRecipes, prepAdvice } from '../lib/planner'
+import { dayRange, formatAmount, formatBatches, round, storageText } from '../lib/format'
 
 export type PrintMode = 'menu' | 'recipes'
 
@@ -17,9 +17,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
     <section className="print-sheet print-menu-sheet">
       <header>
         <h1>Weekly menu</h1>
-        <span>
-          For {plan.people} {plan.people === 1 ? 'person' : 'people'}
-        </span>
+        <span>Calories per person</span>
       </header>
       <table className="menu-grid">
         <thead>
@@ -43,6 +41,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
                   <td key={d.i}>
                     {r ? (
                       <>
+                        {d.meals[m]?.prep && '🥡 '}
                         {r.name}
                         <small>{round(r.nutrition.perServing.kcal)} kcal</small>
                       </>
@@ -88,17 +87,33 @@ export function PrintRecipes({ plan }: { plan: WeekPlan }) {
   useFitCards(ref)
   return (
     <section className="print-sheet print-recipes-sheet" ref={ref}>
-      {plannedRecipes(plan, getRecipe).map(({ recipe: r, batches, servedAt }) => (
-        <article key={r.id} className="print-recipe">
-          <h1>{r.name}</h1>
+      {plannedRecipes(plan, getRecipe).map(({ recipe: r, batches, servings, servedAt, prep }) => {
+        const days = servedAt.map((s) => s.day)
+        const advice = prep ? prepAdvice(r, days) : null
+        return (
+        <article key={`${r.id}:${prep ?? servings}`} className="print-recipe">
+          <h1>
+            {prep && `🥡 ${prepName(prep)}: `}
+            {r.name}
+          </h1>
           <p className="meta">
-            {servedAt.map((s) => `${DAY_NAMES[s.day]} ${s.meal}`).join(' · ')}
+            {prep
+              ? `Lunch ${dayRange(days)} · pack ${servings} containers`
+              : `${servedAt.map((s) => `${DAY_NAMES[s.day]} ${s.meal}`).join(' · ')} · for ${servings}`}
           </p>
           <p className="meta">
             {r.prepMinutes + r.cookMinutes} min ({r.prepMinutes} prep, {r.cookMinutes} cook) · {round(r.nutrition.perServing.kcal)} kcal per
             serving · makes {round(r.servings * batches, 1)} servings
             {batches !== 1 && ` (${formatBatches(batches)})`}
           </p>
+          {advice && (
+            <p className="meta">
+              {storageText(r)}.{' '}
+              {advice.status === 'freeze' && `Fridge ${dayRange(advice.fridge)}; freeze ${dayRange(advice.freeze)} and thaw in the fridge the night before.`}
+              {advice.status === 'bad' && 'Won’t keep for all these days.'}
+              {r.storage.tip && ` ${r.storage.tip}`}
+            </p>
+          )}
           <div className="card-body">
           <div>
           <h2>Ingredients</h2>
@@ -126,7 +141,8 @@ export function PrintRecipes({ plan }: { plan: WeekPlan }) {
           </div>
           </div>
         </article>
-      ))}
+        )
+      })}
     </section>
   )
 }
