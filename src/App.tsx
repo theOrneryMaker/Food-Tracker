@@ -8,6 +8,7 @@ import { GroceryView } from './components/GroceryView'
 import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
+import { FavoriteButton } from './lib/favorites'
 import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
 
 type Tab = 'plan' | 'groceries' | 'recipes'
@@ -59,6 +60,12 @@ export default function App() {
   return (
     <>
     <div className="app">
+      <header className="app-bar no-print">
+        <span className="app-name">Food Tracker</span>
+        <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
+          <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
+        </button>
+      </header>
       <main className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
           <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
@@ -73,13 +80,9 @@ export default function App() {
             {t.label}
           </button>
         ))}
-        <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
-          <span aria-hidden="true">{THEMES[theme].icon}</span>
-          {THEMES[theme].label}
-        </button>
       </nav>
       {recipe && (
-        <Sheet title={recipe.name} onClose={() => setRecipeId(null)}>
+        <Sheet title={recipe.name} onClose={() => setRecipeId(null)} action={<FavoriteButton id={recipe.id} name={recipe.name} />}>
           <RecipeDetail recipe={recipe} />
         </Sheet>
       )}

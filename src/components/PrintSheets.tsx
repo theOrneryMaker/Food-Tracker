@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import type { WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS } from '../types'
 import { getRecipe, profileLabel } from '../lib/recipes'
@@ -69,10 +70,24 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
   )
 }
 
-/** The week's recipes, one per page, with amounts scaled for the household. */
+/** Shrinks each card's text until it fits its half page (down to a readable minimum). */
+function useFitCards(ref: React.RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    for (const card of ref.current?.querySelectorAll<HTMLElement>('.print-recipe') ?? []) {
+      for (let pt = 10.5; pt >= 6.5; pt -= 0.25) {
+        card.style.setProperty('--card-font', `${pt}pt`)
+        if (card.scrollHeight <= card.clientHeight + 1) break
+      }
+    }
+  })
+}
+
+/** The week's recipes as half-page cards, two per sheet, with amounts scaled for the household. */
 export function PrintRecipes({ plan }: { plan: WeekPlan }) {
+  const ref = useRef<HTMLElement>(null)
+  useFitCards(ref)
   return (
-    <section className="print-sheet print-recipes-sheet">
+    <section className="print-sheet print-recipes-sheet" ref={ref}>
       {plannedRecipes(plan, getRecipe).map(({ recipe: r, batches, servedAt }) => (
         <article key={r.id} className="print-recipe">
           <h1>{r.name}</h1>
@@ -84,6 +99,8 @@ export function PrintRecipes({ plan }: { plan: WeekPlan }) {
             serving · makes {round(r.servings * batches, 1)} servings
             {batches !== 1 && ` (${formatBatches(batches)})`}
           </p>
+          <div className="card-body">
+          <div>
           <h2>Ingredients</h2>
           <ul>
             {r.ingredients.map((i, idx) => {
@@ -97,6 +114,8 @@ export function PrintRecipes({ plan }: { plan: WeekPlan }) {
               )
             })}
           </ul>
+          </div>
+          <div>
           <h2>Steps</h2>
           <ol>
             {r.steps.map((s, idx) => (
@@ -104,6 +123,8 @@ export function PrintRecipes({ plan }: { plan: WeekPlan }) {
             ))}
           </ol>
           {batches !== 1 && <p className="fine">Amounts are scaled to {formatBatches(batches)}; the steps are written for one batch.</p>}
+          </div>
+          </div>
         </article>
       ))}
     </section>

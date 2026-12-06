@@ -3,6 +3,7 @@ import type { PlannableMeal } from '../types'
 import { RECIPES } from '../lib/recipes'
 import { candidatesFor } from '../lib/planner'
 import { round } from '../lib/format'
+import { useFavorites } from '../lib/favorites'
 
 export function RecipePicker({
   meal,
@@ -15,11 +16,16 @@ export function RecipePicker({
 }) {
   const [all, setAll] = useState(false)
   const [q, setQ] = useState('')
+  const fav = useFavorites()
   const list = useMemo(() => {
     const base = all ? RECIPES : candidatesFor(RECIPES, meal, profiles)
     const needle = q.trim().toLowerCase()
-    return base.filter((r) => !needle || r.name.toLowerCase().includes(needle)).sort((a, b) => a.name.localeCompare(b.name))
-  }, [all, q, meal, profiles])
+    // favorites first, then A to Z
+    const rank = (id: string) => (fav.ids.includes(id) ? 0 : 1)
+    return base
+      .filter((r) => !needle || r.name.toLowerCase().includes(needle))
+      .sort((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name))
+  }, [all, q, meal, profiles, fav.ids])
   return (
     <div className="picker">
       <input type="search" placeholder="Search recipes" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -31,7 +37,10 @@ export function RecipePicker({
         {list.map((r) => (
           <li key={r.id}>
             <button type="button" onClick={() => onPick(r.id)}>
-              <strong>{r.name}</strong>
+              <strong>
+                {fav.ids.includes(r.id) && <span className="fav-mark" aria-label="Favorite">♥ </span>}
+                {r.name}
+              </strong>
               <span className="muted">
                 {round(r.nutrition.perServing.kcal)} kcal/serving · {r.prepMinutes + r.cookMinutes} min
               </span>

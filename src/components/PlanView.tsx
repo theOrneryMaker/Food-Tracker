@@ -8,6 +8,7 @@ import { PlanSetup } from './PlanSetup'
 import { Sheet } from './Sheet'
 import { RecipePicker } from './RecipePicker'
 import type { PrintMode } from './PrintSheets'
+import { useFavorites } from '../lib/favorites'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
@@ -27,6 +28,7 @@ export function PlanView({
   print: (mode: PrintMode) => void
 }) {
   const [editing, setEditing] = useState(plan === null)
+  const fav = useFavorites()
   const [picking, setPicking] = useState<{ day: number; meal: PlannableMeal } | null>(null)
 
   const generate = () => {
@@ -113,7 +115,10 @@ export function PlanView({
                     <span className="meal-label">{cap(m)}</span>
                     {recipe ? (
                       <button type="button" className="slot-recipe" onClick={() => openRecipe(recipe.id)}>
-                        <strong>{recipe.name}</strong>
+                        <strong>
+                          {fav.ids.includes(recipe.id) && <span className="fav-mark" aria-label="Favorite">♥ </span>}
+                          {recipe.name}
+                        </strong>
                         <span className="muted">
                           {round(recipe.nutrition.perServing.kcal)} kcal · {recipe.prepMinutes + recipe.cookMinutes} min
                           {batch && ` · ${batch}`}
