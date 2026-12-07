@@ -15,6 +15,8 @@ export default defineConfig({
     },
     VitePWA({
       registerType: 'autoUpdate',
+      // Restaurant Roulette is its own app at ./roulette/; don't answer its pages with the meal planner.
+      workbox: { navigateFallbackDenylist: [/\/roulette\//] },
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'Food Tracker',
