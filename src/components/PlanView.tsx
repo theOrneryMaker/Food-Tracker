@@ -145,7 +145,7 @@ export function PlanView({
       </p>
       <div className="toolbar">
         <button type="button" onClick={() => print('menu')}>
-          🖨️ Print menu
+          🖨️ Print week &amp; list
         </button>
         <button type="button" onClick={() => print('recipes')}>
           🖨️ Print recipes

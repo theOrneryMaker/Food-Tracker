@@ -56,13 +56,21 @@ export default function App() {
   useEffect(() => {
     if (!printMode) return
     document.body.dataset.print = printMode
+    // The week sheet prints sideways: calendar on the left half, shopping list on the right.
+    const page = document.createElement('style')
+    page.textContent = printMode === 'menu' ? '@page { size: letter landscape; margin: 0.35in; }' : ''
+    document.head.append(page)
     const done = () => setPrintMode(null)
     window.addEventListener('afterprint', done)
-    const t = setTimeout(() => window.print(), 50)
+    // Wait for the sheet's fonts (the script title) before opening the print dialog.
+    let cancelled = false
+    const t = setTimeout(() => void document.fonts.ready.then(() => !cancelled && window.print()), 50)
     return () => {
+      cancelled = true
       clearTimeout(t)
       window.removeEventListener('afterprint', done)
       delete document.body.dataset.print
+      page.remove()
     }
   }, [printMode])
 
