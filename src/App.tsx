@@ -22,6 +22,17 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'recipes', label: 'Recipes', icon: '📖' },
 ]
 
+/**
+ * Safari, and every browser on iPhone and iPad (they all run Safari's engine), prints in
+ * portrait whatever the page asks for. https://bugs.webkit.org/show_bug.cgi?id=63575
+ */
+function ignoresPageOrientation(): boolean {
+  const ua = navigator.userAgent
+  const iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  const safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Firefox/.test(ua)
+  return iOS || safari
+}
+
 export default function App() {
   const [savedTab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
   const tab: Tab = savedTab === 'recipes' ? 'recipes' : 'plan' // older versions also had a Groceries tab
@@ -60,6 +71,7 @@ export default function App() {
     const page = document.createElement('style')
     page.textContent = printMode === 'menu' ? '@page { size: letter landscape; margin: 0.35in; }' : ''
     document.head.append(page)
+    if (printMode === 'menu' && ignoresPageOrientation()) document.body.dataset.turnPage = ''
     const done = () => setPrintMode(null)
     window.addEventListener('afterprint', done)
     // Wait for the sheet's fonts (the script title) before opening the print dialog.
@@ -71,6 +83,7 @@ export default function App() {
       window.removeEventListener('afterprint', done)
       delete document.body.dataset.print
       page.remove()
+      delete document.body.dataset.turnPage
     }
   }, [printMode])
 

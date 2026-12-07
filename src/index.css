@@ -211,6 +211,10 @@ input[type='search'], input[type='number'], .add-extra input {
   body[data-print='recipes'] .print-recipes-sheet { display: block; }
 
   body[data-print='menu'] .print-week-sheet { display: grid; }
+  /* Safari (and every browser on iPhone and iPad) ignores the landscape page request and
+     prints portrait, so there the sheet turns itself sideways on the page, shrunk slightly
+     to fit Safari's margins. */
+  body[data-print='menu'][data-turn-page] .print-week-sheet { transform-origin: top left; transform: translateX(7.3in) rotate(90deg) scale(0.94); }
 
   /* Two half-page recipe cards per sheet, with a cut line between */
   .print-recipe { height: 4.95in; overflow: hidden; break-inside: avoid; display: flex; flex-direction: column; padding: 0.05in 0; }
