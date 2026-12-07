@@ -293,7 +293,7 @@ input[type='search'], input[type='number'], .add-extra input {
 .shop-list small { color: #777; font-size: 0.85em; }
 
 .shop-list li.write-in { align-items: flex-end; }
-.shop-list .dots { flex: 1; height: 1.15em; border-bottom: 1.2px dotted var(--p-line); }
+.shop-list .dots { flex: 1; height: 1.15em; border-bottom: 0.75px solid #c8c8c8; }
 
 /* Print color picker on the plan screen */
 .print-colors { display: flex; align-items: center; gap: 8px; margin: -2px 0 12px; font-size: 0.9rem; color: var(--muted); flex-wrap: wrap; }
