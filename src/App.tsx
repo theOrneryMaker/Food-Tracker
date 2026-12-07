@@ -4,14 +4,13 @@ import { defaultSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
 import { PlanView } from './components/PlanView'
-import { GroceryView } from './components/GroceryView'
 import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton } from './lib/favorites'
 import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
 
-type Tab = 'plan' | 'groceries' | 'recipes'
+type Tab = 'plan' | 'recipes'
 const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
   light: { next: 'dark', icon: '☀️', label: 'Light' },
   dark: { next: 'auto', icon: '🌙', label: 'Dark' },
@@ -20,12 +19,12 @@ const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'plan', label: 'Plan', icon: '📅' },
-  { id: 'groceries', label: 'Groceries', icon: '🛒' },
   { id: 'recipes', label: 'Recipes', icon: '📖' },
 ]
 
 export default function App() {
-  const [tab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
+  const [savedTab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
+  const tab: Tab = savedTab === 'recipes' ? 'recipes' : 'plan' // older versions also had a Groceries tab
   const [settings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
@@ -79,7 +78,7 @@ export default function App() {
     <>
     <div className="app">
       <header className="app-bar no-print">
-        <span className="app-name">Food Tracker</span>
+        <span className="app-name">Meal Planner</span>
         <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
           <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
         </button>
@@ -88,7 +87,6 @@ export default function App() {
         {tab === 'plan' && (
           <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} printPalette={printPalette} setPrintPalette={setPrintPalette} />
         )}
-        {tab === 'groceries' && <GroceryView plan={plan} goToPlan={() => setTab('plan')} />}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} />}
       </main>
       <nav className="tabs no-print" aria-label="Sections">

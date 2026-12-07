@@ -12,35 +12,19 @@ interface Checks {
   have: Record<string, boolean>
 }
 
-export function GroceryView({ plan, goToPlan }: { plan: WeekPlan | null; goToPlan: () => void }) {
+export function GroceryView({ plan }: { plan: WeekPlan }) {
   const [checks, setChecks] = usePersistentState<Checks>('grocery-checks', () => ({ planCreatedAt: null, have: {} }))
   const [extras, setExtras] = usePersistentState<ExtraItem[]>('grocery-extras', () => [])
   const [hideHave, setHideHave] = usePersistentState('grocery-hide-have', () => false)
   const [newItem, setNewItem] = useState('')
   const [status, setStatus] = useState('')
 
-  const aisles = useMemo(() => (plan ? buildGroceryList(plan, getRecipe) : []), [plan])
-  const cooks = useMemo(() => (plan ? plannedRecipes(plan, getRecipe) : []), [plan])
+  const aisles = useMemo(() => (buildGroceryList(plan, getRecipe)), [plan])
+  const cooks = useMemo(() => (plannedRecipes(plan, getRecipe)), [plan])
   // A new week starts with nothing checked; swapping single meals keeps checks.
-  const have = plan && checks.planCreatedAt === plan.createdAt ? checks.have : {}
+  const have = checks.planCreatedAt === plan.createdAt ? checks.have : {}
   const setHave = (key: string, value: boolean) =>
-    setChecks({ planCreatedAt: plan?.createdAt ?? null, have: { ...have, [key]: value } })
-
-  if (!plan) {
-    return (
-      <>
-        <div className="view-head">
-          <h1>Groceries</h1>
-        </div>
-        <div className="card empty">
-          <p>Generate a meal plan first, and its grocery list shows up here.</p>
-          <button type="button" className="primary" onClick={goToPlan}>
-            Plan the week
-          </button>
-        </div>
-      </>
-    )
-  }
+    setChecks({ planCreatedAt: plan.createdAt, have: { ...have, [key]: value } })
 
   const allItems = aisles.flatMap((a) => a.items)
   const total = allItems.length + extras.length
@@ -79,13 +63,10 @@ export function GroceryView({ plan, goToPlan }: { plan: WeekPlan | null; goToPla
 
   return (
     <>
-      <div className="view-head">
-        <h1>Groceries</h1>
-        <span className="muted">
-          {total - haveCount} to buy · {haveCount} on hand
-        </span>
-      </div>
-      <p className="muted intro no-print">Check off anything you already have. Shared, printed and downloaded lists only show what's left to buy.</p>
+      <p className="muted intro">
+        Check off what you already have. <strong>{total - haveCount} to buy</strong> · {haveCount} on hand. The printed, shared
+        and downloaded lists only show what’s left to buy.
+      </p>
 
       <div className="toolbar no-print">
         <button type="button" onClick={share}>
@@ -93,9 +74,6 @@ export function GroceryView({ plan, goToPlan }: { plan: WeekPlan | null; goToPla
         </button>
         <button type="button" onClick={download}>
           ⬇️ Download
-        </button>
-        <button type="button" onClick={() => window.print()}>
-          🖨️ Print
         </button>
       </div>
       {status && <p className="status no-print" role="status">{status}</p>}
@@ -110,8 +88,7 @@ export function GroceryView({ plan, goToPlan }: { plan: WeekPlan | null; goToPla
         )}
       </div>
 
-      <h1 className="print-only">Grocery list</h1>
-      {aisles.map(({ aisle, items }) => {
+            {aisles.map(({ aisle, items }) => {
         const shown = items.filter((i) => !(hideHave && have[i.key]))
         if (!shown.length) return null
         return (

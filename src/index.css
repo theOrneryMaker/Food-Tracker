@@ -300,3 +300,13 @@ input[type='search'], input[type='number'], .add-extra input {
 .print-colors button { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 500; }
 .print-colors button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
 .print-colors .swatch { width: 28px; height: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--p-day0) 0 25%, var(--p-day1) 25% 50%, var(--p-day2) 50% 75%, var(--p-accent) 75%); }
+
+/* Plan screen layout */
+.plan-actions button.on { background: var(--accent-soft); border-color: var(--accent); }
+button.primary.big.generate-top { margin: 0 0 8px; }
+button.primary.big.grocery-btn { margin: 6px 0 14px; }
+.print-card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.print-card .toolbar { margin-bottom: 10px; }
+.print-card .print-colors { margin: 0; }
+/* Setup: keep Generate in reach above the tab bar */
+button.primary.big.sticky-go { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); }
