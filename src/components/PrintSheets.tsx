@@ -11,8 +11,9 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 /** Half-page portrait calendar: days across, meals down. */
 export function PrintMenu({ plan }: { plan: WeekPlan }) {
-  const days = plan.days.map((d, i) => ({ ...d, i })).filter((d) => d.enabled && Object.keys(d.meals).length > 0)
-  const meals = PLANNABLE_MEALS.filter((m) => days.some((d) => d.meals[m]))
+  // Every day keeps its column, so blank days print as empty space to write in.
+  const days = plan.days.map((d, i) => ({ ...d, i, blank: !d.enabled || Object.keys(d.meals).length === 0 }))
+  const meals = PLANNABLE_MEALS.filter((m) => days.some((d) => !d.blank && d.meals[m]))
   return (
     <section className="print-sheet print-menu-sheet">
       <header>
@@ -26,7 +27,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
             {days.map((d) => (
               <th key={d.i}>
                 {DAY_NAMES[d.i]}
-                {d.profiles.length > 0 && <small>{d.profiles.map(profileLabel).join(', ')}</small>}
+                {!d.blank && d.profiles.length > 0 && <small>{d.profiles.map(profileLabel).join(', ')}</small>}
               </th>
             ))}
           </tr>
@@ -36,6 +37,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
             <tr key={m}>
               <th scope="row">{cap(m)}</th>
               {days.map((d) => {
+                if (d.blank) return <td key={d.i} />
                 const r = getRecipe(d.meals[m]?.recipeId)
                 return (
                   <td key={d.i}>
@@ -59,7 +61,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
             <th scope="row">Total</th>
             {days.map((d) => (
               <td key={d.i}>
-                ≈ {round(meals.reduce((s, m) => s + (getRecipe(d.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0), 0))} kcal
+                {!d.blank && <>≈ {round(meals.reduce((s, m) => s + (getRecipe(d.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0), 0))} kcal</>}
               </td>
             ))}
           </tr>
