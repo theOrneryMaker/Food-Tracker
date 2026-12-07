@@ -91,18 +91,24 @@ NUM=$(gcloud projects describe "$PROJECT_ID" --format="value(projectNumber)")
 gcloud projects add-iam-policy-binding "$PROJECT_ID" \
   --member="serviceAccount:${NUM}-compute@developer.gserviceaccount.com" \
   --role="roles/cloudbuild.builds.builder" --condition=None >/dev/null 2>&1 || true
+# The topic trigger runs as the same account: let it receive events and call the function.
+for role in roles/eventarc.eventReceiver roles/run.invoker; do
+  gcloud projects add-iam-policy-binding "$PROJECT_ID" \
+    --member="serviceAccount:${NUM}-compute@developer.gserviceaccount.com" \
+    --role="$role" --condition=None >/dev/null 2>&1 || true
+done
 
 say "Deploying the shut-off function (first time takes 2–4 minutes)…"
-for attempt in 1 2 3; do
+for attempt in 1 2 3 4 5; do
   if gcloud functions deploy "$FUNC" --gen2 --runtime=python312 --region="$REGION" \
       --source="$SRC" --entry-point=stop_billing --trigger-topic="$TOPIC" \
       --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT_ID" --max-instances=1 \
       --project="$PROJECT_ID" --quiet; then
     break
   fi
-  [ "$attempt" -eq 3 ] && die "The function didn't deploy. Copy the error above and send it to Claude."
-  say "Google is still setting up permissions. Waiting a minute and trying again…"
-  sleep 60
+  [ "$attempt" -eq 5 ] && die "The function didn't deploy. Copy the error above and send it to Claude."
+  say "Google is still switching things on for a new project (normal the first time). Waiting 90 seconds and trying again ($attempt of 4)…"
+  sleep 90
 done
 
 # 5. Let the function turn billing off.
