@@ -9,7 +9,7 @@ import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton } from './lib/favorites'
-import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
+import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
 
 type Tab = 'plan' | 'groceries' | 'recipes'
 const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
@@ -30,6 +30,7 @@ export default function App() {
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   const [printMode, setPrintMode] = useState<PrintMode | null>(null)
+  const [printPalette, setPrintPalette] = usePersistentState<PrintPalette>('print-palette', () => 'pastel')
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const recipe = getRecipe(recipeId)
   const recipesRevision = useRecipesRevision()
@@ -85,7 +86,7 @@ export default function App() {
       </header>
       <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
-          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
+          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} printPalette={printPalette} setPrintPalette={setPrintPalette} />
         )}
         {tab === 'groceries' && <GroceryView plan={plan} goToPlan={() => setTab('plan')} />}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} />}
@@ -109,7 +110,7 @@ export default function App() {
         </Sheet>
       )}
     </div>
-    {plan && printMode === 'menu' && <PrintMenu plan={plan} />}
+    {plan && printMode === 'menu' && <PrintMenu plan={plan} palette={printPalette} />}
     {plan && printMode === 'recipes' && <PrintRecipes plan={plan} />}
     </>
   )

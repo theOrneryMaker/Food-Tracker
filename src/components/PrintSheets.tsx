@@ -8,6 +8,13 @@ import { buildGroceryList, itemAmountText, type ExtraItem } from '../lib/grocery
 
 export type PrintMode = 'menu' | 'recipes'
 
+/** Colors for the week sheet: soft pastels, or navy, olive and tan. */
+export type PrintPalette = 'pastel' | 'classic'
+export const PRINT_PALETTES: { id: PrintPalette; label: string }[] = [
+  { id: 'pastel', label: 'Pastel' },
+  { id: 'classic', label: 'Classic' },
+]
+
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thurs', 'Fri', 'Sat', 'Sun']
@@ -26,13 +33,59 @@ function savedGroceryState(plan: WeekPlan): { have: Record<string, boolean>; ext
   return { have: checks.planCreatedAt === plan.createdAt ? checks.have : {}, extras: read<ExtraItem[]>('grocery-extras', []) }
 }
 
+const fits = (box: HTMLElement) => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1
+
 /** Shrinks the text inside `.fit` boxes until each fits its space (down to a readable minimum). */
 function useFitText(ref: React.RefObject<HTMLElement | null>, max: number, min: number) {
   useLayoutEffect(() => {
     for (const box of ref.current?.querySelectorAll<HTMLElement>('.fit') ?? []) {
       for (let pt = max; pt >= min; pt -= 0.25) {
         box.style.setProperty('--fit-font', `${pt}pt`)
-        if (box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1) break
+        if (fits(box)) break
+      }
+    }
+  })
+}
+
+/**
+ * Sizes the shopping list and fills the rest of it with blank checkbox lines to
+ * write in. Each section keeps at least two (the last, "Other", three), and the
+ * text shrinks to make room for them; any space left over is handed out to the
+ * sections in turn until the half page is full.
+ */
+function useShoppingList(ref: React.RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const box = ref.current?.querySelector<HTMLElement>('.shop-list')
+    if (!box) return
+    const clear = () => box.querySelectorAll('.write-in').forEach((li) => li.remove())
+    const lists = [...box.querySelectorAll<HTMLUListElement>('ul')]
+    const add = (ul: HTMLUListElement) => {
+      const li = document.createElement('li')
+      li.className = 'write-in'
+      li.innerHTML = '<span class="box"></span><span class="dots"></span>'
+      ul.append(li)
+      return li
+    }
+    const reserve = () => lists.forEach((ul, i) => {
+      for (let k = i === lists.length - 1 ? 3 : 2; k > 0; k--) add(ul)
+    })
+    let reserved = true
+    for (let pt = 10; ; pt -= 0.25) {
+      box.style.setProperty('--fit-font', `${pt}pt`)
+      clear()
+      if (reserved) reserve()
+      if (fits(box)) break
+      if (pt <= 6.5) {
+        if (!reserved) break
+        reserved = false // too long for the minimum write-in lines: fit the items alone
+        pt = 10.25
+      }
+    }
+    for (let n = 0; n < 400 && lists.length; n++) {
+      const li = add(lists[n % lists.length])
+      if (!fits(box)) {
+        li.remove()
+        break
       }
     }
   })
@@ -43,19 +96,20 @@ function useFitText(ref: React.RefObject<HTMLElement | null>, max: number, min: 
  * left half and the shopping list with checkboxes on the right half.
  * Every day keeps its row, so blank days print as space to write in.
  */
-export function PrintMenu({ plan }: { plan: WeekPlan }) {
+export function PrintMenu({ plan, palette = 'pastel' }: { plan: WeekPlan; palette?: PrintPalette }) {
   const ref = useRef<HTMLElement>(null)
   useFitText(ref, 10, 6)
+  useShoppingList(ref)
   const { have, extras } = savedGroceryState(plan)
   const aisles = buildGroceryList(plan, getRecipe)
     .map((a) => ({ ...a, items: a.items.filter((i) => !have[i.key]) }))
     .filter((a) => a.items.length > 0)
   const extraNeed = extras.filter((e) => !have[e.id])
   return (
-    <section className="print-sheet print-week-sheet" ref={ref}>
+    <section className={`print-sheet print-week-sheet palette-${palette}`} ref={ref}>
       <div className="week-half">
         <h1 className="fancy-title">
-          <span className="caps">Week</span>
+          <span className="caps">Weekly Meals</span>
           <span className="script">at a glance</span>
         </h1>
         <ol className="week-rows">
@@ -87,7 +141,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
           <span className="caps">Shopping</span>
           <span className="script">list</span>
         </h1>
-        <div className="shop-list fit">
+        <div className="shop-list">
           {aisles.map((a) => (
             <section key={a.aisle}>
               <h2>{a.aisle}</h2>
@@ -116,7 +170,12 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
               </ul>
             </section>
           )}
-          {aisles.length === 0 && extraNeed.length === 0 && <p className="muted">Everything is checked off.</p>}
+          {(extraNeed.length === 0) && (
+            <section>
+              <h2>Other</h2>
+              <ul />
+            </section>
+          )}
         </div>
       </div>
     </section>

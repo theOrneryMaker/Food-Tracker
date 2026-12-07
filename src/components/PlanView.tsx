@@ -21,7 +21,7 @@ import { dayRange, formatBatches, round, storageText } from '../lib/format'
 import { PlanSetup } from './PlanSetup'
 import { Sheet } from './Sheet'
 import { RecipePicker } from './RecipePicker'
-import type { PrintMode } from './PrintSheets'
+import { PRINT_PALETTES, type PrintMode, type PrintPalette } from './PrintSheets'
 import { RecipeMark, useFavorites } from '../lib/favorites'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
@@ -33,6 +33,8 @@ export function PlanView({
   setPlan,
   openRecipe,
   print,
+  printPalette,
+  setPrintPalette,
 }: {
   settings: PlanSettings
   setSettings: (s: PlanSettings) => void
@@ -40,6 +42,8 @@ export function PlanView({
   setPlan: (p: WeekPlan | null) => void
   openRecipe: (id: string) => void
   print: (mode: PrintMode) => void
+  printPalette: PrintPalette
+  setPrintPalette: (p: PrintPalette) => void
 }) {
   const [editing, setEditing] = useState(plan === null)
   const fav = useFavorites()
@@ -150,6 +154,15 @@ export function PlanView({
         <button type="button" onClick={() => print('recipes')}>
           🖨️ Print recipes
         </button>
+      </div>
+      <div className="print-colors" role="group" aria-label="Colors for the printed week">
+        <span>Print colors</span>
+        {PRINT_PALETTES.map((p) => (
+          <button key={p.id} type="button" className={printPalette === p.id ? 'on' : ''} aria-pressed={printPalette === p.id} onClick={() => setPrintPalette(p.id)}>
+            <span className={`swatch palette-${p.id}`} aria-hidden="true" />
+            {p.label}
+          </button>
+        ))}
       </div>
       {PREP_KEYS.map((key) => {
         const days = prepDays(plan.days, key)
