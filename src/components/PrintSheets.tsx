@@ -1,70 +1,183 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
-import { getRecipe, profileLabel } from '../lib/recipes'
+import { getRecipe } from '../lib/recipes'
 import { plannedRecipes, prepAdvice } from '../lib/planner'
 import { dayRange, formatAmount, formatBatches, round, storageText } from '../lib/format'
+import { buildGroceryList, itemAmountText, type ExtraItem } from '../lib/grocery'
 
 export type PrintMode = 'menu' | 'recipes'
 
+/** Colors for the week sheet: soft pastels, or navy, olive and tan. */
+export type PrintPalette = 'pastel' | 'classic'
+export const PRINT_PALETTES: { id: PrintPalette; label: string }[] = [
+  { id: 'pastel', label: 'Pastel' },
+  { id: 'classic', label: 'Classic' },
+]
+
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
-/** Half-page portrait calendar: days across, meals down. */
-export function PrintMenu({ plan }: { plan: WeekPlan }) {
-  const days = plan.days.map((d, i) => ({ ...d, i })).filter((d) => d.enabled && Object.keys(d.meals).length > 0)
-  const meals = PLANNABLE_MEALS.filter((m) => days.some((d) => d.meals[m]))
+const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thurs', 'Fri', 'Sat', 'Sun']
+
+/** Reads what the Groceries tab has saved: items already checked off, and extra items. */
+function savedGroceryState(plan: WeekPlan): { have: Record<string, boolean>; extras: ExtraItem[] } {
+  const read = <T,>(key: string, fallback: T): T => {
+    try {
+      const raw = localStorage.getItem(`food-tracker:v1:${key}`)
+      return raw ? (JSON.parse(raw) as T) : fallback
+    } catch {
+      return fallback
+    }
+  }
+  const checks = read<{ planCreatedAt: string | null; have: Record<string, boolean> }>('grocery-checks', { planCreatedAt: null, have: {} })
+  return { have: checks.planCreatedAt === plan.createdAt ? checks.have : {}, extras: read<ExtraItem[]>('grocery-extras', []) }
+}
+
+const fits = (box: HTMLElement) => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1
+
+/** Shrinks the text inside `.fit` boxes until each fits its space (down to a readable minimum). */
+function useFitText(ref: React.RefObject<HTMLElement | null>, max: number, min: number) {
+  useLayoutEffect(() => {
+    for (const box of ref.current?.querySelectorAll<HTMLElement>('.fit') ?? []) {
+      for (let pt = max; pt >= min; pt -= 0.25) {
+        box.style.setProperty('--fit-font', `${pt}pt`)
+        if (fits(box)) break
+      }
+    }
+  })
+}
+
+/**
+ * Sizes the shopping list and fills the rest of it with blank checkbox lines to
+ * write in. Each section keeps at least two (the last, "Other", three), and the
+ * text shrinks to make room for them; any space left over is handed out to the
+ * sections in turn until the half page is full.
+ */
+function useShoppingList(ref: React.RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const box = ref.current?.querySelector<HTMLElement>('.shop-list')
+    if (!box) return
+    const clear = () => box.querySelectorAll('.write-in').forEach((li) => li.remove())
+    const lists = [...box.querySelectorAll<HTMLUListElement>('ul')]
+    const add = (ul: HTMLUListElement) => {
+      const li = document.createElement('li')
+      li.className = 'write-in'
+      li.innerHTML = '<span class="box"></span><span class="dots"></span>'
+      ul.append(li)
+      return li
+    }
+    const reserve = () => lists.forEach((ul, i) => {
+      for (let k = i === lists.length - 1 ? 3 : 2; k > 0; k--) add(ul)
+    })
+    let reserved = true
+    for (let pt = 10; ; pt -= 0.25) {
+      box.style.setProperty('--fit-font', `${pt}pt`)
+      clear()
+      if (reserved) reserve()
+      if (fits(box)) break
+      if (pt <= 6.5) {
+        if (!reserved) break
+        reserved = false // too long for the minimum write-in lines: fit the items alone
+        pt = 10.25
+      }
+    }
+    for (let n = 0; n < 400 && lists.length; n++) {
+      const li = add(lists[n % lists.length])
+      if (!fits(box)) {
+        li.remove()
+        break
+      }
+    }
+  })
+}
+
+/**
+ * One landscape letter sheet, cut down the middle: the week at a glance on the
+ * left half and the shopping list with checkboxes on the right half.
+ * Every day keeps its row, so blank days print as space to write in.
+ */
+export function PrintMenu({ plan, palette = 'pastel' }: { plan: WeekPlan; palette?: PrintPalette }) {
+  const ref = useRef<HTMLElement>(null)
+  useFitText(ref, 10, 6)
+  useShoppingList(ref)
+  const { have, extras } = savedGroceryState(plan)
+  const aisles = buildGroceryList(plan, getRecipe)
+    .map((a) => ({ ...a, items: a.items.filter((i) => !have[i.key]) }))
+    .filter((a) => a.items.length > 0)
+  const extraNeed = extras.filter((e) => !have[e.id])
   return (
-    <section className="print-sheet print-menu-sheet">
-      <header>
-        <h1>Weekly menu</h1>
-        <span>Calories per person</span>
-      </header>
-      <table className="menu-grid">
-        <thead>
-          <tr>
-            <th className="corner" />
-            {days.map((d) => (
-              <th key={d.i}>
-                {DAY_NAMES[d.i]}
-                {d.profiles.length > 0 && <small>{d.profiles.map(profileLabel).join(', ')}</small>}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {meals.map((m) => (
-            <tr key={m}>
-              <th scope="row">{cap(m)}</th>
-              {days.map((d) => {
-                const r = getRecipe(d.meals[m]?.recipeId)
-                return (
-                  <td key={d.i}>
-                    {r ? (
-                      <>
-                        {d.meals[m]?.prep && '🥡 '}
-                        {r.name}
-                        <small>{round(r.nutrition.perServing.kcal)} kcal</small>
-                      </>
-                    ) : d.meals[m] ? (
-                      '—'
-                    ) : (
-                      ''
-                    )}
-                  </td>
-                )
-              })}
-            </tr>
+    <section className={`print-sheet print-week-sheet palette-${palette}`} ref={ref}>
+      <div className="week-half">
+        <h1 className="fancy-title">
+          <span className="caps">Weekly Meals</span>
+          <span className="script">at a glance</span>
+        </h1>
+        <ol className="week-rows">
+          {plan.days.map((d, i) => {
+            const blank = !d.enabled || Object.keys(d.meals).length === 0
+            return (
+              <li key={i} className={`day-${i % 4}`}>
+                <span className="day-block">{DAY_SHORT[i]}</span>
+                <div className="day-meals fit">
+                  {!blank &&
+                    PLANNABLE_MEALS.filter((m) => d.meals[m]).map((m) => {
+                      const slot = d.meals[m]!
+                      const r = getRecipe(slot.recipeId)
+                      return (
+                        <p key={m}>
+                          <b>{cap(m)}:</b> {slot.prep && '🥡 '}
+                          {r?.name ?? '—'}
+                        </p>
+                      )
+                    })}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+      <div className="shop-half">
+        <h1 className="fancy-title">
+          <span className="caps">Shopping</span>
+          <span className="script">list</span>
+        </h1>
+        <div className="shop-list">
+          {aisles.map((a) => (
+            <section key={a.aisle}>
+              <h2>{a.aisle}</h2>
+              <ul>
+                {a.items.map((i) => (
+                  <li key={i.key}>
+                    <span className="box" />
+                    <span>
+                      {i.name} <small>{itemAmountText(i)}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-          <tr className="totals">
-            <th scope="row">Total</th>
-            {days.map((d) => (
-              <td key={d.i}>
-                ≈ {round(meals.reduce((s, m) => s + (getRecipe(d.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0), 0))} kcal
-              </td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
+          {extraNeed.length > 0 && (
+            <section>
+              <h2>Extras</h2>
+              <ul>
+                {extraNeed.map((e) => (
+                  <li key={e.id}>
+                    <span className="box" />
+                    <span>{e.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {(extraNeed.length === 0) && (
+            <section>
+              <h2>Other</h2>
+              <ul />
+            </section>
+          )}
+        </div>
+      </div>
     </section>
   )
 }

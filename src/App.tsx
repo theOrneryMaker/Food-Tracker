@@ -4,14 +4,13 @@ import { defaultSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
 import { PlanView } from './components/PlanView'
-import { GroceryView } from './components/GroceryView'
 import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton } from './lib/favorites'
-import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
+import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
 
-type Tab = 'plan' | 'groceries' | 'recipes'
+type Tab = 'plan' | 'recipes'
 const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
   light: { next: 'dark', icon: '☀️', label: 'Light' },
   dark: { next: 'auto', icon: '🌙', label: 'Dark' },
@@ -20,16 +19,17 @@ const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'plan', label: 'Plan', icon: '📅' },
-  { id: 'groceries', label: 'Groceries', icon: '🛒' },
   { id: 'recipes', label: 'Recipes', icon: '📖' },
 ]
 
 export default function App() {
-  const [tab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
+  const [savedTab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
+  const tab: Tab = savedTab === 'recipes' ? 'recipes' : 'plan' // older versions also had a Groceries tab
   const [settings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   const [printMode, setPrintMode] = useState<PrintMode | null>(null)
+  const [printPalette, setPrintPalette] = usePersistentState<PrintPalette>('print-palette', () => 'pastel')
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const recipe = getRecipe(recipeId)
   const recipesRevision = useRecipesRevision()
@@ -56,13 +56,21 @@ export default function App() {
   useEffect(() => {
     if (!printMode) return
     document.body.dataset.print = printMode
+    // The week sheet prints sideways: calendar on the left half, shopping list on the right.
+    const page = document.createElement('style')
+    page.textContent = printMode === 'menu' ? '@page { size: letter landscape; margin: 0.35in; }' : ''
+    document.head.append(page)
     const done = () => setPrintMode(null)
     window.addEventListener('afterprint', done)
-    const t = setTimeout(() => window.print(), 50)
+    // Wait for the sheet's fonts (the script title) before opening the print dialog.
+    let cancelled = false
+    const t = setTimeout(() => void document.fonts.ready.then(() => !cancelled && window.print()), 50)
     return () => {
+      cancelled = true
       clearTimeout(t)
       window.removeEventListener('afterprint', done)
       delete document.body.dataset.print
+      page.remove()
     }
   }, [printMode])
 
@@ -70,16 +78,15 @@ export default function App() {
     <>
     <div className="app">
       <header className="app-bar no-print">
-        <span className="app-name">Food Tracker</span>
+        <span className="app-name">Meal Planner</span>
         <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
           <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
         </button>
       </header>
       <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
-          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
+          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} printPalette={printPalette} setPrintPalette={setPrintPalette} />
         )}
-        {tab === 'groceries' && <GroceryView plan={plan} goToPlan={() => setTab('plan')} />}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} />}
       </main>
       <nav className="tabs no-print" aria-label="Sections">
@@ -101,7 +108,7 @@ export default function App() {
         </Sheet>
       )}
     </div>
-    {plan && printMode === 'menu' && <PrintMenu plan={plan} />}
+    {plan && printMode === 'menu' && <PrintMenu plan={plan} palette={printPalette} />}
     {plan && printMode === 'recipes' && <PrintRecipes plan={plan} />}
     </>
   )

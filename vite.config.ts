@@ -19,7 +19,7 @@ export default defineConfig({
       workbox: { navigateFallbackDenylist: [/\/roulette\//] },
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Food Tracker',
+        name: 'Meal Planner',
         short_name: 'Food',
         description: 'Weekly meal plans, grocery lists and calories for the family.',
         theme_color: '#2f7d4f',

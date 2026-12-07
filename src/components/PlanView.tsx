@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { PlanSettings, PlannableMeal, PrepKey, WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, PREP_KEYS, prepName } from '../types'
 import { RECIPES, getRecipe, profileLabel } from '../lib/recipes'
@@ -19,9 +19,10 @@ import {
 } from '../lib/planner'
 import { dayRange, formatBatches, round, storageText } from '../lib/format'
 import { PlanSetup } from './PlanSetup'
+import { GroceryView } from './GroceryView'
 import { Sheet } from './Sheet'
 import { RecipePicker } from './RecipePicker'
-import type { PrintMode } from './PrintSheets'
+import { PRINT_PALETTES, type PrintMode, type PrintPalette } from './PrintSheets'
 import { RecipeMark, useFavorites } from '../lib/favorites'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
@@ -33,6 +34,8 @@ export function PlanView({
   setPlan,
   openRecipe,
   print,
+  printPalette,
+  setPrintPalette,
 }: {
   settings: PlanSettings
   setSettings: (s: PlanSettings) => void
@@ -40,9 +43,13 @@ export function PlanView({
   setPlan: (p: WeekPlan | null) => void
   openRecipe: (id: string) => void
   print: (mode: PrintMode) => void
+  printPalette: PrintPalette
+  setPrintPalette: (p: PrintPalette) => void
 }) {
   const [editing, setEditing] = useState(plan === null)
   const fav = useFavorites()
+  const [shopping, setShopping] = useState(false)
+  const closeShopping = useCallback(() => setShopping(false), [])
   const [picking, setPicking] = useState<{ day: number; meal: PlannableMeal } | { prep: PrepKey } | null>(null)
 
   const generate = () => {
@@ -132,25 +139,22 @@ export function PlanView({
         )}
         <button
           type="button"
-          className={locked ? 'end' : 'primary end'}
+          className={locked ? 'end on' : 'end'}
           onClick={() => setPlan({ ...plan, locked: !locked })}
         >
-          {locked ? 'Unlock' : '🔒 Lock week'}
+          {locked ? '🔓 Unlock week' : '🔒 Lock week'}
         </button>
       </div>
-      <p className={locked ? 'lock-bar on' : 'lock-bar'}>
-        {locked
-          ? '🔒 Week locked. Meals can’t be swapped or regenerated.'
-          : 'Tap 🔄 to swap a meal, 🔓 to keep it when you regenerate.'}
-      </p>
-      <div className="toolbar">
-        <button type="button" onClick={() => print('menu')}>
-          🖨️ Print menu
-        </button>
-        <button type="button" onClick={() => print('recipes')}>
-          🖨️ Print recipes
-        </button>
-      </div>
+      {locked ? (
+        <p className="lock-bar on">🔒 Week locked. Meals can’t be swapped or regenerated.</p>
+      ) : (
+        <>
+          <button type="button" className="primary big generate-top" onClick={generate}>
+            🎲 Generate a new week{lockedMeals > 0 && ` (keeps ${lockedMeals} locked)`}
+          </button>
+          <p className="lock-bar">Tap 🔄 to swap a meal or 🔓 to keep it when you regenerate. Drag ⠿ to trade two days.</p>
+        </>
+      )}
       {PREP_KEYS.map((key) => {
         const days = prepDays(plan.days, key)
         const batch = plan.prep?.[key]
@@ -221,7 +225,6 @@ export function PlanView({
           </section>
         )
       })}
-      {!locked && <p className="muted small">Drag a day by ⠿ onto another day to trade them. Prepped lunches stay on their days.</p>}
       {plan.days.map((day, di) => {
         const meals = day.enabled ? PLANNABLE_MEALS.filter((m) => day.meals[m]) : []
         if (!meals.length)
@@ -313,10 +316,33 @@ export function PlanView({
           </section>
         )
       })}
-      {!locked && (
-        <button type="button" className="primary big" onClick={generate}>
-          🎲 Generate a new week{lockedMeals > 0 && ` (keeps ${lockedMeals} locked)`}
-        </button>
+      <button type="button" className="primary big grocery-btn" onClick={() => setShopping(true)}>
+        🛒 Grocery list
+      </button>
+      <section className="card print-card">
+        <h2>Print</h2>
+        <div className="toolbar">
+          <button type="button" onClick={() => print('menu')}>
+            🖨️ Week &amp; shopping list
+          </button>
+          <button type="button" onClick={() => print('recipes')}>
+            🖨️ Recipe cards
+          </button>
+        </div>
+        <div className="print-colors" role="group" aria-label="Colors for the printed week">
+          <span>Colors</span>
+          {PRINT_PALETTES.map((p) => (
+            <button key={p.id} type="button" className={printPalette === p.id ? 'on' : ''} aria-pressed={printPalette === p.id} onClick={() => setPrintPalette(p.id)}>
+              <span className={`swatch palette-${p.id}`} aria-hidden="true" />
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </section>
+      {shopping && (
+        <Sheet title="Grocery list" onClose={closeShopping}>
+          <GroceryView plan={plan} />
+        </Sheet>
       )}
       {picking && 'prep' in picking && (
         <Sheet title={`Choose ${prepName(picking.prep)} lunch`} onClose={() => setPicking(null)}>

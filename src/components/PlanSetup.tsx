@@ -168,8 +168,6 @@ export function PlanSetup({
         />
       </div>
 
-      <PrepEditor settings={settings} onChange={onChange} />
-
       <div className="card">
         <button type="button" className="day-head" aria-expanded={open === 'all'} onClick={() => setOpen(open === 'all' ? null : 'all')}>
           <strong>Every day</strong>
@@ -208,7 +206,9 @@ export function PlanSetup({
         </div>
       ))}
 
-      <button type="button" className="primary big" disabled={!anything} onClick={onGenerate}>
+      <PrepEditor settings={settings} onChange={onChange} />
+
+      <button type="button" className="primary big sticky-go" disabled={!anything} onClick={onGenerate}>
         🎲 Generate week
       </button>
     </section>
