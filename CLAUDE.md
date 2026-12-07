@@ -1,6 +1,6 @@
 # Food Tracker: notes for Claude
 
-A family meal planner (weekly plan generator, grocery list, recipes with calories) for Josh, who mostly uses his phone. Vite + React + TypeScript, installable PWA. Data lives in each device's browser storage: no backend and no shared AI keys. Later Josh plans to wrap it as a phone app (Capacitor is the expected path), so keep it free of server-only features.
+A family meal planner (weekly plan generator, grocery list, recipes with calories) for Josh, who mostly uses his phone. Vite + React + TypeScript, installable PWA. Data lives in each device's browser storage: no backend and no shared AI keys. Restaurant Roulette is the Eat Out tab (`src/roulette/`). The Android app wraps the same web app with Capacitor (`android/`, see README "Android app"), so keep it free of server-only features and put any website/app difference in `src/lib/native.ts`. Shared family data (both phones editing the same lists) is planned for later.
 
 ## Working with Josh
 
@@ -19,4 +19,5 @@ See [tools/recipe-pool/README.md](tools/recipe-pool/README.md). Recipes are defi
 npm run dev     # local dev server
 npm test        # unit tests (planner, grocery list)
 npm run build   # production build into dist/
+npm run build:app  # web build copied into android/ (needs Node 24); GitHub builds the APK
 ```

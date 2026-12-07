@@ -9,14 +9,16 @@ An all-in-one food tracking app for the family. It's a web app that installs to 
 - **Light, dark or auto theme**: switch it from the tab bar.
 - **Grocery list**: built from the week's recipes, scaled to the number of people eating (in half-batch steps), merged across recipes and grouped by store aisle. Check off what's already on hand, add extra items, then share, download (.txt) or print what's left to buy.
 - **Recipes**: browse and search the pool. Each recipe shows calories and macros per serving, for the whole recipe and per 100 g, plus a calculator for a weighed portion.
+- **Eat Out (Restaurant Roulette)**: spins for a nearby local restaurant, no chains or fast food. Spin (radius up to 30 miles, price, open now, new cuisines only), Tried (visits, stars, notes, go again) and Places (every place on the list, "not for us"). Without a Google Places key it uses made-up sample places (`src/roulette/lib/sample.ts`). With a key (typed in on the phone, never stored in this repo) it loads restaurants near the phone from Google Places (New) Nearby Search, about 35 requests per load, and keeps the list on the phone; spinning never calls Google. The app limits itself to 1 load a day and 900 requests a month (`src/roulette/lib/usage.ts`). `tools/roulette/spending-cap.sh` sets a $5 billing shut-off on the Google project. The old `/roulette/` address forwards to this tab.
+- **Backup and restore** (💾 at the top): copies everything saved on the device into one block of text or a file, and puts it back. That's how data moves from the website into the Android app, or to another phone.
 
-Plans and checkmarks are saved in the browser on each device. There is no server and no shared AI key.
+Plans, checkmarks and lists are saved on each device (`src/lib/storage.ts`; meal planner keys start with `food-tracker:v1:`, Eat Out keys with `roulette:v1:`). There is no server and no shared AI key.
 
 ## Coming next
 
 - Calorie tracker (log what you eat).
 - Add your own recipes, with your own serving count and weight.
-- Sync between family devices.
+- Sync between family devices (shared data that both phones can edit).
 
 ## Recipe data
 
@@ -33,7 +35,26 @@ npm test         # unit tests (planner, grocery list)
 npm run build    # production build in dist/
 ```
 
-Stack: Vite, React, TypeScript, vite-plugin-pwa.
+Stack: Vite, React, TypeScript, vite-plugin-pwa, Capacitor (Android app).
+
+## Android app
+
+`android/` is a Capacitor project that wraps the same web app. `.github/workflows/android.yml` builds it on every push to `main` or a `claude/*` branch and puts the install file on the repo's Releases page, with links that stay the same between builds:
+
+- From `main`: https://github.com/theOrneryMaker/Food-Tracker/releases/download/android/MealPlanner.apk
+- Test builds from a branch: https://github.com/theOrneryMaker/Food-Tracker/releases/download/android-test/MealPlanner.apk
+
+On the phone, tap the link, open the downloaded file and install (Android asks once to allow installs from the browser). Each build has a higher version number, so it installs over the last one and keeps the app's data.
+
+To build it yourself: Node 24, JDK 21 and the Android SDK, then `npm run build:app` (web build without the service worker, recipes fetched from the live site, copied into `android/`) and `cd android && ./gradlew assembleRelease`.
+
+Differences from the website live in `src/lib/native.ts`: location through Capacitor's Geolocation plugin, printing through a small Android plugin (`android/app/src/main/java/com/theornerymaker/mealplanner/PrinterPlugin.java`, since Android's web view ignores `window.print()`), and the Back button closing open panels.
+
+**Signing.** Until the repo has the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`, builds are signed with the test key in `android/app/test-signing.keystore`, whose password is public. Once the secrets are added, builds use that key instead; Android then needs the app uninstalled and reinstalled once (back up first).
+
+**Google key.** In the app, requests to Google come from `https://localhost`, so the Places key's website restrictions must also allow `https://localhost/*`.
+
+There is no iPhone app yet: iPhones use the website from the home screen. An iPhone app needs Apple's Developer Program (about $99 a year).
 
 ## Hosting (GitHub Pages)
 
