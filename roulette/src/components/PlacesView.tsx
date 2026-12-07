@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { HiddenEntry, PlaceCache, TriedEntry } from '../types'
-import { dollars, niceDate } from '../lib/format'
+import { dollars } from '../lib/format'
 import { formatMiles, milesBetween } from '../lib/geo'
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
   tried: Record<string, TriedEntry>
   hidden: Record<string, HiddenEntry>
   apiKey: string
+  usageLine: string
   setApiKey: (k: string) => void
   loading: string | null
   error: string | null
@@ -55,7 +56,7 @@ export function PlacesView(p: Props) {
         </button>
         {setupOpen && (
           <div className="source-body">
-            {p.cache && <p className="muted">Last loaded {niceDate(p.cache.fetchedAt.slice(0, 10))}.</p>}
+            {p.cache && <p className="muted">Last loaded {new Date(p.cache.fetchedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}.</p>}
             <label className="field-label" htmlFor="api-key">Google Places API key</label>
             <input
               id="api-key"
@@ -66,7 +67,8 @@ export function PlacesView(p: Props) {
               value={p.apiKey}
               onChange={(e) => p.setApiKey(e.target.value.trim())}
             />
-            <p className="fine">The key is saved only on this phone. Loading uses your location and about 35 Google lookups (1,000 a month are free). Spinning uses none.</p>
+            <p className="fine">The key is saved only on this phone. Loading uses your location and about 35 Google lookups, at most once a day. Spinning uses none.</p>
+            <p className="fine">{p.usageLine}</p>
             <div className="form-actions">
               <button type="button" className="link" onClick={p.onLoadSample} disabled={!!p.loading}>Use sample places</button>
               <button type="button" className="primary" onClick={p.onLoadGoogle} disabled={!p.apiKey || !!p.loading}>

@@ -4,7 +4,8 @@ import { usePersistentState } from './lib/storage'
 import { sampleCache, SAMPLE_CENTER } from './lib/sample'
 import { buildPool, triedCuisines } from './lib/pool'
 import { milesBetween } from './lib/geo'
-import { fetchGooglePlaces } from './lib/google'
+import { fetchGooglePlaces, REQUESTS_PER_LOAD } from './lib/google'
+import { blockReason, current, MONTHLY_LIMIT, type Usage } from './lib/usage'
 import { today } from './lib/format'
 import { SpinView } from './components/SpinView'
 import { TriedView } from './components/TriedView'
@@ -45,6 +46,7 @@ export default function App() {
   const [tried, setTried] = usePersistentState<Record<string, TriedEntry>>('tried', () => ({}))
   const [hidden, setHidden] = usePersistentState<Record<string, HiddenEntry>>('hidden', () => ({}))
   const [apiKey, setApiKey] = usePersistentState<string>('google-key', () => '')
+  const [usage, setUsage] = usePersistentState<Usage | null>('google-usage', () => null)
   const [gps, setGps] = useState<LatLng | null>(null)
   const [loading, setLoading] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -116,12 +118,26 @@ export default function App() {
 
   async function loadGoogle() {
     setError(null)
+    const day = today()
+    const block = blockReason(current(usage, day), day, REQUESTS_PER_LOAD)
+    if (block) {
+      setError(block)
+      return
+    }
     setLoading('Finding you…')
+    let sent = 0
     try {
       const center = await getPosition()
       setGps(center)
       setLoading('Asking Google…')
-      const res = await fetchGooglePlaces(apiKey, center, 30, (d, t) => setLoading(`Asking Google… ${Math.round((d / t) * 100)}%`))
+      const res = await fetchGooglePlaces(
+        apiKey,
+        center,
+        30,
+        (d, t) => setLoading(`Asking Google… ${Math.round((d / t) * 100)}%`),
+        () => sent++,
+      )
+      setUsage((u) => ({ ...current(u, day), lastLoad: day }))
       setCache({ source: 'google', fetchedAt: new Date().toISOString(), center, places: res.places, skipped: res.skipped })
     } catch (e) {
       const status = (e as { status?: number }).status
@@ -133,6 +149,8 @@ export default function App() {
         setError((e as Error).message)
       }
     } finally {
+      const n = sent
+      if (n) setUsage((u) => ({ ...current(u, day), requests: current(u, day).requests + n }))
       setLoading(null)
     }
   }
@@ -177,6 +195,7 @@ export default function App() {
             tried={tried}
             hidden={hidden}
             apiKey={apiKey}
+            usageLine={`Google lookups this month: ${current(usage, today()).requests} of ${MONTHLY_LIMIT} (stays free under 1,000).`}
             setApiKey={setApiKey}
             loading={loading}
             error={error}

@@ -25,6 +25,9 @@ export const CUISINE_TYPES = [
   'vegan_restaurant', 'vegetarian_restaurant', 'vietnamese_restaurant', 'sandwich_shop', 'bar_and_grill', 'diner',
 ]
 
+/** Requests one full load sends. */
+export const REQUESTS_PER_LOAD = 3 + CUISINE_TYPES.length
+
 const MAX_RADIUS_M = 50_000
 const PRICE: Record<string, number> = {
   PRICE_LEVEL_FREE: 1, PRICE_LEVEL_INEXPENSIVE: 1, PRICE_LEVEL_MODERATE: 2, PRICE_LEVEL_EXPENSIVE: 3, PRICE_LEVEL_VERY_EXPENSIVE: 4,
@@ -86,6 +89,8 @@ export async function fetchGooglePlaces(
   center: { lat: number; lng: number },
   radiusMiles: number,
   onProgress?: (done: number, total: number) => void,
+  /** Called once per request actually sent, so callers can count usage even when a load fails. */
+  onRequest?: () => void,
 ): Promise<{ places: Place[]; skipped: number; requests: number }> {
   const radiusM = Math.min(MAX_RADIUS_M, Math.round(radiusMiles * 1609.34))
   const jobs: [string, number, 'POPULARITY' | 'DISTANCE'][] = [
@@ -101,7 +106,12 @@ export async function fetchGooglePlaces(
   // A few at a time so the phone stays responsive.
   for (let i = 0; i < jobs.length; i += 4) {
     const batch = jobs.slice(i, i + 4)
-    const results = await Promise.allSettled(batch.map(([t, r, rank]) => search(key, center, r, t, rank)))
+    const results = await Promise.allSettled(
+      batch.map(([t, r, rank]) => {
+        onRequest?.()
+        return search(key, center, r, t, rank)
+      }),
+    )
     for (const r of results) {
       done++
       if (r.status === 'fulfilled') {
