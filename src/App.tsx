@@ -157,7 +157,20 @@ export default function App() {
               <FavoriteButton id={recipe.id} name={recipe.name} />
             </span>
           }>
-          <RecipeDetail recipe={recipe} />
+          <RecipeDetail
+            key={recipe.id}
+            recipe={recipe}
+            planAccess={{
+              plan,
+              setPlan,
+              settings,
+              setSettings,
+              showPlan: () => {
+                setRecipeId(null)
+                setTab('plan')
+              },
+            }}
+          />
         </Sheet>
       )}
     </div>

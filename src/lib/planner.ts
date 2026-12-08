@@ -321,3 +321,43 @@ export function moveDay(plan: WeekPlan, from: number, to: number): WeekPlan {
   days[from] = take(plan.days[from], plan.days[to])
   return { ...plan, days }
 }
+
+/** A week with nothing planned yet, for placing recipes by hand before generating. */
+export function emptyPlan(settings: PlanSettings): WeekPlan {
+  return {
+    createdAt: new Date().toISOString(),
+    people: settings.people,
+    days: settings.days.map((d) => ({ enabled: false, profiles: [...d.profiles], meals: {} })),
+  }
+}
+
+/**
+ * Puts a recipe on a day's meal and locks it (from the recipe list). A prepped
+ * lunch takes it for the whole prep. The setup gains that day and meal if it
+ * didn't have them, so generating a new week keeps it.
+ */
+export function placeRecipe(
+  plan: WeekPlan | null,
+  settings: PlanSettings,
+  dayIndex: number,
+  meal: PlannableMeal,
+  recipeId: string,
+): { plan: WeekPlan; settings: PlanSettings } {
+  const base = plan ?? emptyPlan(settings)
+  const sd = settings.days[dayIndex]
+  const daySettings: DaySettings = !sd.enabled
+    ? { ...sd, enabled: true, meals: [meal], prep: null }
+    : sd.meals.includes(meal) || (meal === 'lunch' && sd.prep)
+      ? sd
+      : { ...sd, meals: PLANNABLE_MEALS.filter((m) => m === meal || sd.meals.includes(m)) }
+  const nextSettings = daySettings === sd ? settings : { ...settings, days: settings.days.map((d, i) => (i === dayIndex ? daySettings : d)) }
+
+  const day = base.days[dayIndex]
+  const slot = day.enabled ? day.meals[meal] : undefined
+  if (slot?.prep) return { plan: setPrep(base, slot.prep, recipeId, true), settings: nextSettings }
+  const placed: PlannedMeal = { recipeId, locked: true, servings: slot?.servings ?? servingsFor(nextSettings, dayIndex, meal) }
+  const nextDay: DayPlan = day.enabled
+    ? { ...day, meals: { ...day.meals, [meal]: placed } }
+    : { enabled: true, profiles: [...daySettings.profiles], meals: { [meal]: placed } }
+  return { plan: { ...base, days: base.days.map((d, i) => (i === dayIndex ? nextDay : d)) }, settings: nextSettings }
+}

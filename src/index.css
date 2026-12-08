@@ -408,3 +408,22 @@ button.primary.big.grocery-btn { margin: 6px 0 14px; }
 .print-card .print-colors { margin: 0; }
 /* Setup: keep Generate in reach above the tab bar */
 button.primary.big.sticky-go { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); }
+
+/* ---- Recipe: add to a day, scale servings ---- */
+.add-to-plan-btn {
+  width: 100%; margin: 4px 0 8px; padding: 12px; border-radius: 999px; border: 1px solid var(--accent);
+  background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 1rem;
+}
+.add-to-plan { margin: 4px 0 8px; }
+.add-to-plan h3.flush, .add-to-plan p.flush { margin: 0; }
+.add-to-plan p.flush { margin-bottom: 10px; font-weight: 600; }
+.add-to-plan .chips { margin-bottom: 4px; }
+.add-to-plan .hint { font-size: 0.88rem; color: var(--muted); margin: 10px 0 4px; }
+.add-to-plan .toolbar button.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.ingredients-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 1.2em; }
+.ingredients-head h3 { margin: 0; }
+.scaler { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--muted); }
+.scaler .stepper { gap: 8px; }
+.scaler .stepper button { width: 36px; height: 36px; }
+.scaled-note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.scaled-note .link { padding: 0 4px; }

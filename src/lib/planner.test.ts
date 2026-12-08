@@ -15,6 +15,7 @@ import {
   toggleSlotLock,
   usageOf,
   moveDay,
+  placeRecipe,
 } from './planner'
 import { plannedBatches } from './grocery'
 import type { PlanSettings } from '../types'
@@ -259,5 +260,52 @@ describe('moveDay', () => {
     const fromPrep = moveDay(plan, 1, 4)
     expect(fromPrep.days[1]).toMatchObject({ enabled: true, meals: { lunch: plan.days[1].meals.lunch } })
     expect(fromPrep.days[4].meals).toEqual({ dinner: plan.days[1].meals.dinner })
+  })
+})
+
+describe('placeRecipe', () => {
+  const dinner = RECIPES.find((r) => r.mealTypes.includes('dinner'))!.id
+  const other = RECIPES.filter((r) => r.mealTypes.includes('dinner'))[1].id
+
+  it('starts a week when there is none, with only that meal planned and locked', () => {
+    const s = defaultSettings()
+    const { plan } = placeRecipe(null, s, 2, 'dinner', dinner)
+    expect(plan.days[2]).toMatchObject({ enabled: true, meals: { dinner: { recipeId: dinner, locked: true, servings: 4 } } })
+    expect(plan.days.filter((d) => d.enabled)).toHaveLength(1)
+  })
+
+  it('replaces the meal, keeps its servings, and survives a new week', () => {
+    const s = defaultSettings()
+    let plan = generatePlan(RECIPES, s, seeded(3))
+    plan.days[1].meals.dinner!.servings = 6
+    plan = placeRecipe(plan, s, 1, 'dinner', other).plan
+    expect(plan.days[1].meals.dinner).toMatchObject({ recipeId: other, locked: true, servings: 6 })
+    const next = generatePlan(RECIPES, s, seeded(9), plan)
+    expect(next.days[1].meals.dinner?.recipeId).toBe(other)
+  })
+
+  it('adds the day and meal to the setup when they were not planned', () => {
+    const s = defaultSettings()
+    s.days[5].enabled = false
+    const lunch = RECIPES.find((r) => r.mealTypes.includes('lunch'))!.id
+    let r = placeRecipe(null, s, 5, 'lunch', lunch)
+    expect(r.settings.days[5]).toMatchObject({ enabled: true, meals: ['lunch'] })
+    r = placeRecipe(r.plan, r.settings, 0, 'breakfast', lunch)
+    expect(r.settings.days[0].meals).toEqual(['breakfast', 'dinner'])
+    const next = generatePlan(RECIPES, r.settings, seeded(4), r.plan)
+    expect(next.days[5].meals.lunch?.recipeId).toBe(lunch)
+    expect(next.days[0].meals.breakfast?.recipeId).toBe(lunch)
+    expect(next.days[0].meals.dinner?.recipeId).toBeTruthy()
+  })
+
+  it('a prepped lunch takes the recipe for the whole prep, locked', () => {
+    const s = defaultSettings()
+    for (const i of [0, 1, 2]) s.days[i] = { ...s.days[i], meals: ['lunch', 'dinner'], prep: 'A' }
+    const plan = generatePlan(RECIPES, s, seeded(5))
+    const lunch = RECIPES.find((r) => r.mealTypes.includes('lunch'))!.id
+    const r = placeRecipe(plan, s, 1, 'lunch', lunch)
+    expect(r.plan.prep?.A).toEqual({ recipeId: lunch, locked: true })
+    expect([0, 1, 2].map((i) => r.plan.days[i].meals.lunch?.recipeId)).toEqual([lunch, lunch, lunch])
+    expect(r.settings).toBe(s)
   })
 })
