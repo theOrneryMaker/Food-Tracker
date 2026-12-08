@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Place, SpinSettings } from '../types'
+import type { Place, PlaceCache, SpinSettings } from '../types'
+import type { RefreshCheck } from '../lib/refresh'
 import { pickRandom, type Candidate } from '../lib/pool'
 import { dollars } from '../lib/format'
 import { formatMiles } from '../lib/geo'
@@ -15,12 +16,14 @@ interface Props {
   goToPlaces: () => void
   /** The loaded list is from before addresses kept their country, so "US only" can't tell yet. */
   countryUnknown?: boolean
+  /** The restaurant list and its Refresh button. */
+  list: { cache: PlaceCache | null; hasKey: boolean; refresh: RefreshCheck; loading: string | null; error: string | null; onRefresh: () => void }
 }
 
 const RADII = [5, 10, 15, 20, 30]
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown }: Props) {
+export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown, list }: Props) {
   const [resultId, setResultId] = useState<string | null>(null)
   const [rolling, setRolling] = useState<string | null>(null)
   const timers = useRef<number[]>([])
@@ -109,8 +112,7 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
             <span className="muted">
               {settings.usOnly && countryUnknown ? (
                 <>
-                  Refresh the restaurant list once in{' '}
-                  <button type="button" className="link small" onClick={goToPlaces}>Places</button> so the app can tell which side of the border each place is on.
+                  Refresh the restaurant list once (button at the bottom) so the app can tell which side of the border each place is on.
                 </>
               ) : (
                 'Skip places across the border in Canada.'
@@ -166,6 +168,30 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
               🚫 Not for us
             </button>
           </div>
+        </section>
+      )}
+
+      {list.cache?.source === 'google' && (
+        <section className="card list-card">
+          <div className="row-between">
+            <span>
+              <strong>Restaurant list</strong>
+              <br />
+              <span className="muted">
+                Loaded {new Date(list.cache.fetchedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · {list.cache.places.length} places
+              </span>
+            </span>
+            <button
+              type="button"
+              className="secondary"
+              disabled={!list.hasKey || !!list.loading || !list.refresh.allowed}
+              onClick={list.onRefresh}
+            >
+              {list.loading ?? '🔄 Refresh'}
+            </button>
+          </div>
+          {!list.loading && <p className="fine">{list.hasKey ? list.refresh.why : 'Add your Google key in Places to refresh.'}</p>}
+          {list.error && <p className="warn">{list.error}</p>}
         </section>
       )}
     </>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { HiddenEntry, PlaceCache, TriedEntry } from '../types'
+import type { RefreshCheck } from '../lib/refresh'
 import { dollars } from '../lib/format'
 import { formatMiles, milesBetween } from '../lib/geo'
 
@@ -14,6 +15,7 @@ interface Props {
   loading: string | null
   error: string | null
   onLoadGoogle: () => void
+  refresh: RefreshCheck
   onLoadSample: () => void
   onOpen: (id: string) => void
   onUnhide: (id: string) => void
@@ -67,14 +69,15 @@ export function PlacesView(p: Props) {
               value={p.apiKey}
               onChange={(e) => p.setApiKey(e.target.value.trim())}
             />
-            <p className="fine">The key is saved only on this phone. Loading uses your location and about 35 Google lookups, at most once a day. Spinning uses none.</p>
+            <p className="fine">The key is saved only on this phone. Loading uses your location and about 35 Google lookups. You refresh it by hand, once it's 30 days old or you're 15+ miles from where it was loaded. Spinning uses none.</p>
             <p className="fine">{p.usageLine}</p>
             <div className="form-actions">
               <button type="button" className="link" onClick={p.onLoadSample} disabled={!!p.loading}>Use sample places</button>
-              <button type="button" className="primary" onClick={p.onLoadGoogle} disabled={!p.apiKey || !!p.loading}>
+              <button type="button" className="primary" onClick={p.onLoadGoogle} disabled={!p.apiKey || !!p.loading || !p.refresh.allowed}>
                 {p.loading ?? (p.cache?.source === 'google' ? 'Refresh for here' : 'Load restaurants near me')}
               </button>
             </div>
+            {p.cache?.source === 'google' && !p.loading && <p className="fine">{p.refresh.why}</p>}
             {p.error && <p className="warn">{p.error}</p>}
           </div>
         )}
