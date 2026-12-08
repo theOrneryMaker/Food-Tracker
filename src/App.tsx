@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { PlanSettings, Theme, WeekPlan } from './types'
 import { defaultSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
@@ -8,9 +8,14 @@ import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton } from './lib/favorites'
+import { printPage } from './lib/native'
+import { BackupView } from './components/BackupView'
+import { SharingView } from './components/SharingView'
+import { useSyncState } from './lib/syncStatus'
+import { EatOutView } from './roulette/EatOut'
 import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
 
-type Tab = 'plan' | 'recipes'
+type Tab = 'plan' | 'recipes' | 'eatout'
 const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
   light: { next: 'dark', icon: '☀️', label: 'Light' },
   dark: { next: 'auto', icon: '🌙', label: 'Dark' },
@@ -20,7 +25,18 @@ const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'plan', label: 'Plan', icon: '📅' },
   { id: 'recipes', label: 'Recipes', icon: '📖' },
+  { id: 'eatout', label: 'Eat Out', icon: '🎲' },
 ]
+const isTab = (t: unknown): t is Tab => TABS.some((x) => x.id === t)
+
+/** The old Restaurant Roulette address (and ?tab=eatout) opens straight to Eat Out. */
+function tabFromAddress(): Tab | null {
+  const q = new URLSearchParams(location.search).get('tab')
+  if (!isTab(q)) return null
+  history.replaceState(null, '', location.pathname + location.hash)
+  return q
+}
+const START_TAB = tabFromAddress()
 
 /**
  * Safari, and every browser on iPhone and iPad (they all run Safari's engine), prints in
@@ -35,13 +51,19 @@ function ignoresPageOrientation(): boolean {
 
 export default function App() {
   const [savedTab, setTab] = usePersistentState<Tab>('tab', () => 'plan')
-  const tab: Tab = savedTab === 'recipes' ? 'recipes' : 'plan' // older versions also had a Groceries tab
+  useEffect(() => {
+    if (START_TAB) setTab(START_TAB)
+  }, [setTab])
+  const tab: Tab = isTab(savedTab) ? savedTab : 'plan' // older versions also had a Groceries tab
   const [settings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   const [printMode, setPrintMode] = useState<PrintMode | null>(null)
   const [printPalette, setPrintPalette] = usePersistentState<PrintPalette>('print-palette', () => 'pastel')
   const [recipeId, setRecipeId] = useState<string | null>(null)
+  const [backupOpen, setBackupOpen] = useState(false)
+  const syncState = useSyncState()
+  const closeBackup = useCallback(() => setBackupOpen(false), [])
   const recipe = getRecipe(recipeId)
   const recipesRevision = useRecipesRevision()
 
@@ -72,15 +94,20 @@ export default function App() {
     page.textContent = printMode === 'menu' ? '@page { size: letter landscape; margin: 0.35in; }' : ''
     document.head.append(page)
     if (printMode === 'menu' && ignoresPageOrientation()) document.body.dataset.turnPage = ''
-    const done = () => setPrintMode(null)
-    window.addEventListener('afterprint', done)
     // Wait for the sheet's fonts (the script title) before opening the print dialog.
     let cancelled = false
-    const t = setTimeout(() => void document.fonts.ready.then(() => !cancelled && window.print()), 50)
+    const name = printMode === 'menu' ? 'Weekly Meals' : 'Recipes'
+    const t = setTimeout(
+      () =>
+        void document.fonts.ready
+          .then(() => (cancelled ? undefined : printPage(name)))
+          .catch(() => {})
+          .finally(() => !cancelled && setPrintMode(null)),
+      50,
+    )
     return () => {
       cancelled = true
       clearTimeout(t)
-      window.removeEventListener('afterprint', done)
       delete document.body.dataset.print
       page.remove()
       delete document.body.dataset.turnPage
@@ -91,16 +118,22 @@ export default function App() {
     <>
     <div className="app">
       <header className="app-bar no-print">
-        <span className="app-name">Meal Planner</span>
-        <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
-          <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
-        </button>
+        <span className="app-name">{tab === 'eatout' ? 'Restaurant Roulette' : 'Meal Planner'}</span>
+        <span className="bar-buttons">
+          <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
+            <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
+          </button>
+          <button type="button" className="theme-btn" onClick={() => setBackupOpen(true)}>
+            <span aria-hidden="true">{syncState.kind === 'signed-in' ? (syncState.online ? '☁️' : '⚠️') : '👥'}</span> Share
+          </button>
+        </span>
       </header>
       <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
           <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} printPalette={printPalette} setPrintPalette={setPrintPalette} />
         )}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} />}
+        {tab === 'eatout' && <EatOutView />}
       </main>
       <nav className="tabs no-print" aria-label="Sections">
         {TABS.map((t) => (
@@ -110,6 +143,13 @@ export default function App() {
           </button>
         ))}
       </nav>
+      {backupOpen && (
+        <Sheet title="Family sharing and backup" onClose={closeBackup}>
+          <h3 className="flush">Family sharing</h3>
+          <SharingView />
+          <BackupView />
+        </Sheet>
+      )}
       {recipe && (
         <Sheet title={recipe.name} onClose={() => setRecipeId(null)} action={
             <span className="sheet-actions">

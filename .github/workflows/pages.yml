@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm test
@@ -30,13 +30,6 @@ jobs:
       - run: npm run build -- --base "/${{ github.event.repository.name }}/"
       # Send unknown paths back to the app.
       - run: cp dist/index.html dist/404.html
-      # Restaurant Roulette is a separate app, served from /<repo name>/roulette/.
-      - run: npm ci
-        working-directory: roulette
-      - run: npm test
-        working-directory: roulette
-      - run: npm run build -- --outDir ../dist/roulette --emptyOutDir
-        working-directory: roulette
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

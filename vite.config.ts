@@ -3,6 +3,10 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { readFileSync } from 'node:fs'
 
+// The Android app (npm run build:app) is the same site without the offline service worker:
+// the app already has its files on the phone, and web views handle service workers poorly.
+const forApp = process.env.APP_BUILD === '1'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -13,9 +17,9 @@ export default defineConfig({
         this.emitFile({ type: 'asset', fileName: 'recipes.json', source: JSON.stringify(JSON.parse(readFileSync('src/data/recipes.json', 'utf8'))) })
       },
     },
-    VitePWA({
+    !forApp && VitePWA({
       registerType: 'autoUpdate',
-      // Restaurant Roulette is its own app at ./roulette/; don't answer its pages with the meal planner.
+      // ./roulette/ is a small page that forwards the old Restaurant Roulette address to the Eat Out tab.
       workbox: { navigateFallbackDenylist: [/\/roulette\//] },
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
