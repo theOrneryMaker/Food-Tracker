@@ -270,6 +270,9 @@ input[type='search'], input[type='number'], .add-extra input {
 .eatout .hours th { text-align: left; padding: 3px 16px 3px 0; font-weight: 600; }
 .eatout .hours td { padding: 3px 0; color: var(--muted); }
 
+.eatout .list-card { margin-top: 18px; }
+.eatout .list-card .fine { margin: 8px 0 0; }
+
 /* ---- Backup and restore (settings sheet) ---- */
 .bar-buttons { display: flex; gap: 6px; }
 .sharing .button-row, .backup .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }

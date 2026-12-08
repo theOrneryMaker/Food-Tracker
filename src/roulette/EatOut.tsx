@@ -12,6 +12,7 @@ import { TriedView } from './components/TriedView'
 import { PlacesView } from './components/PlacesView'
 import { PlaceSheet, type VisitInput } from './components/PlaceSheet'
 import { getPosition, type LatLng } from '../lib/native'
+import { refreshCheck, type RefreshCheck } from './lib/refresh'
 
 type Tab = 'spin' | 'tried' | 'places'
 const TABS: { id: Tab; label: string; icon: string }[] = [
@@ -99,6 +100,11 @@ export function EatOutView() {
   async function loadGoogle() {
     setError(null)
     const day = today()
+    const early = refreshCheck(cache, gps, new Date())
+    if (!early.allowed) {
+      setError(early.why)
+      return
+    }
     const block = blockReason(current(usage, day), day, REQUESTS_PER_LOAD)
     if (block) {
       setError(block)
@@ -109,6 +115,11 @@ export function EatOutView() {
     try {
       const center = await getPosition()
       setGps(center)
+      const rule = refreshCheck(cache, center, new Date())
+      if (!rule.allowed) {
+        setError(rule.why)
+        return
+      }
       setLoading('Asking Google…')
       const res = await fetchGooglePlaces(
         apiKey,
@@ -133,6 +144,16 @@ export function EatOutView() {
       if (n) setUsage((u) => ({ ...current(u, day), requests: current(u, day).requests + n }))
       setLoading(null)
     }
+  }
+
+  const refresh: RefreshCheck = refreshCheck(cache, gps, now)
+  const listControls = {
+    cache,
+    hasKey: !!apiKey,
+    refresh,
+    loading,
+    error,
+    onRefresh: () => void loadGoogle(),
   }
 
   const openPlace = open ? places.get(open.id) : undefined
@@ -166,6 +187,7 @@ export function EatOutView() {
             noPlaces={!cache}
             goToPlaces={() => setTab('places')}
             countryUnknown={cache?.source === 'google' && cache.places.some((p) => !p.country)}
+            list={listControls}
           />
         )}
         {tab === 'tried' && <TriedView tried={tried} places={places} onOpen={(id) => setOpen({ id, log: false })} onUpdate={updateTried} />}
@@ -181,6 +203,7 @@ export function EatOutView() {
             loading={loading}
             error={error}
             onLoadGoogle={loadGoogle}
+            refresh={refresh}
             onLoadSample={() => setCache(sampleCache())}
             onOpen={(id) => setOpen({ id, log: false })}
             onUnhide={unhide}
