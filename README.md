@@ -10,15 +10,15 @@ An all-in-one food tracking app for the family. It's a web app that installs to 
 - **Grocery list**: built from the week's recipes, scaled to the number of people eating (in half-batch steps), merged across recipes and grouped by store aisle. Check off what's already on hand, add extra items, then share, download (.txt) or print what's left to buy.
 - **Recipes**: browse and search the pool. Each recipe shows calories and macros per serving, for the whole recipe and per 100 g, plus a calculator for a weighed portion.
 - **Eat Out (Restaurant Roulette)**: spins for a nearby local restaurant, no chains or fast food. Spin (radius up to 30 miles, price, open now, new cuisines only), Tried (visits, stars, notes, go again) and Places (every place on the list, "not for us"). Without a Google Places key it uses made-up sample places (`src/roulette/lib/sample.ts`). With a key (typed in on the phone, never stored in this repo) it loads restaurants near the phone from Google Places (New) Nearby Search, about 35 requests per load, and keeps the list on the phone; spinning never calls Google. The app limits itself to 1 load a day and 900 requests a month (`src/roulette/lib/usage.ts`). `tools/roulette/spending-cap.sh` sets a $5 billing shut-off on the Google project. The old `/roulette/` address forwards to this tab.
-- **Backup and restore** (💾 at the top): copies everything saved on the device into one block of text or a file, and puts it back. That's how data moves from the website into the Android app, or to another phone.
+- **Family sharing** (👥 Share at the top): sign in with email and password and both phones share the week plan, groceries, favorites, hidden recipes, servings and Eat Out's lists and Google key. Theme and the open tab stay per phone. Data lives in a free Firebase project (`meal-planner-cf696`, Spark plan, no billing) in Cloud Firestore, one document per saved key under `households/family/data/` (`src/lib/sync.ts`). Shared data wins on sign-in; anything not shared yet is added from the phone. Accounts are made only in the Firebase console (Authentication → Users → Add user); sign-up from the app is turned off, and the database rules allow only signed-in users. To test on a computer, run the Firebase emulators (auth 9099, firestore 8080) and build with `VITE_FIREBASE_EMULATOR=1`.
+- **Backup and restore** (in the same panel): copies everything saved on the device into one block of text or a file, and puts it back. That's how data moves from the website into the Android app, or to another phone.
 
-Plans, checkmarks and lists are saved on each device (`src/lib/storage.ts`; meal planner keys start with `food-tracker:v1:`, Eat Out keys with `roulette:v1:`). There is no server and no shared AI key.
+Plans, checkmarks and lists are saved on each device (`src/lib/storage.ts`; meal planner keys start with `food-tracker:v1:`, Eat Out keys with `roulette:v1:`), and copied to the family's shared database when signed in. There is no server of our own and no shared AI key.
 
 ## Coming next
 
 - Calorie tracker (log what you eat).
 - Add your own recipes, with your own serving count and weight.
-- Sync between family devices (shared data that both phones can edit).
 
 ## Recipe data
 

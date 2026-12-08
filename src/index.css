@@ -272,8 +272,8 @@ input[type='search'], input[type='number'], .add-extra input {
 
 /* ---- Backup and restore (settings sheet) ---- */
 .bar-buttons { display: flex; gap: 6px; }
-.backup .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
-.backup button.secondary, .backup .file-btn {
+.sharing .button-row, .backup .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.sharing button.secondary, .backup button.secondary, .backup .file-btn {
   display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--card);
   border-radius: 999px; padding: 10px 16px; font-weight: 600; min-height: 44px; color: var(--ink); cursor: pointer;
 }
@@ -281,6 +281,8 @@ input[type='search'], input[type='number'], .add-extra input {
 .backup textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 0.85rem; margin-bottom: 10px; resize: vertical; }
 .backup .notice { margin-top: 12px; background: color-mix(in srgb, var(--warn) 10%, var(--card)); }
 .backup .flush-top { margin-top: 0; }
+.sharing input[type='email'], .sharing input[type='password'] { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; margin-bottom: 6px; }
+.sharing { margin-bottom: 8px; }
 
 @media print {
   :root, :root[data-theme] { --bg: #fff; --card: #fff; --ink: #000; --muted: #555; --line: #bbb; --accent-soft: #eee; color-scheme: light; }

@@ -1,6 +1,6 @@
 # Food Tracker: notes for Claude
 
-A family meal planner (weekly plan generator, grocery list, recipes with calories) for Josh, who mostly uses his phone. Vite + React + TypeScript, installable PWA. Data lives in each device's browser storage: no backend and no shared AI keys. Restaurant Roulette is the Eat Out tab (`src/roulette/`). The Android app wraps the same web app with Capacitor (`android/`, see README "Android app"), so keep it free of server-only features and put any website/app difference in `src/lib/native.ts`. Shared family data (both phones editing the same lists) is planned for later.
+A family meal planner (weekly plan generator, grocery list, recipes with calories) for Josh, who mostly uses his phone. Vite + React + TypeScript, installable PWA. Data lives in each device's browser storage: no backend and no shared AI keys. Restaurant Roulette is the Eat Out tab (`src/roulette/`). The Android app wraps the same web app with Capacitor (`android/`, see README "Android app"), so keep it free of server-only features and put any website/app difference in `src/lib/native.ts`. Family sharing syncs the keys in `SHARED_KEYS` (`src/lib/storage.ts`) through a free Firebase project with email and password sign-in (`src/lib/sync.ts`, README "Family sharing"); keep the Firebase project on the no-cost Spark plan.
 
 ## Working with Josh
 

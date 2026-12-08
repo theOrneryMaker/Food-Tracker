@@ -10,6 +10,8 @@ import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton } from './lib/favorites'
 import { printPage } from './lib/native'
 import { BackupView } from './components/BackupView'
+import { SharingView } from './components/SharingView'
+import { useSyncState } from './lib/syncStatus'
 import { EatOutView } from './roulette/EatOut'
 import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
 
@@ -60,6 +62,7 @@ export default function App() {
   const [printPalette, setPrintPalette] = usePersistentState<PrintPalette>('print-palette', () => 'pastel')
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const [backupOpen, setBackupOpen] = useState(false)
+  const syncState = useSyncState()
   const closeBackup = useCallback(() => setBackupOpen(false), [])
   const recipe = getRecipe(recipeId)
   const recipesRevision = useRecipesRevision()
@@ -121,7 +124,7 @@ export default function App() {
             <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
           </button>
           <button type="button" className="theme-btn" onClick={() => setBackupOpen(true)}>
-            <span aria-hidden="true">💾</span> Backup
+            <span aria-hidden="true">{syncState.kind === 'signed-in' ? (syncState.online ? '☁️' : '⚠️') : '👥'}</span> Share
           </button>
         </span>
       </header>
@@ -141,7 +144,9 @@ export default function App() {
         ))}
       </nav>
       {backupOpen && (
-        <Sheet title="Backup and restore" onClose={closeBackup}>
+        <Sheet title="Family sharing and backup" onClose={closeBackup}>
+          <h3 className="flush">Family sharing</h3>
+          <SharingView />
           <BackupView />
         </Sheet>
       )}

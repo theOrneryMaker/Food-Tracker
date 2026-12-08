@@ -38,12 +38,12 @@ export function BackupView() {
 
   return (
     <div className="backup">
-      <p className="intro">
-        Everything you've saved lives on this phone: the week plan, favorites, hidden recipes, settings, and Eat Out's
-        lists and Google key. A backup copies all of it so you can move it {isNativeApp ? 'from the website into this app' : 'into the Android app'} or to another phone.
+      <h3>Backup and restore</h3>
+      <p className="fine">
+        A backup copies everything saved on this phone (week plan, favorites, hidden recipes, settings, Eat Out lists and
+        Google key) into one block of text, to keep or to move to another phone. With family sharing on you rarely need it.
       </p>
 
-      <h3>Back up</h3>
       <div className="button-row">
         <button type="button" className="primary" onClick={() => void copy()}>Copy backup</button>
         {!isNativeApp && <button type="button" className="secondary" onClick={saveFile}>Save as a file</button>}
@@ -56,7 +56,7 @@ export function BackupView() {
         </>
       )}
 
-      <h3>Restore</h3>
+      <h3 className="small-head">Restore</h3>
       <p className="fine">Paste a backup here, or open a backup file. Restoring replaces what's saved on this phone.</p>
       <textarea rows={4} placeholder="Paste the backup here" value={text} onChange={(e) => (setText(e.target.value), setSure(false))} />
       <label className="secondary file-btn">

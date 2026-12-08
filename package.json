@@ -17,6 +17,7 @@
     "@capacitor/core": "^9.1.0",
     "@capacitor/geolocation": "^9.0.0",
     "@fontsource/dancing-script": "^5.3.1",
+    "firebase": "^13.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
