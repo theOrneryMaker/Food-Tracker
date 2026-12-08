@@ -50,6 +50,18 @@ interface GPlace {
   businessStatus?: string
 }
 
+/** The country at the end of Google's full address: "US", "CA", or the name as Google wrote it. */
+export function countryOf(formattedAddress: string | undefined): string | undefined {
+  const last = formattedAddress?.split(',').pop()?.trim()
+  if (!last) return undefined
+  if (/^(USA|US|United States( of America)?)$/i.test(last)) return 'US'
+  if (/^(Canada|CA)$/i.test(last)) return 'CA'
+  // An address without a country part ends in a state and ZIP code, like "VT 05830".
+  if (/^[A-Z]{2} \d{5}(-\d{4})?$/.test(last)) return 'US'
+  if (/^[A-Z]{2} [A-Z]\d[A-Z] ?\d[A-Z]\d$/i.test(last)) return 'CA'
+  return last
+}
+
 const titleCase = (s: string) => s.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
 export function cuisineOf(p: { primaryType?: string; primaryTypeDisplayName?: { text: string }; types?: string[] }): string {
@@ -144,6 +156,7 @@ export async function fetchGooglePlaces(
     ratingCount: p.userRatingCount,
     hours: p.regularOpeningHours?.periods,
     mapsUrl: p.googleMapsUri,
+    country: countryOf(p.formattedAddress),
   }))
   return { places, skipped: skipped.length, requests: jobs.length }
 }

@@ -13,12 +13,14 @@ interface Props {
   onHide: (place: Place) => void
   noPlaces: boolean
   goToPlaces: () => void
+  /** The loaded list is from before addresses kept their country, so "US only" can't tell yet. */
+  countryUnknown?: boolean
 }
 
 const RADII = [5, 10, 15, 20, 30]
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces }: Props) {
+export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown }: Props) {
   const [resultId, setResultId] = useState<string | null>(null)
   const [rolling, setRolling] = useState<string | null>(null)
   const timers = useRef<number[]>([])
@@ -98,6 +100,23 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
         <label className="check-row">
           <input type="checkbox" checked={settings.openNow} onChange={(e) => setSettings({ ...settings, openNow: e.target.checked })} />
           <span><strong>Open now</strong></span>
+        </label>
+        <label className="check-row">
+          <input type="checkbox" checked={!!settings.usOnly} onChange={(e) => setSettings({ ...settings, usOnly: e.target.checked })} />
+          <span>
+            <strong>US only</strong>
+            <br />
+            <span className="muted">
+              {settings.usOnly && countryUnknown ? (
+                <>
+                  Refresh the restaurant list once in{' '}
+                  <button type="button" className="link small" onClick={goToPlaces}>Places</button> so the app can tell which side of the border each place is on.
+                </>
+              ) : (
+                'Skip places across the border in Canada.'
+              )}
+            </span>
+          </span>
         </label>
         <label className="check-row">
           <input type="checkbox" checked={settings.newCuisineOnly} onChange={(e) => setSettings({ ...settings, newCuisineOnly: e.target.checked })} />

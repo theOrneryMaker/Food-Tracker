@@ -19,6 +19,8 @@ export interface Place {
   ratingCount?: number
   hours?: Period[]
   mapsUrl?: string
+  /** "US", "CA" or another country name, read from Google's full address. Missing on lists loaded before it was added. */
+  country?: string
 }
 
 export interface TriedEntry {
@@ -42,6 +44,8 @@ export interface SpinSettings {
   prices: number[]
   openNow: boolean
   newCuisineOnly: boolean
+  /** Skip places outside the United States (handy right on the Canadian border). */
+  usOnly?: boolean
 }
 
 export interface PlaceCache {

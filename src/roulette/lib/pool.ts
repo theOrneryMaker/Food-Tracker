@@ -36,6 +36,7 @@ export function buildPool({ places, here, settings, tried, hidden, now }: PoolIn
     if (settings.prices.length > 0 && place.price != null && !settings.prices.includes(place.price)) continue
     const open = isOpenAt(place.hours, now)
     if (settings.openNow && open === false) continue
+    if (settings.usOnly && place.country && place.country !== 'US') continue
     if (settings.newCuisineOnly && doneCuisines.has(place.cuisine.toLowerCase())) continue
     pool.push({ place, miles, open, again: !!t })
   }

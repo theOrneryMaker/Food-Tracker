@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildPool, pickRandom } from './pool'
+import { countryOf } from './google'
 import { sampleCache, SAMPLE_CENTER } from './sample'
 import type { SpinSettings } from '../types'
 
@@ -41,5 +42,24 @@ describe('pool', () => {
   it('does not land on the same place twice in a row', () => {
     const pool = buildPool({ places: cache.places.slice(0, 2), here: SAMPLE_CENTER, settings: base, tried: {}, hidden: {}, now })
     for (let i = 0; i < 10; i++) expect(pickRandom(pool, pool[0].place.id)?.place.id).toBe(pool[1].place.id)
+  })
+})
+
+describe('US only', () => {
+  it('reads the country from the end of the address', () => {
+    expect(countryOf('12 Main St, Derby Line, VT 05830, USA')).toBe('US')
+    expect(countryOf('45 Rue Dufferin, Stanstead, QC J0B 3E5, Canada')).toBe('CA')
+    expect(countryOf('12 Main St, Derby Line, VT 05830')).toBe('US')
+    expect(countryOf('45 Rue Dufferin, Stanstead, QC J0B 3E5')).toBe('CA')
+    expect(countryOf(undefined)).toBeUndefined()
+  })
+  it('skips places outside the US, and keeps places whose country is unknown', () => {
+    const now = new Date('2026-12-07T19:00:00')
+    const mk = (id: string, country?: string) => ({ id, name: id, cuisine: 'Thai', lat: 0, lng: 0, address: '', price: null, country })
+    const places = [mk('us', 'US'), mk('ca', 'CA'), mk('old')]
+    const settings = { radiusMiles: 30, prices: [], openNow: false, newCuisineOnly: false }
+    const ids = (usOnly: boolean) => buildPool({ places, here: { lat: 0, lng: 0 }, settings: { ...settings, usOnly }, tried: {}, hidden: {}, now }).map((c) => c.place.id)
+    expect(ids(false)).toEqual(['us', 'ca', 'old'])
+    expect(ids(true)).toEqual(['us', 'old'])
   })
 })

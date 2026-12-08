@@ -165,6 +165,7 @@ export function EatOutView() {
             onHide={hide}
             noPlaces={!cache}
             goToPlaces={() => setTab('places')}
+            countryUnknown={cache?.source === 'google' && cache.places.some((p) => !p.country)}
           />
         )}
         {tab === 'tried' && <TriedView tried={tried} places={places} onOpen={(id) => setOpen({ id, log: false })} onUpdate={updateTried} />}
