@@ -20,6 +20,8 @@ export interface RecipeIngredient {
   optional: boolean
   kcal: number
   aisle: string | null
+  /** Family recipes: the ingredient line as it was written. */
+  line?: string
 }
 
 export interface Recipe {
@@ -44,6 +46,11 @@ export interface Recipe {
   ingredients: RecipeIngredient[]
   steps: string[]
   notes?: string
+  /** Family recipes (added in the app): the web page it came from, and who added it. */
+  sourceUrl?: string
+  addedBy?: string
+  /** Family recipes: how many ingredient lines aren't counted in the calories. */
+  uncounted?: number
   /** How long it keeps once made (for meal prep). */
   storage: { fridgeDays: number; freezes: boolean; tip: string }
 }

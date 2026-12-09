@@ -167,3 +167,12 @@ export async function resetPassword(email: string): Promise<string> {
 export function signOut() {
   void fbSignOut(auth)
 }
+
+/** A short-lived proof of sign-in for our own small server (the recipe page relay), or null when signed out. */
+export async function idToken(): Promise<string | null> {
+  try {
+    return (await auth.currentUser?.getIdToken()) ?? null
+  } catch {
+    return null
+  }
+}

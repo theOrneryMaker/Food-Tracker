@@ -8,8 +8,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Our own plugin for printing (see PrinterPlugin.java).
+        // Our own plugins for printing and for links shared to the app.
         registerPlugin(PrinterPlugin.class);
+        registerPlugin(ShareTargetPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
