@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PROFILES, RECIPES, recipesUpdated } from '../lib/recipes'
+import { PROFILES, RECIPES, isFamilyRecipe, recipesUpdated } from '../lib/recipes'
 import { PLANNABLE_MEALS } from '../types'
 import { round } from '../lib/format'
 import { ChipGroup, toggle } from './Chips'
@@ -7,12 +7,14 @@ import { RecipeMark, useFavorites } from '../lib/favorites'
 
 const MEALS = PLANNABLE_MEALS.map((m) => ({ id: m, label: m[0].toUpperCase() + m.slice(1) }))
 
-export function RecipesView({ openRecipe }: { openRecipe: (id: string) => void }) {
+export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string) => void; addRecipe: () => void }) {
   const [q, setQ] = useState('')
   const [meals, setMeals] = useState<string[]>([])
   const [profiles, setProfiles] = useState<string[]>([])
   const [favOnly, setFavOnly] = useState(false)
   const [outOnly, setOutOnly] = useState(false)
+  const [familyOnly, setFamilyOnly] = useState(false)
+  const familyCount = RECIPES.filter((r) => isFamilyRecipe(r.id)).length
   const fav = useFavorites()
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -22,15 +24,19 @@ export function RecipesView({ openRecipe }: { openRecipe: (id: string) => void }
         (meals.length === 0 || meals.some((m) => r.mealTypes.includes(m as never))) &&
         profiles.every((p) => r.profiles.includes(p)) &&
         (!favOnly || fav.ids.includes(r.id)) &&
-        (!outOnly || fav.disliked.includes(r.id)),
+        (!outOnly || fav.disliked.includes(r.id)) &&
+        (!familyOnly || isFamilyRecipe(r.id)),
     ).sort((a, b) => a.name.localeCompare(b.name))
-  }, [q, meals, profiles, favOnly, outOnly, fav.ids, fav.disliked])
+  }, [q, meals, profiles, favOnly, outOnly, familyOnly, fav.ids, fav.disliked])
   return (
     <>
       <div className="view-head">
         <h1>Recipes</h1>
         <span className="muted">{list.length} of {RECIPES.length}</span>
       </div>
+      <button type="button" className="primary big add-recipe-btn" onClick={addRecipe}>
+        + Add a recipe from a link
+      </button>
       <input type="search" placeholder="Search by name or ingredient" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="chips">
         <button type="button" className={favOnly ? 'chip on' : 'chip'} aria-pressed={favOnly} onClick={() => setFavOnly(!favOnly)}>
@@ -38,6 +44,9 @@ export function RecipesView({ openRecipe }: { openRecipe: (id: string) => void }
         </button>
         <button type="button" className={outOnly ? 'chip on' : 'chip'} aria-pressed={outOnly} onClick={() => setOutOnly(!outOnly)}>
           👎 Kept out{fav.disliked.length > 0 && ` (${fav.disliked.length})`}
+        </button>
+        <button type="button" className={familyOnly ? 'chip on' : 'chip'} aria-pressed={familyOnly} onClick={() => setFamilyOnly(!familyOnly)}>
+          🏠 Family{familyCount > 0 && ` (${familyCount})`}
         </button>
       </div>
       <ChipGroup label="Meal" options={MEALS} selected={meals} onToggle={(id) => setMeals(toggle(meals, id))} />
@@ -49,6 +58,7 @@ export function RecipesView({ openRecipe }: { openRecipe: (id: string) => void }
               <strong>
                 <RecipeMark id={r.id} />
                 {r.name}
+                {isFamilyRecipe(r.id) && <span className="family-mark" aria-label="Family recipe"> 🏠</span>}
               </strong>
               <span className="muted">
                 {round(r.nutrition.perServing.kcal)} kcal/serving · serves {r.servings} · {r.prepMinutes + r.cookMinutes} min
@@ -60,7 +70,9 @@ export function RecipesView({ openRecipe }: { openRecipe: (id: string) => void }
             ? 'No favorites yet. Open a recipe and tap ♡ to add one.'
             : outOnly && fav.disliked.length === 0
               ? 'Nothing kept out. Open a recipe and tap 👎 to keep it out of the random rotation.'
-              : 'No recipes match.'}</li>}
+              : familyOnly && familyCount === 0
+                ? 'No family recipes yet. Tap “Add a recipe from a link” above.'
+                : 'No recipes match.'}</li>}
       </ul>
       <p className="muted small-note">Recipes updated {new Date(recipesUpdated() + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}. New ones arrive on their own when the app opens.</p>
     </>

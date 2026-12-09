@@ -31,6 +31,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: './',
         scope: './',
+        // Android: the installed site shows up in the Share menu, to import a recipe link.
+        share_target: { action: './', method: 'GET', params: { title: 'share-title', text: 'share-text', url: 'share-url' } },
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },

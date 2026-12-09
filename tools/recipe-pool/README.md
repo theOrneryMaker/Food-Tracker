@@ -34,6 +34,7 @@ This is the how-to for adding recipes, written so any Claude session (or person)
    ```sh
    tools/recipe-pool/fetch-usda.sh        # once per machine: USDA SR28 data via npm
    python3 tools/recipe-pool/build.py     # rewrites src/data/recipes.json; "problems: []" means it worked
+   python3 tools/recipe-pool/foods.py     # if catalog.py changed: rewrites src/data/foods.json (food list for in-app recipe import)
    npm test
    ```
    Look over the printed row for each new recipe (kcal per serving, profiles) and make sure it makes sense.

@@ -8,6 +8,15 @@ An all-in-one food tracking app for the family. It's a web app that installs to 
 - **Printing**: a half-page weekly menu (portrait calendar) and the week's recipes, one per page, with amounts scaled for your household.
 - **Light, dark or auto theme**: switch it from the tab bar.
 - **Grocery list**: built from the week's recipes, scaled to the number of people eating (in half-batch steps), merged across recipes and grouped by store aisle. Check off what's already on hand, add extra items, then share, download (.txt) or print what's left to buy.
+- **Add and edit recipes** (Recipes tab → **+ Add a recipe from a link**): paste a recipe page's link, or in the Android app tap **Share** on a recipe page in the browser and pick Meal Planner. The app reads the page's standard recipe card (schema.org `Recipe` JSON-LD, which most recipe sites include for Google; no AI, nothing guessed), matches each ingredient line to a food for calories (`src/data/foods.json`: the recipe-pool catalog first, then USDA SR28), and shows a form to check before saving. You can also type a recipe in. Every recipe has **✏️ Edit this recipe**: family recipes change in place, and editing a starter recipe saves the family's version in its place (with "Undo my changes" to go back). Family recipes are saved under `food-tracker:v1:family-recipes`, shared through family sharing like the plan (one database document, so roughly 150 recipes fit). Code: `src/lib/import/`, `src/components/AddRecipe.tsx`, `RecipeForm.tsx`.
+  - The Android app fetches pages itself. The website can't read other sites, so it asks the **recipe relay** (`functions/recipe-relay/`, a small Google Cloud function in the Firebase project) which answers only signed-in family members and returns only the page's recipe blocks. The relay needs the Firebase project on the pay-as-you-go Blaze plan (it stays inside the free allowance at family use). Deploy or update it from Google Cloud Shell:
+    ```sh
+    git clone https://github.com/theOrneryMaker/Food-Tracker && cd Food-Tracker/functions/recipe-relay
+    gcloud functions deploy recipePage --gen2 --region=us-central1 --runtime=nodejs22 --source=. --entry-point=recipePage \
+      --trigger-http --allow-unauthenticated --max-instances=2 --memory=256Mi --timeout=30s --project=meal-planner-cf696
+    ```
+    The app calls `https://us-central1-meal-planner-cf696.cloudfunctions.net/recipePage` (`src/lib/import/fetch.ts`).
+  - To rebuild the food list after changing `tools/recipe-pool/catalog.py`: `python3 tools/recipe-pool/foods.py`.
 - **Recipes**: browse and search the pool. Each recipe shows calories and macros per serving, for the whole recipe and per 100 g, plus a calculator for a weighed portion.
 - **Eat Out (Restaurant Roulette)**: spins for a nearby local restaurant, no chains or fast food. Spin (radius up to 30 miles, price, open now, new cuisines only), Tried (visits, stars, notes, go again) and Places (every place on the list, "not for us"). Without a Google Places key it uses made-up sample places (`src/roulette/lib/sample.ts`). With a key (typed in on the phone, never stored in this repo) it loads restaurants near the phone from Google Places (New) Nearby Search, about 35 requests per load, and keeps the list on the phone; spinning never calls Google. The app limits itself to 1 load a day and 900 requests a month (`src/roulette/lib/usage.ts`). `tools/roulette/spending-cap.sh` sets a $5 billing shut-off on the Google project. The old `/roulette/` address forwards to this tab.
 - **Family sharing** (👥 Share at the top): sign in with email and password and both phones share the week plan, groceries, favorites, hidden recipes, servings and Eat Out's lists and Google key. Theme and the open tab stay per phone. Data lives in a free Firebase project (`meal-planner-cf696`, Spark plan, no billing) in Cloud Firestore, one document per saved key under `households/family/data/` (`src/lib/sync.ts`). Shared data wins on sign-in; anything not shared yet is added from the phone. Accounts are made only in the Firebase console (Authentication → Users → Add user); sign-up from the app is turned off, and the database rules allow only signed-in users. To test on a computer, run the Firebase emulators (auth 9099, firestore 8080) and build with `VITE_FIREBASE_EMULATOR=1`.
@@ -18,7 +27,6 @@ Plans, checkmarks and lists are saved on each device (`src/lib/storage.ts`; meal
 ## Coming next
 
 - Calorie tracker (log what you eat).
-- Add your own recipes, with your own serving count and weight.
 
 ## Recipe data
 

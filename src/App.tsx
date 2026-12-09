@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import type { PlanSettings, Theme, WeekPlan } from './types'
 import { defaultSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
@@ -8,12 +8,17 @@ import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton } from './lib/favorites'
-import { printPage } from './lib/native'
+import { printPage, onSharedText } from './lib/native'
+import { findUrl } from './lib/import/page'
+import type { AddStart } from './components/AddRecipe'
 import { BackupView } from './components/BackupView'
 import { SharingView } from './components/SharingView'
 import { useSyncState } from './lib/syncStatus'
 import { EatOutView } from './roulette/EatOut'
 import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
+
+// The add/edit recipe screen and its food list load only when opened.
+const AddRecipe = lazy(() => import('./components/AddRecipe'))
 
 type Tab = 'plan' | 'recipes' | 'eatout'
 const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
@@ -62,6 +67,14 @@ export default function App() {
   const [printPalette, setPrintPalette] = usePersistentState<PrintPalette>('print-palette', () => 'pastel')
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const [backupOpen, setBackupOpen] = useState(false)
+  const [addStart, setAddStart] = useState<AddStart | null>(null)
+  // Closing the editor goes back to the recipe it was editing.
+  const closeAdd = useCallback(() => {
+    setAddStart((cur) => {
+      if (cur && 'editId' in cur) setRecipeId(cur.editId)
+      return null
+    })
+  }, [])
   const syncState = useSyncState()
   const closeBackup = useCallback(() => setBackupOpen(false), [])
   const recipe = getRecipe(recipeId)
@@ -78,6 +91,19 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [tab])
+
+  // A recipe link shared to the app (Android Share menu): open it in Add a recipe.
+  useEffect(
+    () =>
+      onSharedText((text) => {
+        const url = findUrl(text)
+        if (!url) return
+        setRecipeId(null)
+        setTab('recipes')
+        setAddStart({ url })
+      }),
+    [setTab],
+  )
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -132,7 +158,7 @@ export default function App() {
         {tab === 'plan' && (
           <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} printPalette={printPalette} setPrintPalette={setPrintPalette} />
         )}
-        {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} />}
+        {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} addRecipe={() => setAddStart({})} />}
         {tab === 'eatout' && <EatOutView />}
       </main>
       <nav className="tabs no-print" aria-label="Sections">
@@ -157,7 +183,26 @@ export default function App() {
               <FavoriteButton id={recipe.id} name={recipe.name} />
             </span>
           }>
-          <RecipeDetail recipe={recipe} />
+          <RecipeDetail
+            recipe={recipe}
+            onEdit={() => {
+              setRecipeId(null)
+              setAddStart({ editId: recipe.id })
+            }}
+          />
+        </Sheet>
+      )}
+      {addStart && (
+        <Sheet title={'editId' in addStart ? `Edit: ${getRecipe(addStart.editId)?.name ?? 'recipe'}` : 'Add a recipe'} onClose={closeAdd}>
+          <Suspense fallback={<p className="muted">Loading…</p>}>
+            <AddRecipe
+              start={addStart}
+              onDone={(id) => {
+                setAddStart(null)
+                setRecipeId(id ?? null)
+              }}
+            />
+          </Suspense>
         </Sheet>
       )}
     </div>
