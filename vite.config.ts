@@ -26,11 +26,13 @@ export default defineConfig({
         name: 'Meal Planner',
         short_name: 'Food',
         description: 'Weekly meal plans, grocery lists and calories for the family.',
-        theme_color: '#2f7d4f',
-        background_color: '#f7f4ee',
+        theme_color: '#1f7a4d',
+        background_color: '#ffffff',
         display: 'standalone',
         start_url: './',
         scope: './',
+        // Android: the installed site shows up in the Share menu, to import a recipe link.
+        share_target: { action: './', method: 'GET', params: { title: 'share-title', text: 'share-text', url: 'share-url' } },
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },

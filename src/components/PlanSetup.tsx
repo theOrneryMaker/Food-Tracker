@@ -1,3 +1,4 @@
+import { Icon } from './Icon'
 import { useState } from 'react'
 import type { DaySettings, PlanSettings, PlannableMeal, PrepKey } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, PREP_KEYS, prepName } from '../types'
@@ -113,7 +114,10 @@ function PrepEditor({ settings, onChange }: { settings: PlanSettings; onChange: 
   const anyPrep = PREP_KEYS.some((k) => prepDays(settings.days, k).length > 0)
   return (
     <div className="card prep-setup">
-      <h2>🥡 Lunch prep</h2>
+      <h2 className="with-icon">
+        <Icon name="takeout" />
+        Lunch prep
+      </h2>
       <p className="muted small">Cook lunch once and pack it for several days. Pick the days each prep covers.</p>
       <div className="row-between">
         <label>People eating prepped lunch</label>
@@ -209,7 +213,8 @@ export function PlanSetup({
       <PrepEditor settings={settings} onChange={onChange} />
 
       <button type="button" className="primary big sticky-go" disabled={!anything} onClick={onGenerate}>
-        🎲 Generate week
+        <Icon name="shuffle" />
+        Generate week
       </button>
     </section>
   )

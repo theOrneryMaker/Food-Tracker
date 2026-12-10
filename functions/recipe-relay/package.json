@@ -1,0 +1,13 @@
+{
+  "name": "recipe-relay",
+  "private": true,
+  "description": "Fetches a recipe page for the Meal Planner website and returns only its recipe blocks (JSON-LD).",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": { "node": "22" },
+  "scripts": { "test": "node --test check.js" },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^4.0.0",
+    "firebase-admin": "^13.0.0"
+  }
+}

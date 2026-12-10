@@ -4,6 +4,7 @@ import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { placeRecipe, prepDays } from '../lib/planner'
 import { dayRange } from '../lib/format'
+import { Icon } from './Icon'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -28,10 +29,12 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
   if (done)
     return (
       <div className="add-to-plan card">
-        <p className="flush">✅ Added to {done} and locked 🔒.</p>
+        <p className="flush">
+          <Icon name="check" /> Added to {done} and locked.
+        </p>
         <div className="toolbar">
           <button type="button" onClick={showPlan}>
-            📅 See the plan
+            <Icon name="plan" /> See the plan
           </button>
           <button type="button" className="ghost" onClick={() => { setDone(null); setDay(null) }}>
             Add to another day
@@ -43,7 +46,7 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
   if (!open)
     return (
       <button type="button" className="add-to-plan-btn" onClick={() => setOpen(true)}>
-        📅 Add to a day
+        <Icon name="plan" /> Add to a day
       </button>
     )
 
@@ -63,7 +66,9 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
   return (
     <div className="add-to-plan card">
       <div className="row-between">
-        <h3 className="flush">📅 Add to a day</h3>
+        <h3 className="flush">
+          <Icon name="plan" /> Add to a day
+        </h3>
         <button type="button" className="link" onClick={() => setOpen(false)}>
           Cancel
         </button>
@@ -96,7 +101,13 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
         </p>
       )}
       <button type="button" className="primary big" disabled={day === null} onClick={add}>
-        {day === null ? 'Pick a day' : `🔒 Add to ${DAY_NAMES[day]} ${meal} and lock`}
+        {day === null ? (
+          'Pick a day'
+        ) : (
+          <>
+            <Icon name="lock" /> Add to {DAY_NAMES[day]} {meal} and lock
+          </>
+        )}
       </button>
     </div>
   )

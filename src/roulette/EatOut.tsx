@@ -13,12 +13,14 @@ import { PlacesView } from './components/PlacesView'
 import { PlaceSheet, type VisitInput } from './components/PlaceSheet'
 import { getPosition, type LatLng } from '../lib/native'
 import { refreshCheck, type RefreshCheck } from './lib/refresh'
+import { Band } from '../components/Band'
+import { Icon, type IconName } from '../components/Icon'
 
 type Tab = 'spin' | 'tried' | 'places'
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'spin', label: 'Spin', icon: '🎲' },
-  { id: 'tried', label: 'Tried', icon: '✅' },
-  { id: 'places', label: 'Places', icon: '📍' },
+const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'spin', label: 'Spin', icon: 'shuffle' },
+  { id: 'tried', label: 'Tried', icon: 'check' },
+  { id: 'places', label: 'Places', icon: 'pin' },
 ]
 const DEFAULT_SETTINGS: SpinSettings = { radiusMiles: 15, prices: [], openNow: true, newCuisineOnly: false }
 
@@ -160,13 +162,22 @@ export function EatOutView() {
 
   return (
     <div className="eatout">
-      <div className="segmented" role="tablist" aria-label="Eat Out sections">
-        {TABS.map((t) => (
-          <button key={t.id} type="button" role="tab" className={tab === t.id ? 'on' : ''} aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
-            <span aria-hidden="true">{t.icon}</span> {t.label}
-          </button>
-        ))}
-      </div>
+      <Band>
+        <div className="band-head">
+          <div>
+            <h1>Eat Out</h1>
+            <p>{cache?.source === 'google' ? `${cache.places.length} places near you` : 'Spin for somewhere new tonight'}</p>
+          </div>
+        </div>
+        <div className="band-segmented" role="tablist" aria-label="Eat Out sections">
+          {TABS.map((t) => (
+            <button key={t.id} type="button" role="tab" className={tab === t.id ? 'on' : ''} aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
+              <Icon name={t.icon} size={18} />
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </Band>
         {cache?.source === 'sample' && tab !== 'places' && (
           <p className="sample-note">Sample places in a made-up town until Google is connected.</p>
         )}
@@ -188,6 +199,9 @@ export function EatOutView() {
             goToPlaces={() => setTab('places')}
             countryUnknown={cache?.source === 'google' && cache.places.some((p) => !p.country)}
             list={listControls}
+            here={here}
+            apiKey={apiKey}
+            live={cache?.source === 'google'}
           />
         )}
         {tab === 'tried' && <TriedView tried={tried} places={places} onOpen={(id) => setOpen({ id, log: false })} onUpdate={updateTried} />}

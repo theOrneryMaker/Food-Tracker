@@ -72,3 +72,35 @@ export function setupBackButton() {
     else void App.minimizeApp()
   })
 }
+
+/** Our own small Android plugin that hands over text shared to the app (ShareTargetPlugin.java). */
+const ShareTarget = registerPlugin<{
+  addListener(event: 'shared', fn: (data: { text?: string }) => void): Promise<{ remove: () => Promise<void> }>
+}>('ShareTarget')
+
+/**
+ * Text shared to the app: from Android's Share menu in the app, or the installed website's
+ * share target on Android (manifest share_target, which opens ./?share-text=…).
+ * Calls `fn` for anything waiting now and anything shared later. Returns a stop function.
+ */
+export function onSharedText(fn: (text: string) => void): () => void {
+  const q = new URLSearchParams(location.search)
+  const shared = [q.get('share-text'), q.get('share-url'), q.get('share-title')].filter(Boolean).join(' ')
+  if (shared) {
+    for (const k of ['share-text', 'share-url', 'share-title']) q.delete(k)
+    const rest = q.toString()
+    history.replaceState(null, '', location.pathname + (rest ? `?${rest}` : '') + location.hash)
+    fn(shared)
+  }
+  if (!isNativeApp) return () => {}
+  let stopped = false
+  let handle: { remove: () => Promise<void> } | null = null
+  void ShareTarget.addListener('shared', (d) => d.text && fn(d.text)).then((h) => {
+    if (stopped) void h.remove()
+    else handle = h
+  })
+  return () => {
+    stopped = true
+    void handle?.remove()
+  }
+}

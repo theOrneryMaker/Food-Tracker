@@ -18,6 +18,8 @@ export const SHARED_KEYS = [
   'food-tracker:v1:disliked',
   'food-tracker:v1:grocery-checks',
   'food-tracker:v1:grocery-extras',
+  'food-tracker:v1:family-recipes',
+  'food-tracker:v1:printed-cards',
   'roulette:v1:settings',
   'roulette:v1:places',
   'roulette:v1:tried',
@@ -66,6 +68,23 @@ export function applyRemote(fullKey: string, raw: string) {
   if (readRaw(fullKey) === raw) return
   writeRaw(fullKey, raw)
   listeners.get(fullKey)?.forEach((l) => l(raw))
+}
+
+/** Be told whenever a key changes, here or on the other phone. Returns a function that stops it. */
+export function watchKey(fullKey: string, fn: (raw: string | null) => void): () => void {
+  let set = listeners.get(fullKey)
+  if (!set) listeners.set(fullKey, (set = new Set()))
+  set.add(fn)
+  return () => void set.delete(fn)
+}
+
+/** Save a value outside a component (shared with the other phone like any other change). */
+export function saveValue(fullKey: string, value: unknown) {
+  const raw = JSON.stringify(value)
+  if (raw === readRaw(fullKey)) return
+  writeRaw(fullKey, raw)
+  listeners.get(fullKey)?.forEach((l) => l(raw))
+  onUserChange?.(fullKey, raw)
 }
 
 export function makePersistentState(prefix: StoragePrefix) {

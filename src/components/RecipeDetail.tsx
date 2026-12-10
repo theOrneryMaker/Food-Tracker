@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Macros, Recipe } from '../types'
-import { NUTRITION_SOURCE, profileLabel } from '../lib/recipes'
+import { NUTRITION_SOURCE, isFamilyRecipe, profileLabel, starterRecipe } from '../lib/recipes'
 import { formatAmount, round, storageText } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
 import { AddToPlan, type PlanAccess } from './AddToPlan'
@@ -34,7 +34,7 @@ function MacroRow({ label, m, sub }: { label: string; m: Macros; sub?: string })
 
 const scale = (m: Macros, f: number): Macros => ({ kcal: m.kcal * f, protein: m.protein * f, carbs: m.carbs * f, fat: m.fat * f, fiber: m.fiber * f })
 
-export function RecipeDetail({ recipe, planAccess }: { recipe: Recipe; planAccess?: PlanAccess }) {
+export function RecipeDetail({ recipe, planAccess, onEdit }: { recipe: Recipe; planAccess?: PlanAccess; onEdit?: () => void }) {
   const [grams, setGrams] = useState('')
   const [servings, setServings] = useState(recipe.servings)
   const factor = servings / recipe.servings
@@ -49,6 +49,20 @@ export function RecipeDetail({ recipe, planAccess }: { recipe: Recipe; planAcces
         <p className="kept-out">👎 Kept out of the random rotation. You can still pick it by hand. Tap 👎 again to put it back.</p>
       )}
       {recipe.description && <p className="lead">{recipe.description}</p>}
+      {isFamilyRecipe(recipe.id) && (
+        <p className="family-note">
+          🏠 {starterRecipe(recipe.id) ? 'Starter recipe, changed by the family' : 'Family recipe'}
+          {recipe.addedBy && ` · ${starterRecipe(recipe.id) ? 'changed' : 'added'} by ${recipe.addedBy}`}
+          {recipe.sourceUrl && (
+            <>
+              {' · '}
+              <a href={recipe.sourceUrl} target="_blank" rel="noreferrer">
+                {recipe.source || 'original page'}
+              </a>
+            </>
+          )}
+        </p>
+      )}
       <p className="meta">
         {recipe.cuisine} · {time} min ({recipe.prepMinutes} prep, {recipe.cookMinutes} cook) · serves {recipe.servings}
         {recipe.servingNote && ` (${recipe.servingNote})`}
@@ -104,6 +118,9 @@ export function RecipeDetail({ recipe, planAccess }: { recipe: Recipe; planAcces
           <output>{g > 0 ? `${round((per100.kcal * g) / 100)} kcal` : ''}</output>
         </span>
       </label>
+      {!!recipe.uncounted && (
+        <p className="warn">{recipe.uncounted} {recipe.uncounted === 1 ? 'ingredient isn’t' : 'ingredients aren’t'} counted in these calories. Tap Edit below to fix.</p>
+      )}
       {recipe.weightIsEstimate && (
         <p className="fine">
           Weights are estimates. For accurate per-gram numbers, weigh the finished dish. Source: {NUTRITION_SOURCE.name}.
@@ -157,6 +174,11 @@ export function RecipeDetail({ recipe, planAccess }: { recipe: Recipe; planAcces
         ))}
       </ol>
       {recipe.notes && <p className="fine">Note: {recipe.notes}</p>}
+      {onEdit && (
+        <button type="button" className="chip edit-recipe-btn no-print" onClick={onEdit}>
+          Edit this recipe
+        </button>
+      )}
     </article>
   )
 }

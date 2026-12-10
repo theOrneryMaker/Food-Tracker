@@ -11,7 +11,7 @@ A family meal planner (weekly plan generator, grocery list, recipes with calorie
 
 ## Adding recipes
 
-See [tools/recipe-pool/README.md](tools/recipe-pool/README.md). Recipes are defined in Python under `tools/recipe-pool/` and built into `src/data/recipes.json`, with calories from USDA SR28. Josh collects new ones in the **Recipe Inbox** folder in his Google Drive.
+See [tools/recipe-pool/README.md](tools/recipe-pool/README.md). Recipes are defined in Python under `tools/recipe-pool/` and built into `src/data/recipes.json`, with calories from USDA SR28. Josh collects new ones in the **Recipe Inbox** folder in his Google Drive. Separately, the family can add and edit recipes in the app itself (import from a link, README "Add and edit recipes"); those live in the shared database, not in `recipes.json`.
 
 ## Commands
 

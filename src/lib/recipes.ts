@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import bundled from '../data/recipes.json'
 import type { Profile, Recipe } from '../types'
+import { readSaved, saveValue, watchKey } from './storage'
 
 // The recipe list ships inside the app, and the website also serves it as
 // recipes.json. Each time the app opens it checks that file, and when the
@@ -18,12 +19,15 @@ type RecipeData = {
 }
 
 const CACHE_KEY = 'food-tracker:v1:recipes-cache'
+/** Recipes the family added in the app (imported from websites or typed in). Shared between phones. */
+export const FAMILY_KEY = 'food-tracker:v1:family-recipes'
 const URL = import.meta.env.VITE_RECIPES_URL || `${import.meta.env.BASE_URL}recipes.json`
 
 export let RECIPES: Recipe[] = []
 export let PROFILES: Profile[] = []
 export let NUTRITION_SOURCE = { name: '', method: '' }
 let current: RecipeData
+let family: Recipe[] = []
 let byId = new Map<string, Recipe>()
 let revision = 0
 const listeners = new Set<() => void>()
@@ -43,10 +47,32 @@ function newer(d: RecipeData): boolean {
 
 function apply(d: RecipeData) {
   current = d
-  RECIPES = d.recipes
   PROFILES = d.profiles
   NUTRITION_SOURCE = d.nutritionSource
+  merge()
+}
+
+/** The pool plus the family's own recipes. */
+function merge() {
+  // A family recipe with a starter recipe's id is the family's edited copy of it, and takes its place.
+  const mine = new Map(family.map((r) => [r.id, r]))
+  RECIPES = [...current.recipes.map((r) => mine.get(r.id) ?? r), ...family.filter((r) => !current.recipes.some((p) => p.id === r.id))]
   byId = new Map(RECIPES.map((r) => [r.id, r]))
+}
+
+function changed() {
+  revision++
+  listeners.forEach((l) => l())
+}
+
+function loadFamily(raw: string | null) {
+  let list: unknown
+  try {
+    list = raw == null ? [] : JSON.parse(raw)
+  } catch {
+    return
+  }
+  family = Array.isArray(list) ? list.filter((r): r is Recipe => typeof r?.id === 'string' && Array.isArray(r.ingredients) && !!r.nutrition) : []
 }
 
 apply(bundled as unknown as RecipeData)
@@ -57,6 +83,38 @@ try {
   else if (raw) localStorage.removeItem(CACHE_KEY) // older than this app's own list
 } catch {
   /* no storage: use the built-in list */
+}
+loadFamily(JSON.stringify(readSaved<Recipe[]>(FAMILY_KEY) ?? []))
+merge()
+watchKey(FAMILY_KEY, (raw) => {
+  loadFamily(raw)
+  merge()
+  changed()
+})
+
+export function familyRecipes(): Recipe[] {
+  return family
+}
+
+/** Add a family recipe, or replace it when one with the same id exists. */
+export function saveFamilyRecipe(r: Recipe) {
+  const i = family.findIndex((x) => x.id === r.id)
+  saveValue(FAMILY_KEY, i >= 0 ? family.map((x) => (x.id === r.id ? r : x)) : [...family, r])
+}
+
+/** True when the family added this recipe or changed it. */
+export function isFamilyRecipe(id: string): boolean {
+  return family.some((r) => r.id === id)
+}
+
+/** The starter list's own version of a recipe (before any family edits), if it has one. */
+export function starterRecipe(id: string): Recipe | undefined {
+  return current.recipes.find((r) => r.id === id)
+}
+
+/** Delete a family recipe. For an edited starter recipe, this puts the original back. */
+export function deleteFamilyRecipe(id: string) {
+  saveValue(FAMILY_KEY, family.filter((x) => x.id !== id))
 }
 
 /** Fetch the website's recipes.json and switch to it if it is newer. Fails quietly offline. */
@@ -72,8 +130,7 @@ export async function refreshRecipes(): Promise<boolean> {
     } catch {
       /* storage full: the new list still works until the app closes */
     }
-    revision++
-    listeners.forEach((l) => l())
+    changed()
     return true
   } catch {
     return false
