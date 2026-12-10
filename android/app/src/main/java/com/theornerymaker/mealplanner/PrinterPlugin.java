@@ -1,6 +1,7 @@
 package com.theornerymaker.mealplanner;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
@@ -29,6 +30,8 @@ public class PrinterPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             try {
                 WebView webView = getBridge().getWebView();
+                // The web view's own background fills the page margins on printouts; keep it white.
+                webView.setBackgroundColor(Color.WHITE);
                 PrintManager printManager = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
                 PrintDocumentAdapter inner = webView.createPrintDocumentAdapter(name);
                 printManager.print(name, new FinishingAdapter(inner, call), new PrintAttributes.Builder().build());
