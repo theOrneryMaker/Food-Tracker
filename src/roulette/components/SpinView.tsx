@@ -4,6 +4,9 @@ import type { RefreshCheck } from '../lib/refresh'
 import { pickRandom, type Candidate } from '../lib/pool'
 import { dollars } from '../lib/format'
 import { formatMiles } from '../lib/geo'
+import type { LatLng } from '../../lib/native'
+import { Icon } from '../../components/Icon'
+import { PlaceMap } from './PlaceMap'
 
 interface Props {
   pool: Candidate[]
@@ -18,12 +21,17 @@ interface Props {
   countryUnknown?: boolean
   /** The restaurant list and its Refresh button. */
   list: { cache: PlaceCache | null; hasKey: boolean; refresh: RefreshCheck; loading: string | null; error: string | null; onRefresh: () => void }
+  /** Where distances are measured from, for the map. */
+  here: LatLng
+  apiKey: string
+  /** A real Google list (not the sample town), so a real map can be shown. */
+  live: boolean
 }
 
 const RADII = [5, 10, 15, 20, 30]
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown, list }: Props) {
+export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown, list, here, apiKey, live }: Props) {
   const [resultId, setResultId] = useState<string | null>(null)
   const [rolling, setRolling] = useState<string | null>(null)
   const timers = useRef<number[]>([])
@@ -135,7 +143,8 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
       </p>
 
       <button type="button" className="primary big spin-btn" disabled={pool.length === 0 || rolling != null} onClick={spin}>
-        🎲 {result ? 'Spin again' : 'Spin'}
+        <Icon name="shuffle" size={22} />
+        {result ? 'Spin again' : 'Spin'}
       </button>
 
       {rolling && (
@@ -146,16 +155,22 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
 
       {result && !rolling && (
         <section ref={resultRef} className="card result" aria-live="polite">
+          <PlaceMap place={result.place} here={here} apiKey={apiKey} live={live} />
           <p className="eyebrow">Tonight you're trying…</p>
           <button type="button" className="result-name as-link" onClick={() => onOpen(result.place)}>{result.place.name}</button>
           <p className="meta">
-            <span className="tag">{result.place.cuisine}</span> {dollars(result.place.price)}
-            {result.place.rating != null && <> · ★ {result.place.rating.toFixed(1)}</>} · {formatMiles(result.miles)}
+            <span className="tag">{result.place.cuisine}</span>
+            {result.place.price != null && <span className="tag butter">{dollars(result.place.price)}</span>}
+            {result.place.rating != null && <span className="tag butter">★ {result.place.rating.toFixed(1)}</span>}
+            <span className="tag plain">{formatMiles(result.miles)}</span>
+            {result.open != null && <span className={result.open ? 'tag open' : 'tag closed'}>{result.open ? 'Open now' : 'Closed now'}</span>}
           </p>
-          {result.open != null && <p className={result.open ? 'open-now' : 'closed-now'}>{result.open ? 'Open now' : 'Closed now'}</p>}
           {result.again && <p className="muted">You've been here before and marked it "go again".</p>}
           <div className="result-actions">
-            <button type="button" className="primary" onClick={() => onOpen(result.place, true)}>✅ We went</button>
+            <button type="button" className="primary" onClick={() => onOpen(result.place, true)}>
+              <Icon name="check" size={18} />
+              We went
+            </button>
             <button type="button" className="secondary" onClick={() => onOpen(result.place)}>Details</button>
             <button
               type="button"
@@ -165,7 +180,8 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
                 setResultId(null)
               }}
             >
-              🚫 Not for us
+              <Icon name="hide" size={18} />
+              Not for us
             </button>
           </div>
         </section>
@@ -187,7 +203,12 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
               disabled={!list.hasKey || !!list.loading || !list.refresh.allowed}
               onClick={list.onRefresh}
             >
-              {list.loading ?? '🔄 Refresh'}
+              {list.loading ?? (
+                <>
+                  <Icon name="swap" size={18} />
+                  Refresh
+                </>
+              )}
             </button>
           </div>
           {!list.loading && <p className="fine">{list.hasKey ? list.refresh.why : 'Add your Google key in Places to refresh.'}</p>}

@@ -137,7 +137,7 @@ export function RecipeDetail({ recipe, onEdit }: { recipe: Recipe; onEdit?: () =
       {recipe.notes && <p className="fine">Note: {recipe.notes}</p>}
       {onEdit && (
         <button type="button" className="chip edit-recipe-btn no-print" onClick={onEdit}>
-          ✏️ Edit this recipe
+          Edit this recipe
         </button>
       )}
     </article>

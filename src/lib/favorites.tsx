@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react'
+import { Icon } from '../components/Icon'
 import { usePersistentState } from './storage'
 import type { Prefs } from './planner'
 
@@ -67,7 +68,7 @@ export function FavoriteButton({ id, name }: { id: string; name: string }) {
       aria-label={on ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
       onClick={() => toggle(id)}
     >
-      {on ? '♥' : '♡'}
+      <Icon name="heart" size={20} className={on ? 'filled' : ''} />
     </button>
   )
 }
@@ -83,7 +84,7 @@ export function DislikeButton({ id, name }: { id: string; name: string }) {
       aria-label={on ? `Put ${name} back in the rotation` : `Keep ${name} out of the rotation`}
       onClick={() => toggleDislike(id)}
     >
-      👎
+      <Icon name="thumbdown" size={20} />
     </button>
   )
 }
@@ -93,14 +94,14 @@ export function RecipeMark({ id }: { id: string }) {
   const { isFavorite, isDisliked } = useFavorites()
   if (isFavorite(id))
     return (
-      <span className="fav-mark" aria-label="Favorite">
-        ♥{' '}
+      <span className="fav-mark" role="img" aria-label="Favorite">
+        <Icon name="heart" size={15} className="filled" />
       </span>
     )
   if (isDisliked(id))
     return (
-      <span className="dislike-mark" aria-label="Kept out of the rotation">
-        👎{' '}
+      <span className="dislike-mark" role="img" aria-label="Kept out of the rotation">
+        <Icon name="thumbdown" size={15} />
       </span>
     )
   return null
