@@ -6,8 +6,8 @@ const config: CapacitorConfig = {
   appName: 'Meal Planner',
   webDir: 'dist',
   android: {
-    // Ask Android for a green status bar area and our light background while loading.
-    backgroundColor: '#f7f4ee',
+    // White behind the page while loading, and around printouts.
+    backgroundColor: '#ffffff',
   },
 }
 

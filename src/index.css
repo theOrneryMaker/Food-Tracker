@@ -386,7 +386,10 @@ input[type='search'], input[type='number'], .add-extra input {
 @media print {
   :root, :root[data-theme] { --bg: #fff; --card: #fff; --ink: #000; --muted: #555; --line: #bbb; --accent-soft: #eee; color-scheme: light; }
   @page { size: letter portrait; margin: 0.5in; }
-  body { font-size: 11pt; background: #fff; }
+  /* White page edges: never print the screen's green header color or the app's background
+     around the sheet (most printers can't print to the edge). */
+  html, body { background: #fff !important; }
+  body { font-size: 11pt; }
   .no-print, .tabs, .view-head, .grocery li.have { display: none !important; }
   .print-only { display: block; margin-bottom: 12px; }
   .app main { padding: 0; max-width: none; }
