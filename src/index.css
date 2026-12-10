@@ -529,3 +529,28 @@ button.primary.big.sticky-go { position: sticky; bottom: calc(76px + env(safe-ar
 .danger-btn.on { background: var(--warn); color: #fff; }
 .family-note { font-size: 0.9rem; margin: 0 0 8px; }
 .edit-recipe-btn { margin-top: 14px; }
+
+/* Print options on the plan screen: ink, and which recipe cards */
+.ink-switch { display: inline-grid; grid-auto-flow: column; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+.ink-switch button { border: 0; background: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+.ink-switch button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.ink-dot { width: 14px; height: 14px; border-radius: 50%; }
+.ink-dot.color { background: conic-gradient(var(--band) 0 33%, var(--tomato) 0 66%, var(--butter) 0); }
+.ink-dot.bw { background: linear-gradient(90deg, #111 50%, #fff 50%); border: 1.5px solid #111; }
+.pick-list { list-style: none; margin: 8px 0 16px; padding: 0; }
+.pick-list li { border-top: 1px solid var(--line); }
+.pick-list label { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pick-list input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.printed-tag { color: var(--accent); font-weight: 600; }
+
+/* Black and white printouts: outlines instead of colored fills */
+.print-week-sheet.ink-bw { --pg: #111; --pg-soft: #fff; --pt: #111; --pt-soft: #fff; --pb-soft: #fff; --pb-ink: #111; }
+.ink-bw .print-badge { background: #fff; color: #111; border: 2px solid #111; }
+.ink-bw .week-rows li { background: #fff; border-color: #999; }
+.ink-bw .week-rows .day-block { border: 1.5px solid #111; }
+.ink-bw .week-rows .dish.tone-print { color: #111; border-color: #999; }
+.ink-bw .week-rows li.blank { border-color: #aaa; }
+.ink-bw .shop-list h2 { border-color: #999; }
+.ink-bw.print-recipes-sheet .card-head { background: #fff; color: #111; border: 2px solid #111; }
+.ink-bw.print-recipes-sheet .dish.tone-print { color: #111; border: 1.5px solid #111; }
+.ink-bw.print-recipes-sheet h2 { color: #111; border-color: #999; }

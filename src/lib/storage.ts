@@ -19,6 +19,7 @@ export const SHARED_KEYS = [
   'food-tracker:v1:grocery-checks',
   'food-tracker:v1:grocery-extras',
   'food-tracker:v1:family-recipes',
+  'food-tracker:v1:printed-cards',
   'roulette:v1:settings',
   'roulette:v1:places',
   'roulette:v1:tried',

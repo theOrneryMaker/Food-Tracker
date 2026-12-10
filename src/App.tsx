@@ -15,7 +15,7 @@ import { BackupView } from './components/BackupView'
 import { SharingView } from './components/SharingView'
 import { useSyncState } from './lib/syncStatus'
 import { EatOutView } from './roulette/EatOut'
-import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
+import { PrintMenu, PrintRecipes, type PrintInk, type PrintMode } from './components/PrintSheets'
 import { AppMark, Icon, type IconName } from './components/Icon'
 import { BandContext } from './components/Band'
 
@@ -66,6 +66,14 @@ export default function App() {
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   const [printMode, setPrintMode] = useState<PrintMode | null>(null)
+  const [printCards, setPrintCards] = useState<string[] | undefined>(undefined)
+  const [printInk, setPrintInk] = usePersistentState<PrintInk>('print-ink', () => 'color')
+  const [printed, setPrinted] = usePersistentState<string[]>('printed-cards', () => [])
+  const print = (mode: PrintMode, cards?: string[]) => {
+    setPrintCards(cards)
+    if (mode === 'recipes' && cards) setPrinted((was) => [...new Set([...was, ...cards.map((k) => k.split(':')[0])])])
+    setPrintMode(mode)
+  }
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const [backupOpen, setBackupOpen] = useState(false)
   const [bandEl, setBandEl] = useState<HTMLElement | null>(null)
@@ -170,7 +178,7 @@ export default function App() {
       <div className="app-body">
       <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
-          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
+          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={print} ink={printInk} setInk={setPrintInk} printed={printed} />
         )}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} addRecipe={() => setAddStart({})} />}
         {tab === 'eatout' && <EatOutView />}
@@ -224,8 +232,8 @@ export default function App() {
         </Sheet>
       )}
     </div>
-    {plan && printMode === 'menu' && <PrintMenu plan={plan} />}
-    {plan && printMode === 'recipes' && <PrintRecipes plan={plan} />}
+    {plan && printMode === 'menu' && <PrintMenu plan={plan} ink={printInk} />}
+    {plan && printMode === 'recipes' && <PrintRecipes plan={plan} ink={printInk} only={printCards} />}
     </>
   )
 }

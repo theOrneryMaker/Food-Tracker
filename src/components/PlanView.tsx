@@ -22,7 +22,8 @@ import { PlanSetup } from './PlanSetup'
 import { GroceryView } from './GroceryView'
 import { Sheet } from './Sheet'
 import { RecipePicker } from './RecipePicker'
-import type { PrintMode } from './PrintSheets'
+import type { PrintInk, PrintMode } from './PrintSheets'
+import { PrintCards } from './PrintCards'
 import { Band } from './Band'
 import { Icon } from './Icon'
 import { DishIcon, toneFor } from './DishIcon'
@@ -37,17 +38,26 @@ export function PlanView({
   setPlan,
   openRecipe,
   print,
+  ink,
+  setInk,
+  printed,
 }: {
   settings: PlanSettings
   setSettings: (s: PlanSettings) => void
   plan: WeekPlan | null
   setPlan: (p: WeekPlan | null) => void
   openRecipe: (id: string) => void
-  print: (mode: PrintMode) => void
+  print: (mode: PrintMode, cards?: string[]) => void
+  ink: PrintInk
+  setInk: (ink: PrintInk) => void
+  /** Recipe ids whose cards were printed before. */
+  printed: string[]
 }) {
   const [editing, setEditing] = useState(plan === null)
   const fav = useFavorites()
   const [shopping, setShopping] = useState(false)
+  const [choosingCards, setChoosingCards] = useState(false)
+  const closeCards = useCallback(() => setChoosingCards(false), [])
   const closeShopping = useCallback(() => setShopping(false), [])
   const [picking, setPicking] = useState<{ day: number; meal: PlannableMeal } | { prep: PrepKey } | null>(null)
 
@@ -371,17 +381,37 @@ export function PlanView({
       </button>
       <section className="card print-card">
         <h2>Print</h2>
+        <div className="ink-switch" role="radiogroup" aria-label="Print in">
+          {(['color', 'bw'] as const).map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={ink === k} className={ink === k ? 'on' : ''} onClick={() => setInk(k)}>
+              <span className={`ink-dot ${k}`} aria-hidden="true" />
+              {k === 'color' ? 'Color' : 'Black & white'}
+            </button>
+          ))}
+        </div>
         <div className="toolbar">
           <button type="button" onClick={() => print('menu')}>
             <Icon name="print" />
             Week &amp; shopping list
           </button>
-          <button type="button" onClick={() => print('recipes')}>
+          <button type="button" onClick={() => setChoosingCards(true)}>
             <Icon name="print" />
-            Recipe cards
+            Recipe cards…
           </button>
         </div>
       </section>
+      {choosingCards && (
+        <Sheet title="Print recipe cards" onClose={closeCards}>
+          <PrintCards
+            plan={plan}
+            printed={printed}
+            onPrint={(keys) => {
+              setChoosingCards(false)
+              print('recipes', keys)
+            }}
+          />
+        </Sheet>
+      )}
       {shopping && (
         <Sheet title="Grocery list" onClose={closeShopping}>
           <GroceryView plan={plan} />

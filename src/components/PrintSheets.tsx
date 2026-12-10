@@ -9,6 +9,11 @@ import { Icon } from './Icon'
 import { DishIcon, toneFor } from './DishIcon'
 
 export type PrintMode = 'menu' | 'recipes'
+/** Full color, or black and white to save colored ink. */
+export type PrintInk = 'color' | 'bw'
+
+/** Names one recipe card: a prep batch, or a recipe at a serving size. */
+export const cardKey = (c: { recipe: { id: string }; prep?: string; servings: number }) => `${c.recipe.id}:${c.prep ?? c.servings}`
 
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
@@ -92,7 +97,7 @@ function useShoppingList(ref: React.RefObject<HTMLElement | null>) {
  * left half and the shopping list with checkboxes on the right half.
  * Every day keeps its row, so blank days print as space to write in.
  */
-export function PrintMenu({ plan }: { plan: WeekPlan }) {
+export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: PrintInk }) {
   const ref = useRef<HTMLElement>(null)
   useFitText(ref, 10, 6)
   useShoppingList(ref)
@@ -102,7 +107,7 @@ export function PrintMenu({ plan }: { plan: WeekPlan }) {
     .filter((a) => a.items.length > 0)
   const extraNeed = extras.filter((e) => !have[e.id])
   return (
-    <section className="print-sheet print-week-sheet" ref={ref}>
+    <section className={`print-sheet print-week-sheet ink-${ink}`} ref={ref}>
       <div className="week-half">
         <h1 className="print-title">
           <span className="print-badge green">
@@ -196,16 +201,16 @@ function useFitCards(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /** The week's recipes as half-page cards, two per sheet, with amounts scaled for the household. */
-export function PrintRecipes({ plan }: { plan: WeekPlan }) {
+export function PrintRecipes({ plan, ink = 'color', only }: { plan: WeekPlan; ink?: PrintInk; only?: string[] }) {
   const ref = useRef<HTMLElement>(null)
   useFitCards(ref)
   return (
-    <section className="print-sheet print-recipes-sheet" ref={ref}>
-      {plannedRecipes(plan, getRecipe).map(({ recipe: r, batches, servings, servedAt, prep }) => {
+    <section className={`print-sheet print-recipes-sheet ink-${ink}`} ref={ref}>
+      {plannedRecipes(plan, getRecipe).filter((c) => !only || only.includes(cardKey(c))).map(({ recipe: r, batches, servings, servedAt, prep }) => {
         const days = servedAt.map((s) => s.day)
         const advice = prep ? prepAdvice(r, days) : null
         return (
-        <article key={`${r.id}:${prep ?? servings}`} className="print-recipe">
+        <article key={cardKey({ recipe: r, prep, servings })} className="print-recipe">
           <header className="card-head">
             <DishIcon recipe={r} tone="print" size={24} />
             <h1>
