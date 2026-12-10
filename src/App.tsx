@@ -15,22 +15,24 @@ import { BackupView } from './components/BackupView'
 import { SharingView } from './components/SharingView'
 import { useSyncState } from './lib/syncStatus'
 import { EatOutView } from './roulette/EatOut'
-import { PrintMenu, PrintRecipes, type PrintMode, type PrintPalette } from './components/PrintSheets'
+import { PrintMenu, PrintRecipes, type PrintMode } from './components/PrintSheets'
+import { AppMark, Icon, type IconName } from './components/Icon'
+import { BandContext } from './components/Band'
 
 // The add/edit recipe screen and its food list load only when opened.
 const AddRecipe = lazy(() => import('./components/AddRecipe'))
 
 type Tab = 'plan' | 'recipes' | 'eatout'
-const THEMES: Record<Theme, { next: Theme; icon: string; label: string }> = {
-  light: { next: 'dark', icon: '☀️', label: 'Light' },
-  dark: { next: 'auto', icon: '🌙', label: 'Dark' },
-  auto: { next: 'light', icon: '🌗', label: 'Auto' },
+const THEMES: Record<Theme, { next: Theme; icon: IconName; label: string }> = {
+  light: { next: 'dark', icon: 'sun', label: 'Light' },
+  dark: { next: 'auto', icon: 'moon', label: 'Dark' },
+  auto: { next: 'light', icon: 'auto', label: 'Auto' },
 }
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'plan', label: 'Plan', icon: '📅' },
-  { id: 'recipes', label: 'Recipes', icon: '📖' },
-  { id: 'eatout', label: 'Eat Out', icon: '🎲' },
+const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'plan', label: 'Plan', icon: 'plan' },
+  { id: 'recipes', label: 'Recipes', icon: 'recipes' },
+  { id: 'eatout', label: 'Eat Out', icon: 'eatout' },
 ]
 const isTab = (t: unknown): t is Tab => TABS.some((x) => x.id === t)
 
@@ -64,9 +66,9 @@ export default function App() {
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   const [printMode, setPrintMode] = useState<PrintMode | null>(null)
-  const [printPalette, setPrintPalette] = usePersistentState<PrintPalette>('print-palette', () => 'pastel')
   const [recipeId, setRecipeId] = useState<string | null>(null)
   const [backupOpen, setBackupOpen] = useState(false)
+  const [bandEl, setBandEl] = useState<HTMLElement | null>(null)
   const [addStart, setAddStart] = useState<AddStart | null>(null)
   // Closing the editor goes back to the recipe it was editing.
   const closeAdd = useCallback(() => {
@@ -108,7 +110,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#2a2c30' : '#2f7d4f')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#16432c' : '#1f7a4d')
   }, [theme])
 
   // Printing the menu or recipes: render that sheet, print, then go back.
@@ -143,28 +145,44 @@ export default function App() {
   return (
     <>
     <div className="app">
-      <header className="app-bar no-print">
-        <span className="app-name">{tab === 'eatout' ? 'Restaurant Roulette' : 'Meal Planner'}</span>
-        <span className="bar-buttons">
-          <button type="button" className="theme-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} onClick={() => setTheme(THEMES[theme].next)}>
-            <span aria-hidden="true">{THEMES[theme].icon}</span> {THEMES[theme].label}
-          </button>
-          <button type="button" className="theme-btn" onClick={() => setBackupOpen(true)}>
-            <span aria-hidden="true">{syncState.kind === 'signed-in' ? (syncState.online ? '☁️' : '⚠️') : '👥'}</span> Share
-          </button>
-        </span>
+      <header className="band no-print">
+        <div className="app-bar">
+          <AppMark size={36} />
+          <span className="app-name">Meal Planner</span>
+          <span className="bar-buttons">
+            <button type="button" className="band-btn" aria-label={`Theme: ${THEMES[theme].label}. Tap to change.`} title={`Theme: ${THEMES[theme].label}`} onClick={() => setTheme(THEMES[theme].next)}>
+              <Icon name={THEMES[theme].icon} />
+            </button>
+            <button
+              type="button"
+              className="band-btn"
+              aria-label={syncState.kind === 'signed-in' ? (syncState.online ? 'Family sharing: on' : 'Family sharing: offline') : 'Family sharing and backup'}
+              title="Family sharing"
+              onClick={() => setBackupOpen(true)}
+            >
+              <Icon name={syncState.kind === 'signed-in' ? (syncState.online ? 'cloud' : 'alert') : 'people'} />
+            </button>
+          </span>
+        </div>
+        <div className="band-slot" ref={setBandEl} />
       </header>
+      <BandContext.Provider value={bandEl}>
+      <div className="app-body">
       <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
-          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} printPalette={printPalette} setPrintPalette={setPrintPalette} />
+          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={setPrintMode} />
         )}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} addRecipe={() => setAddStart({})} />}
         {tab === 'eatout' && <EatOutView />}
       </main>
+      </div>
+      </BandContext.Provider>
       <nav className="tabs no-print" aria-label="Sections">
         {TABS.map((t) => (
           <button key={t.id} type="button" className={tab === t.id ? 'on' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => setTab(t.id)}>
-            <span aria-hidden="true">{t.icon}</span>
+            <span className="tab-pill">
+              <Icon name={t.icon} size={24} />
+            </span>
             {t.label}
           </button>
         ))}
@@ -206,7 +224,7 @@ export default function App() {
         </Sheet>
       )}
     </div>
-    {plan && printMode === 'menu' && <PrintMenu plan={plan} palette={printPalette} />}
+    {plan && printMode === 'menu' && <PrintMenu plan={plan} />}
     {plan && printMode === 'recipes' && <PrintRecipes plan={plan} />}
     </>
   )

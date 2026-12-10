@@ -70,7 +70,7 @@ export function GroceryView({ plan }: { plan: WeekPlan }) {
 
       <div className="toolbar no-print">
         <button type="button" onClick={share}>
-          📤 Share
+          Share
         </button>
         <button type="button" onClick={download}>
           ⬇️ Download

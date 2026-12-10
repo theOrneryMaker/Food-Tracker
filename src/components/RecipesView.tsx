@@ -4,6 +4,9 @@ import { PLANNABLE_MEALS } from '../types'
 import { round } from '../lib/format'
 import { ChipGroup, toggle } from './Chips'
 import { RecipeMark, useFavorites } from '../lib/favorites'
+import { Band } from './Band'
+import { Icon } from './Icon'
+import { DishIcon, toneFor } from './DishIcon'
 
 const MEALS = PLANNABLE_MEALS.map((m) => ({ id: m, label: m[0].toUpperCase() + m.slice(1) }))
 
@@ -30,23 +33,33 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
   }, [q, meals, profiles, favOnly, outOnly, familyOnly, fav.ids, fav.disliked])
   return (
     <>
-      <div className="view-head">
-        <h1>Recipes</h1>
-        <span className="muted">{list.length} of {RECIPES.length}</span>
-      </div>
-      <button type="button" className="primary big add-recipe-btn" onClick={addRecipe}>
-        + Add a recipe from a link
-      </button>
-      <input type="search" placeholder="Search by name or ingredient" value={q} onChange={(e) => setQ(e.target.value)} />
+      <Band>
+        <div className="band-head">
+          <div>
+            <h1>Recipes</h1>
+            <p>
+              {list.length === RECIPES.length ? `${RECIPES.length} recipes` : `${list.length} of ${RECIPES.length} recipes`}
+            </p>
+          </div>
+          <button type="button" className="band-pill" onClick={addRecipe}>
+            <Icon name="plus" size={18} />
+            Add
+          </button>
+        </div>
+        <input className="band-search" type="search" placeholder="Search by name or ingredient" value={q} onChange={(e) => setQ(e.target.value)} />
+      </Band>
       <div className="chips">
         <button type="button" className={favOnly ? 'chip on' : 'chip'} aria-pressed={favOnly} onClick={() => setFavOnly(!favOnly)}>
-          ♥ Favorites{fav.ids.length > 0 && ` (${fav.ids.length})`}
+          <Icon name="heart" size={16} className={favOnly ? 'filled' : ''} />
+          Favorites{fav.ids.length > 0 && ` (${fav.ids.length})`}
         </button>
         <button type="button" className={outOnly ? 'chip on' : 'chip'} aria-pressed={outOnly} onClick={() => setOutOnly(!outOnly)}>
-          👎 Kept out{fav.disliked.length > 0 && ` (${fav.disliked.length})`}
+          <Icon name="thumbdown" size={16} />
+          Kept out{fav.disliked.length > 0 && ` (${fav.disliked.length})`}
         </button>
         <button type="button" className={familyOnly ? 'chip on' : 'chip'} aria-pressed={familyOnly} onClick={() => setFamilyOnly(!familyOnly)}>
-          🏠 Family{familyCount > 0 && ` (${familyCount})`}
+          <Icon name="home" size={16} />
+          Family{familyCount > 0 && ` (${familyCount})`}
         </button>
       </div>
       <ChipGroup label="Meal" options={MEALS} selected={meals} onToggle={(id) => setMeals(toggle(meals, id))} />
@@ -55,21 +68,24 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
         {list.map((r) => (
           <li key={r.id}>
             <button type="button" onClick={() => openRecipe(r.id)}>
-              <strong>
-                <RecipeMark id={r.id} />
-                {r.name}
-                {isFamilyRecipe(r.id) && <span className="family-mark" aria-label="Family recipe"> 🏠</span>}
-              </strong>
-              <span className="muted">
-                {round(r.nutrition.perServing.kcal)} kcal/serving · serves {r.servings} · {r.prepMinutes + r.cookMinutes} min
+              <DishIcon recipe={r} tone={toneFor(r.mealTypes.includes('dinner') ? 'dinner' : (r.mealTypes[0] ?? ''))} />
+              <span className="recipe-text">
+                <strong>
+                  <RecipeMark id={r.id} />
+                  {r.name}
+                  {isFamilyRecipe(r.id) && <Icon name="home" size={14} className="family-mark" label="Family recipe" />}
+                </strong>
+                <span className="muted">
+                  {round(r.nutrition.perServing.kcal)} kcal · serves {r.servings} · {r.prepMinutes + r.cookMinutes} min
+                </span>
               </span>
             </button>
           </li>
         ))}
         {list.length === 0 && <li className="muted empty-line">{favOnly && fav.ids.length === 0
-            ? 'No favorites yet. Open a recipe and tap ♡ to add one.'
+            ? 'No favorites yet. Open a recipe and tap the heart to add one.'
             : outOnly && fav.disliked.length === 0
-              ? 'Nothing kept out. Open a recipe and tap 👎 to keep it out of the random rotation.'
+              ? 'Nothing kept out. Open a recipe and tap the thumbs-down to keep it out of the random rotation.'
               : familyOnly && familyCount === 0
                 ? 'No family recipes yet. Tap “Add a recipe from a link” above.'
                 : 'No recipes match.'}</li>}

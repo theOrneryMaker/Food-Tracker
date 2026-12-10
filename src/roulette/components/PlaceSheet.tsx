@@ -101,7 +101,7 @@ export function PlaceSheet(props: Props) {
         </p>
         <p className="muted">{place.address}</p>
         {open != null && <p className={open ? 'open-now' : 'closed-now'}>{open ? 'Open now' : 'Closed now'}</p>}
-        <a className="button-like" href={mapsLink(place)} target="_blank" rel="noreferrer">🗺️ Directions and menu</a>
+        <a className="button-like" href={mapsLink(place)} target="_blank" rel="noreferrer">Directions and menu</a>
 
         {hidden && (
           <div className="card notice">
@@ -156,8 +156,8 @@ export function PlaceSheet(props: Props) {
 
         {mode === 'view' && (
           <div className="action-stack">
-            {!tried && <button type="button" className="primary big" onClick={() => setMode('log')}>✅ We went here</button>}
-            {!hidden && <button type="button" className="secondary" onClick={() => props.onHide(place)}>🚫 Not for us</button>}
+            {!tried && <button type="button" className="primary big" onClick={() => setMode('log')}>We went here</button>}
+            {!hidden && <button type="button" className="secondary" onClick={() => props.onHide(place)}>Not for us</button>}
             {tried && (
               <button type="button" className="link danger" onClick={() => props.onRemoveTried(place.id)}>
                 Remove from tried list

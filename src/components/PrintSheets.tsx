@@ -5,19 +5,15 @@ import { getRecipe } from '../lib/recipes'
 import { plannedRecipes, prepAdvice } from '../lib/planner'
 import { dayRange, formatAmount, formatBatches, round, storageText } from '../lib/format'
 import { buildGroceryList, itemAmountText, type ExtraItem } from '../lib/grocery'
+import { Icon } from './Icon'
+import { DishIcon, toneFor } from './DishIcon'
 
 export type PrintMode = 'menu' | 'recipes'
 
-/** Colors for the week sheet: soft pastels, or navy, olive and tan. */
-export type PrintPalette = 'pastel' | 'classic'
-export const PRINT_PALETTES: { id: PrintPalette; label: string }[] = [
-  { id: 'pastel', label: 'Pastel' },
-  { id: 'classic', label: 'Classic' },
-]
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
-const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thurs', 'Fri', 'Sat', 'Sun']
+const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 /** Reads what the Groceries tab has saved: items already checked off, and extra items. */
 function savedGroceryState(plan: WeekPlan): { have: Record<string, boolean>; extras: ExtraItem[] } {
@@ -96,7 +92,7 @@ function useShoppingList(ref: React.RefObject<HTMLElement | null>) {
  * left half and the shopping list with checkboxes on the right half.
  * Every day keeps its row, so blank days print as space to write in.
  */
-export function PrintMenu({ plan, palette = 'pastel' }: { plan: WeekPlan; palette?: PrintPalette }) {
+export function PrintMenu({ plan }: { plan: WeekPlan }) {
   const ref = useRef<HTMLElement>(null)
   useFitText(ref, 10, 6)
   useShoppingList(ref)
@@ -106,30 +102,33 @@ export function PrintMenu({ plan, palette = 'pastel' }: { plan: WeekPlan; palett
     .filter((a) => a.items.length > 0)
   const extraNeed = extras.filter((e) => !have[e.id])
   return (
-    <section className={`print-sheet print-week-sheet palette-${palette}`} ref={ref}>
+    <section className="print-sheet print-week-sheet" ref={ref}>
       <div className="week-half">
-        <h1 className="fancy-title">
-          <span className="caps">Weekly Meals</span>
-          <span className="script">at a glance</span>
+        <h1 className="print-title">
+          <span className="print-badge green">
+            <Icon name="plan" size={22} />
+          </span>
+          This week’s meals
         </h1>
         <ol className="week-rows">
           {plan.days.map((d, i) => {
-            const blank = !d.enabled || Object.keys(d.meals).length === 0
+            const meals = d.enabled ? PLANNABLE_MEALS.filter((m) => d.meals[m]) : []
+            const main = [...meals].reverse().map((m) => getRecipe(d.meals[m]!.recipeId)).find(Boolean)
             return (
-              <li key={i} className={`day-${i % 4}`}>
+              <li key={i} className={`day-${i % 3}${meals.length ? '' : ' blank'}`}>
                 <span className="day-block">{DAY_SHORT[i]}</span>
+                {main ? <DishIcon recipe={main} tone="print" size={22} /> : <span className="dish tone-print" />}
                 <div className="day-meals fit">
-                  {!blank &&
-                    PLANNABLE_MEALS.filter((m) => d.meals[m]).map((m) => {
-                      const slot = d.meals[m]!
-                      const r = getRecipe(slot.recipeId)
-                      return (
-                        <p key={m}>
-                          <b>{cap(m)}:</b> {slot.prep && '🥡 '}
-                          {r?.name ?? '—'}
-                        </p>
-                      )
-                    })}
+                  {meals.map((m) => {
+                    const slot = d.meals[m]!
+                    const r = getRecipe(slot.recipeId)
+                    return (
+                      <p key={m}>
+                        <b className={`tone-${toneFor(m)}`}>{cap(m)}</b> {r?.name ?? '—'}
+                        {slot.prep && <small> · {prepName(slot.prep)}</small>}
+                      </p>
+                    )
+                  })}
                 </div>
               </li>
             )
@@ -137,9 +136,11 @@ export function PrintMenu({ plan, palette = 'pastel' }: { plan: WeekPlan; palett
         </ol>
       </div>
       <div className="shop-half">
-        <h1 className="fancy-title">
-          <span className="caps">Shopping</span>
-          <span className="script">list</span>
+        <h1 className="print-title tomato">
+          <span className="print-badge tomato">
+            <Icon name="basket" size={22} />
+          </span>
+          Shopping list
         </h1>
         <div className="shop-list">
           {aisles.map((a) => (
@@ -205,10 +206,13 @@ export function PrintRecipes({ plan }: { plan: WeekPlan }) {
         const advice = prep ? prepAdvice(r, days) : null
         return (
         <article key={`${r.id}:${prep ?? servings}`} className="print-recipe">
-          <h1>
-            {prep && `🥡 ${prepName(prep)}: `}
-            {r.name}
-          </h1>
+          <header className="card-head">
+            <DishIcon recipe={r} tone="print" size={24} />
+            <h1>
+              {prep && `${prepName(prep)}: `}
+              {r.name}
+            </h1>
+          </header>
           <p className="meta">
             {prep
               ? `Lunch ${dayRange(days)} · pack ${servings} containers`
