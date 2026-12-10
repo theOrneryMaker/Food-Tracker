@@ -3,6 +3,7 @@ import type { Macros, Recipe } from '../types'
 import { NUTRITION_SOURCE, isFamilyRecipe, profileLabel, starterRecipe } from '../lib/recipes'
 import { formatAmount, round, storageText } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
+import { AddToPlan, type PlanAccess } from './AddToPlan'
 
 const ALLERGEN_LABELS: Record<string, string> = {
   tree_nut: 'tree nuts',
@@ -31,8 +32,13 @@ function MacroRow({ label, m, sub }: { label: string; m: Macros; sub?: string })
   )
 }
 
-export function RecipeDetail({ recipe, onEdit }: { recipe: Recipe; onEdit?: () => void }) {
+const scale = (m: Macros, f: number): Macros => ({ kcal: m.kcal * f, protein: m.protein * f, carbs: m.carbs * f, fat: m.fat * f, fiber: m.fiber * f })
+
+export function RecipeDetail({ recipe, planAccess, onEdit }: { recipe: Recipe; planAccess?: PlanAccess; onEdit?: () => void }) {
   const [grams, setGrams] = useState('')
+  const [servings, setServings] = useState(recipe.servings)
+  const factor = servings / recipe.servings
+  const scaled = servings !== recipe.servings
   const g = parseFloat(grams)
   const per100 = recipe.nutrition.per100g
   const time = recipe.prepMinutes + recipe.cookMinutes
@@ -75,6 +81,7 @@ export function RecipeDetail({ recipe, onEdit }: { recipe: Recipe; onEdit?: () =
         🥡 {storageText(recipe)}
         {recipe.storage.tip && <span className="muted"> {recipe.storage.tip}</span>}
       </p>
+      {planAccess && <AddToPlan recipe={recipe} access={planAccess} />}
 
       <h3>Calories</h3>
       <table className="macros">
@@ -89,7 +96,11 @@ export function RecipeDetail({ recipe, onEdit }: { recipe: Recipe; onEdit?: () =
         </thead>
         <tbody>
           <MacroRow label="Per serving" m={recipe.nutrition.perServing} sub={`about ${recipe.servingWeightG} g`} />
-          <MacroRow label="Whole recipe" m={recipe.nutrition.total} sub={`about ${recipe.totalWeightG} g`} />
+          <MacroRow
+            label={scaled ? `For ${servings} servings` : 'Whole recipe'}
+            m={scale(recipe.nutrition.total, factor)}
+            sub={`about ${round(recipe.totalWeightG * factor)} g`}
+          />
           <MacroRow label="Per 100 g" m={per100} />
         </tbody>
       </table>
@@ -116,11 +127,39 @@ export function RecipeDetail({ recipe, onEdit }: { recipe: Recipe; onEdit?: () =
         </p>
       )}
 
-      <h3>Ingredients</h3>
+      <div className="ingredients-head">
+        <h3>Ingredients</h3>
+        <div className="scaler">
+          <span>Servings</span>
+          <div className="stepper">
+            <button type="button" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setServings(Math.max(1, servings - 1))}>
+              −
+            </button>
+            <output aria-label="Servings">{servings}</output>
+            <button type="button" aria-label="More servings" disabled={servings >= 60} onClick={() => setServings(Math.min(60, servings + 1))}>
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+      {scaled && (
+        <p className="scaled-note">
+          Scaled ×{round(factor, 2)} from {recipe.servings} servings. Steps still say the original amounts.{' '}
+          <button type="button" className="link" onClick={() => setServings(recipe.servings)}>
+            Reset
+          </button>
+        </p>
+      )}
       <ul className="ingredients">
         {recipe.ingredients.map((i, idx) => (
           <li key={idx}>
-            <span className="amt">{i.displayQuantity ? `${i.displayQuantity} ${i.unit === 'each' ? '' : i.unit}` : formatAmount(i.quantity, i.unit)}</span>{' '}
+            <span className="amt">
+              {scaled && i.quantity > 0
+                ? formatAmount(i.quantity * factor, i.unit)
+                : i.displayQuantity
+                  ? `${i.displayQuantity} ${i.unit === 'each' ? '' : i.unit}`
+                  : formatAmount(i.quantity, i.unit)}
+            </span>{' '}
             {i.name}
             {i.note && <span className="note">, {i.note}</span>}
             {i.optional && <span className="note"> (optional)</span>}

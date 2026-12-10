@@ -210,7 +210,18 @@ export default function App() {
             </span>
           }>
           <RecipeDetail
+            key={recipe.id}
             recipe={recipe}
+            planAccess={{
+              plan,
+              setPlan,
+              settings,
+              setSettings,
+              showPlan: () => {
+                setRecipeId(null)
+                setTab('plan')
+              },
+            }}
             onEdit={() => {
               setRecipeId(null)
               setAddStart({ editId: recipe.id })
