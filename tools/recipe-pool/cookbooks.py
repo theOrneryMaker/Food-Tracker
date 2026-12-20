@@ -2381,3 +2381,116 @@ J(JC, 92, "jc-crispy-salmon-fried-rice", "Crispy Salmon Fried Rice", 531, [
    "Cook the veg 2 minutes, scramble in the eggs, then add the rice, soy sauce and oyster sauce.",
    "Top with the salmon and a drizzle of spicy lemon mayo, and divide into 4."],
   cook=25, cuisine="Asian-inspired", fridge=3, freezes=False)
+
+MANGO_SALSA = ["red_onion 0.5 each; finely chopped", "red_pepper 0.5 each; finely chopped", "green_pepper 0.5 each; finely chopped", "lime 0.5 each; juiced"]
+
+J(JC, 93, "jc-shrimp-tacos-mango", "Shrimp Tacos with Mango Sauce", 214, [
+    "shrimp 500 g; raw", "paprika 1.5 tsp", "garlic_powder 1 tsp", "cumin 1 tsp", "salt 1 tsp", "black_pepper 1 tsp", "lime 0.5 each; juiced", "olive_oil 1 tsp",
+    "mango 140 g", "plain_yogurt 100 g; low-fat", "lime 0.5 each; juiced", MANGO_SALSA, "corn_tortilla 5 each; street-size", "avocado 75 g; thin slices",
+    "cilantro 0; to garnish"],
+  ["Toss the shrimp with the spices, lime and oil.", "Blend the mango, yogurt, a pinch of salt, pepper, garlic and pepper flakes, and lime into a sauce.",
+   "Sear the shrimp 2 to 3 minutes a side. Mix the onion, peppers, seasoning and lime into a salsa.",
+   "Toast the tortillas and fill with shrimp, salsa, avocado and mango sauce."],
+  servings=5, cook=10, cuisine="Mexican-inspired", fridge=2, freezes=False, notes="A serving is one taco; the mango sauce makes extra.")
+
+J(JC, 94, "jc-salmon-power-bowl", "Salmon Power Bowl", 594, [
+    "salmon 375 g; skinless, cubed", "garlic 1 tbsp", "red_pepper_flakes 0.5 tsp", "paprika 1 tsp", "soy_sauce 1 tbsp", "honey 18 g", "lemon 0.5 each; juiced",
+    "cucumber 0.5 each; sliced", "soy_sauce 1.5 tbsp", "garlic_powder 0.5 tsp", "rice_vinegar 1 tsp", "white_rice_cooked 200 g; jasmine",
+    "carrot 1 each; sliced", "red_onion 0.25 each; sliced", "avocado 100 g", "light_mayo 20 g", "sriracha 10 g", "sesame_seeds 0; to garnish"],
+  ["Toss the salmon with the seasoning.", "Mix the cucumber with the soy sauce, garlic, pepper flakes and vinegar.",
+   "Pan-fry the salmon 2 to 3 minutes a side.", "Serve on rice with the cucumber salad, carrot, onion, avocado and spicy mayo."],
+  servings=2, cook=15, cuisine="Japanese-inspired", fridge=2, freezes=False)
+
+J(JC, 95, "jc-honey-garlic-shrimp-stir-fry", "Honey Garlic Shrimp Stir Fry", 436, [
+    "shrimp 475 g", "garlic 4 clove; minced", "paprika 1 tsp; smoked", "black_pepper 1 tsp", "red_pepper_flakes 0.75 tsp", "honey 1 tbsp",
+    "lemon 0.5 each; juiced", "soy_sauce 1 tbsp", "olive_oil 1.5 tsp", "red_onion 1 each", "red_pepper 0.5 each; red and yellow", "broccoli 100 g",
+    "garlic 2 clove", "soy_sauce 1 tbsp", "honey 1 tbsp", "white_rice_cooked 240 g", "sesame_seeds 0; optional"],
+  ["Toss the shrimp with the garlic, spices, honey, lemon and soy sauce.", "Cook 2 minutes a side and set aside.",
+   "Stir-fry the veg 3 to 4 minutes, caramelize the garlic, soy and honey in the middle, then add the rice and shrimp."],
+  servings=2, cook=15, cuisine="Asian-inspired", fridge=3, freezes=False)
+
+J(JC, 96, "jc-creamy-shrimp-pasta", "Creamy Shrimp Pasta", 490, [
+    "shrimp 400 g", "garlic 4 clove; minced", "italian_seasoning 1 tbsp", "paprika 1 tsp", "salt 1 tsp", "black_pepper 1 tsp", "red_pepper_flakes 0.5 tsp",
+    "lemon 0.5 each; juiced", "olive_oil 1.5 tsp", "pasta 125 g ~pasta; linguine", "milk_1pct 165 ml", "light_cream_cheese 95 g", "parmesan 20 g",
+    "italian_seasoning 0.5 tsp", "garlic_powder 0.5 tsp", "spinach 1 cup"],
+  ["Marinate the shrimp. Boil the pasta 8 minutes, saving some water.", "Cook the shrimp 3 to 4 minutes and set aside.",
+   "On low heat stir the milk, cream cheese, Parmesan, herbs, garlic and a splash of pasta water until thick.", "Add the spinach, shrimp and pasta."],
+  servings=2, cook=20, cuisine="Italian-American", fridge=3, freezes=False)
+
+J(JC, 97, "jc-shrimp-tacos-2", "Shrimp Tacos with Mango Cilantro Sauce", 233, [
+    "shrimp 500 g; raw", "paprika 1.5 tsp", "garlic_powder 1 tsp", "cumin 1 tsp", "salt 1 tsp", "black_pepper 1 tsp", "lime 0.5 each; juiced", "olive_oil 1 tsp",
+    "mango 100 g", "plain_yogurt 25 g; low-fat", "lime 0.5 each; juiced", "cilantro 2 tbsp", MANGO_SALSA, "corn_tortilla 5 each; street-size",
+    "avocado 50 g; thin slices"],
+  ["Toss the shrimp with the spices, lime and oil.", "Blend the mango, yogurt, seasoning and lime, then stir in chopped cilantro.",
+   "Sear the shrimp 3 minutes a side and mix the salsa.", "Toast the tortillas and fill with shrimp, salsa, avocado and mango sauce."],
+  servings=5, cook=10, cuisine="Mexican-inspired", fridge=2, freezes=False, notes="A serving is one taco.")
+
+J(JC, 98, "jc-creamy-salmon-pasta", "Creamy Sun-Dried Tomato Salmon Pasta", 640, [
+    "salmon 480 g", "ww_pasta 160 g ~pasta; about 1¾ cups", "garlic 4 clove", "sundried_tomato 30 g", "onion 1 each; chopped", "salt 1.5 tsp",
+    "black_pepper 1 tsp", "italian_seasoning 1 tbsp", "light_cream_cheese 30 g", "skim_milk 120 ml"],
+  ["Boil the pasta, saving ½ cup of the water.", "Soften the garlic, sun-dried tomatoes and onion with seasoning about 5 minutes, then blend with the pasta water, cream cheese and milk.",
+   "Season the salmon and cook 6 minutes a side.", "Toss the pasta with the sauce on low heat and top with the salmon."],
+  servings=3, cook=25, cuisine="Italian-inspired", fridge=2, freezes=False,
+  notes="The book doesn't say how many servings; 3 matches its calories.")
+
+J(JC, 99, "jc-honey-salmon-rice", "Honey Mustard Salmon & Rice", 615, [
+    "salmon 500 g; 2 fillets", "mustard 1 tbsp; Dijon", "garlic 4 clove; crushed", "lemon 0.5 each; juiced", "paprika 1 tsp", "parsley_dried 1 tsp",
+    "red_pepper_flakes 0.5 tsp", "salt 0.5 tsp", "honey 1 tsp", "broccoli 1 cup", "asparagus 100 g", "garlic_powder 0.5 tsp",
+    "white_rice_cooked 220 g; jasmine"],
+  ["Mix the mustard, garlic, lemon, spices and honey and spread over the salmon on a lined tray.",
+   "Broil 6 to 10 minutes without overcooking.", "Stir-fry or roast the broccoli and asparagus with salt, pepper, garlic and lemon. Serve with rice."],
+  servings=2, cook=15, cuisine="American", fridge=2, freezes=False)
+
+J(JC, 100, "jc-tuna-stir-fry", "Tuna Stir Fry", 325, [
+    "olive_oil 1 tsp", "red_onion 1 each; thin", "red_pepper 1 each; red and yellow", "broccoli 1 cup", "red_pepper_flakes 0.5 tsp",
+    "parsley_dried 1 tsp", "garlic_powder 1 tsp", "paprika 1 tsp", "tuna 220 g; 2 cans, drained", "white_rice_cooked 160 g",
+    "soy_sauce 1 tbsp", "oyster_sauce 1 tbsp", "sesame_seeds 0; optional"],
+  ["Cook the veg and spices in the oil 2 minutes, add the tuna for 2 more.", "Add the rice, soy and oyster sauce and cook 2 minutes."],
+  servings=2, cook=10, cuisine="Asian-inspired", fridge=3, freezes=False)
+
+J(JC, 101, "jc-fresh-salmon-bowl", "Fresh Salmon Bowl", 800, [
+    "salmon 240 g; 2 fillets, cubed", "white_rice_cooked 160 g; jasmine", "carrot 1 each; peeled", "red_pepper 0.5 each", "edamame 50 g",
+    "apple 0.5 each; thinly sliced", "avocado 75 g", "scallion 0; to garnish", "sesame_seeds 0; to garnish",
+    "soy_sauce 1 tbsp", "sriracha 1 tbsp", "lime 1 each; juiced"],
+  ["Cube the salmon and coat with the soy-sriracha-lime dressing.", "Sear 2 minutes a side.",
+   "Build on rice with the vegetables, apple and avocado, and drizzle with more dressing."],
+  servings=1, cook=10, cuisine="Japanese-inspired", fridge=1, freezes=False,
+  notes="The book counts this as one big bowl (800 kcal).")
+
+J(JC, 102, "jc-tuna-pasta-bake", "Tuna Pasta Bake", 340, [
+    "pasta 100 g ~pasta", "tuna 165 g; 1 to 2 cans", "red_pepper 1 each", "onion 1 each", "garlic 4 clove", "diced_tomatoes 400 g", "mozz_shredded 30 g",
+    "italian_seasoning 1 tsp", "red_pepper_flakes 0.5 tsp", "salt 1 tsp", "black_pepper 1 tsp", "olive_oil 1 tsp"],
+  ["Boil the pasta.", "Cook the onion, garlic, pepper and tomatoes with the seasoning 5 minutes.",
+   "Stir in the tuna and pasta, top with mozzarella and bake at 350°F for 10 minutes."],
+  servings=2, cook=25, cuisine="Italian-inspired", fridge=3)
+
+J(JC, 103, "jc-fresh-shrimp-salad", "Fresh Shrimp Salad", 425, [
+    "shrimp 250 g", "salt 1 tsp", "garlic_powder 1.5 tsp", "paprika 1 tsp", "red_pepper_flakes 0.1 tsp", "lemon 0.5 each; juiced",
+    "spinach 2 cup; mixed greens", "cherry_tomato 100 g", "red_onion 0.5 each", "blueberries 0.25 cup", "avocado 75 g",
+    "mustard 1 tbsp", "honey 1 tsp", "black_pepper 0.5 tsp"],
+  ["Season the shrimp. Slice the tomatoes, onion and avocado.", "Arrange the greens, tomatoes, onion, blueberries and avocado in a bowl.",
+   "Whisk the honey mustard with salt, pepper, garlic and lemon.", "Sear the shrimp until golden, add to the salad and dress."],
+  servings=1, cook=10, cuisine="American", fridge=1, freezes=False)
+
+J(JC, 104, "jc-garlic-parmesan-fries", "Garlic Parmesan Fries", 356, [
+    "potato 250 g; thin fries", "garlic_powder 1 tbsp", "oregano 1 tbsp", "black_pepper 1.5 tsp", "parmesan 20 g; divided", "cornstarch 1 tsp",
+    "salt 0.5 tsp", "parsley 0; to garnish", "light_mayo 1 tbsp", "greek_yogurt 1.5 tbsp; nonfat", "garlic_powder 1 tsp", "paprika 0.5 tsp; smoked"],
+  ["Toss the fries with the garlic, oregano, pepper, half the Parmesan, cornstarch and a spray of oil.",
+   "Bake at 425°F for 25 to 30 minutes (or air fry 12 to 14).", "Finish with salt, the rest of the Parmesan and parsley, with the garlic dip."],
+  meals=("side", "snack"), servings=1, cook=30, cuisine="American", fridge=1, freezes=False,
+  notes="The book's protein figure for this one looks like a misprint.")
+
+J(JC, 105, "jc-crispy-fries", "Low Calorie Crispy Fries", 351, [
+    "potato 300 g; fries", "paprika 1 tbsp; smoked", "black_pepper 1 tbsp", "garlic_powder 1 tbsp", "cornstarch 1 tbsp",
+    "ff_yogurt 80 g", "light_mayo 20 g", "garlic_powder 1 tsp", "paprika 1 tsp", "salt 0.25 tsp"],
+  ["Toss the fries with the spices and cornstarch on a lined tray.", "Bake at 430°F for 20 to 23 minutes.", "Salt and serve with the garlic dip."],
+  meals=("side", "snack"), servings=1, cook=25, cuisine="American", fridge=1, freezes=False,
+  notes="The book's protein figure for this one looks like a misprint.")
+
+J(JC, 106, "jc-golden-yellow-rice", "Golden Yellow Rice", 213, [
+    "olive_oil 1 tsp", "onion 0.5 each; chopped", "carrot 0.5 each; chopped", "red_pepper 0.5 each; chopped", "white_rice 200 g ~rice; basmati",
+    "salt 1 tsp", "black_pepper 0.5 tsp", "paprika 0.5 tsp", "garlic_powder 0.5 tsp", "turmeric 0.5 tsp", "chicken_broth 420 ml; or water",
+    "parsley 0; to garnish"],
+  ["Soften the onion, carrot and pepper in the oil 3 to 4 minutes.", "Toast the rice with the seasoning 2 to 3 minutes.",
+   "Add the broth, bring to a light boil, cover and simmer 8 to 10 minutes."],
+  meals=("side",), servings=4, cook=20, cuisine="Middle Eastern")
