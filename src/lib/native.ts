@@ -104,3 +104,41 @@ export function onSharedText(fn: (text: string) => void): () => void {
     void handle?.remove()
   }
 }
+
+/** Our own small Android plugin that opens Android's Share menu (ShareOutPlugin.java). */
+const ShareOut = registerPlugin<{ share(options: { title: string; text: string }): Promise<void> }>('ShareOut')
+
+/**
+ * Share text with the phone's Share menu (texts, email, chat apps). On a computer browser
+ * with no Share menu, copies the text instead. Says which happened, or 'cancelled'.
+ */
+export async function shareText(title: string, text: string): Promise<'shared' | 'copied' | 'cancelled'> {
+  if (isNativeApp) {
+    await ShareOut.share({ title, text })
+    return 'shared'
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text })
+      return 'shared'
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled'
+      // Anything else (not allowed here): fall back to copying.
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    // Older browsers, or no clipboard permission: copy through a hidden text box.
+    const box = document.createElement('textarea')
+    box.value = text
+    box.style.position = 'fixed'
+    box.style.opacity = '0'
+    document.body.append(box)
+    box.select()
+    const ok = document.execCommand('copy')
+    box.remove()
+    if (!ok) throw new Error('Copying is not allowed here.')
+  }
+  return 'copied'
+}

@@ -4,6 +4,9 @@ import { NUTRITION_SOURCE, isFamilyRecipe, profileLabel, starterRecipe } from '.
 import { formatAmount, round, storageText } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
 import { AddToPlan, type PlanAccess } from './AddToPlan'
+import { Icon } from './Icon'
+import { recipeText } from '../lib/share'
+import { shareText } from '../lib/native'
 
 const ALLERGEN_LABELS: Record<string, string> = {
   tree_nut: 'tree nuts',
@@ -34,7 +37,18 @@ function MacroRow({ label, m, sub }: { label: string; m: Macros; sub?: string })
 
 const scale = (m: Macros, f: number): Macros => ({ kcal: m.kcal * f, protein: m.protein * f, carbs: m.carbs * f, fat: m.fat * f, fiber: m.fiber * f })
 
-export function RecipeDetail({ recipe, planAccess, onEdit }: { recipe: Recipe; planAccess?: PlanAccess; onEdit?: () => void }) {
+export function RecipeDetail({
+  recipe,
+  planAccess,
+  onEdit,
+  onPrint,
+}: {
+  recipe: Recipe
+  planAccess?: PlanAccess
+  onEdit?: () => void
+  /** Print this recipe as one card, at the servings shown. */
+  onPrint?: (servings: number) => void
+}) {
   const [grams, setGrams] = useState('')
   const [servings, setServings] = useState(recipe.servings)
   const factor = servings / recipe.servings
@@ -43,6 +57,16 @@ export function RecipeDetail({ recipe, planAccess, onEdit }: { recipe: Recipe; p
   const per100 = recipe.nutrition.per100g
   const time = recipe.prepMinutes + recipe.cookMinutes
   const { isDisliked } = useFavorites()
+  const [shareNote, setShareNote] = useState('')
+  const share = async () => {
+    setShareNote('')
+    try {
+      const how = await shareText(recipe.name, recipeText(recipe, servings))
+      if (how === 'copied') setShareNote('Recipe copied. Paste it into a text or email.')
+    } catch {
+      setShareNote('Couldn’t share this recipe. Try again.')
+    }
+  }
   return (
     <article className="recipe-detail">
       {isDisliked(recipe.id) && (
@@ -174,11 +198,24 @@ export function RecipeDetail({ recipe, planAccess, onEdit }: { recipe: Recipe; p
         ))}
       </ol>
       {recipe.notes && <p className="fine">Note: {recipe.notes}</p>}
-      {onEdit && (
-        <button type="button" className="chip edit-recipe-btn no-print" onClick={onEdit}>
-          Edit this recipe
+      <div className="recipe-actions no-print">
+        {onPrint && (
+          <button type="button" className="chip" onClick={() => onPrint(servings)}>
+            <Icon name="print" size={16} />
+            Print
+          </button>
+        )}
+        <button type="button" className="chip" onClick={() => void share()}>
+          <Icon name="share" size={16} />
+          Share
         </button>
-      )}
+        {onEdit && (
+          <button type="button" className="chip" onClick={onEdit}>
+            Edit this recipe
+          </button>
+        )}
+      </div>
+      {shareNote && <p className="muted share-note" role="status">{shareNote}</p>}
     </article>
   )
 }

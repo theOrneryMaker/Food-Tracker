@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { WeekPlan } from '../types'
+import type { Recipe, WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { plannedRecipes, prepAdvice } from '../lib/planner'
 import { dayRange, formatAmount, formatBatches, round, storageText } from '../lib/format'
 import { buildGroceryList, itemAmountText, type ExtraItem } from '../lib/grocery'
 import { Icon } from './Icon'
+import { amountText } from '../lib/share'
 import { DishIcon, toneFor } from './DishIcon'
 
 export type PrintMode = 'menu' | 'recipes'
@@ -265,6 +266,52 @@ export function PrintRecipes({ plan, ink = 'color', only }: { plan: WeekPlan; in
         </article>
         )
       })}
+    </section>
+  )
+}
+
+/** One recipe as a half-page card (top half of the sheet), at the servings chosen on screen. */
+export function PrintOneRecipe({ recipe: r, servings, ink = 'color' }: { recipe: Recipe; servings: number; ink?: PrintInk }) {
+  const ref = useRef<HTMLElement>(null)
+  useFitCards(ref)
+  const factor = servings / r.servings
+  return (
+    <section className={`print-sheet print-recipes-sheet ink-${ink}`} ref={ref}>
+      <article className="print-recipe">
+        <header className="card-head">
+          <DishIcon recipe={r} tone="print" size={24} />
+          <h1>{r.name}</h1>
+        </header>
+        <p className="meta">
+          {r.prepMinutes + r.cookMinutes} min ({r.prepMinutes} prep, {r.cookMinutes} cook) · {round(r.nutrition.perServing.kcal)} kcal per serving ·
+          serves {round(servings, 1)}
+        </p>
+        <p className="meta">{storageText(r)}{r.storage.tip && `. ${r.storage.tip}`}</p>
+        <div className="card-body">
+          <div>
+            <h2>Ingredients</h2>
+            <ul>
+              {r.ingredients.map((i, idx) => (
+                <li key={idx}>
+                  <b>{amountText(i, factor)}</b> {i.name}
+                  {i.note && `, ${i.note}`}
+                  {i.optional && ' (optional)'}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Steps</h2>
+            <ol>
+              {r.steps.map((s, idx) => (
+                <li key={idx}>{s}</li>
+              ))}
+            </ol>
+            {factor !== 1 && <p className="fine">Amounts are scaled from {r.servings} servings; the steps are written for the original amounts.</p>}
+            {r.notes && <p className="fine">Note: {r.notes}</p>}
+          </div>
+        </div>
+      </article>
     </section>
   )
 }
