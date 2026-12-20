@@ -21,6 +21,7 @@ SHAWARMA = dict(salt=1, black_pepper=1, garlic_powder=1, paprika=1, chili_powder
 PERI = dict(salt=1, paprika=1, chili_powder=1, garlic_powder=1, onion_powder=1, cumin=1, oregano=1)
 TIKKA = dict(salt=1, garam_masala=1, turmeric=1, cumin=1, chili_powder=1)
 BUTTER_CHICKEN = dict(salt=1, cumin=1, garlic_powder=1, paprika=1, garam_masala=1, turmeric=1, chili_powder=0.5)
+FAJITA = dict(salt=1, oregano=1, garlic_powder=1, onion_powder=1, paprika=1, chili_powder=1, cumin=1)
 GYROS = dict(salt=1, black_pepper=1, oregano=1, cumin=1, coriander_ground=1, paprika=1)
 
 
@@ -48,6 +49,9 @@ def ing(s):
 
 
 COOKBOOK, STORAGE = [], {}
+MP_KCAL = {84: 452, 85: 508, 86: 566, 87: 510, 88: 523, 89: 529, 90: 520, 91: 511, 92: 455, 93: 523, 94: 547, 95: 535,
+           96: 494, 97: 541, 98: 450, 99: 572, 100: 463, 101: 500, 102: 545, 103: 461, 104: 555, 105: 507, 106: 527,
+           107: 471, 108: 484, 109: 440, 110: 587}  # book calories for recipes passed as 0
 
 
 def J(book, n, id, name, kcal, ings, steps, *, meals=("lunch", "dinner"), servings=4, prep=15, cook=25,
@@ -56,6 +60,7 @@ def J(book, n, id, name, kcal, ings, steps, *, meals=("lunch", "dinner"), servin
     for x in ings:
         flat.extend(x if isinstance(x, list) else [x])
     book_note = f"From {book}, recipe {n}." if book == MP else f"From {book}."
+    kcal = kcal or (MP_KCAL.get(n) if book == MP else None)
     if kcal:
         book_note += f" The book lists {kcal} kcal a serving."
     COOKBOOK.append(R(id, name, list(meals), servings, [ing(x) for x in flat], steps, source=f"{book}, recipe {n}" if book == MP else book,
@@ -488,3 +493,1085 @@ J(MP, 32, "chili-lime-chicken-potato-bowls", "Chili Lime Chicken Potato Bowls wi
    "Mango salsa: mix the cucumber, onion, mango, peppers and cilantro.",
    "Roast or air fry the chicken in one layer at 400°F for 20 to 22 minutes, rest 5 minutes and slice. Divide into 5."],
   servings=5, cook=30, cuisine="Latin-inspired", tip=SALAD_TIP)
+
+J(MP, 33, "creamy-garlic-butter-steak-bites", "Creamy Garlic Butter Steak Bites with Tuscan Rice", 574, [
+    "lean_steak 1000 g; 1 inch cubes", "salt 2 tsp", "black_pepper 2 tsp", "italian_seasoning 5.5 tsp; divided", "garlic_powder 2 tsp",
+    "paprika 2.5 tsp; divided", "olive_oil 3 tsp", "light_butter 35 g; divided", "garlic 4 tsp; minced", "parsley 4 tbsp; chopped, divided",
+    "sundried_tomato 120 g; chopped", "white_rice 240 g ~rice; basmati, cooked ahead", "parmesan 50 g; grated",
+    "milk_1pct 250 g; or light evaporated milk", "light_cream_cheese 150 g", "italian_seasoning 1 tsp"],
+  ["Season the steak with the salt, pepper, 2½ tsp herbs, garlic powder, 1½ tsp paprika and oil.",
+   "Warm the sun-dried tomatoes and 3 tsp herbs in a little butter on low for 2 minutes, then toss in the rice, Parmesan and half the parsley.",
+   "Sear the steak in butter over medium heat, 3 to 4 minutes a side. Lower the heat and toss with the garlic and remaining parsley.",
+   "In the same pan on low, stir the milk, cream cheese, the last paprika and herbs until smooth, and coat the steak.",
+   "Divide the rice and steak into 5."],
+  servings=5, cook=25, cuisine="Italian-American")
+
+J(MP, 34, "korean-bbq-chicken-mac", "Korean BBQ Chicken Mac n Cheese", 571, [
+    "chicken_thigh 1000 g; trimmed", "salt 1.5 tsp", "black_pepper 2 tsp", "garlic_powder 3 tsp; divided", "onion_powder 2 tsp",
+    "red_pepper_flakes 2.25 tsp; divided", "olive_oil 3 tsp", "light_butter 25 g",
+    "garlic 20 g; minced", "gochujang 40 g", "honey 30 g", "rice_vinegar 20 g",
+    "pasta 230 g ~pasta; macaroni", "skim_milk 300 g", "light_cream_cheese 180 g", "salt 0.75 tsp", "black_pepper 0.75 tsp", "paprika 1 tsp",
+    "nutmeg 0.75 tsp", "light_cheddar 120 g",
+    "cucumber 300 g; thinly sliced", "red_onion 150 g; thinly sliced", "scallion 100 g; chopped", "sesame_seeds 0; to taste"],
+  ["Season the chicken with salt, pepper, 2 tsp garlic powder, onion powder, 1½ tsp pepper flakes and oil.",
+   "Boil the macaroni 8 to 10 minutes and drain.",
+   "Cucumber salad: toss the cucumber, onions, the rest of the pepper flakes and garlic powder, sesame seeds and a little soy sauce and rice vinegar if you like.",
+   "Cook the chicken in butter over medium-high heat, 4 to 5 minutes a side. Lower the heat, add the garlic, gochujang, honey and vinegar and coat the chicken. Set aside.",
+   "In the same pan on medium-low, stir the milk, cream cheese, salt, pepper, paprika and nutmeg until smooth, melt in the cheddar and fold in the macaroni. Slice the chicken and divide into 5."],
+  servings=5, cook=30, cuisine="Korean-inspired", tip=SALAD_TIP)
+
+J(MP, 35, "korean-bbq-beef-bowls", "Korean BBQ Beef Bowls", 557, [
+    "beef_95 1000 g", "soy_sauce 85 g; light and dark", "garlic 1.5 tbsp; paste", "ginger 1 tbsp; paste", "gochujang 80 g; divided",
+    "honey 48 g; divided", "oyster_sauce 50 g", "rice_vinegar 30 g", "sesame_seeds 6 tbsp; divided", "light_butter 20 g",
+    "onion 100 g; finely chopped", "scallion 150 g; chopped, divided",
+    "ff_yogurt 200 g", "milk_1pct 0; a splash to thin the sauce",
+    "white_rice 250 g ~rice; jasmine or basmati",
+    "cucumber 400 g; thinly sliced", "carrot 300 g; grated", "red_onion 250 g; thinly sliced", "soy_sauce 25 g", "rice_vinegar 20 g",
+    "sriracha 25 g", "garlic_powder 1 tsp"],
+  ["Stir together the soy sauces, garlic, ginger, 60 g gochujang, 30 g honey, oyster sauce, 30 g vinegar and 2 tbsp sesame seeds.",
+   "Soften the onion in butter for 5 minutes. Turn the heat to high, add the beef and brown it for 8 minutes.",
+   "Lower to medium, pour in the sauce and cook 4 to 5 minutes until caramelized. Finish with some green onion.",
+   "Mix the yogurt, the rest of the gochujang and honey into a spicy sauce, thinned with milk. Cook the rice and toss with 2 tbsp sesame seeds.",
+   "Toss the cucumber, carrot, red onion, remaining green onion, soy sauce, vinegar, sriracha, garlic powder and sesame seeds. Divide everything into 5."],
+  servings=5, cook=25, cuisine="Korean-inspired", tip=SALAD_TIP)
+
+J(MP, 36, "honey-chili-crisp-chicken-bowl", "Honey Chili Crisp Chicken Bowls with Pineapple Salsa", 575, [
+    "chicken_thigh 1000 g; trimmed", "salt 1.5 tsp", "black_pepper 1.5 tsp", "garlic_powder 2 tsp", "paprika 2 tsp",
+    "chili_crisp 35 g; extra oil drained", "honey 35 g",
+    "pineapple 300 g; diced", "cucumber 200 g; diced", "red_onion 150 g; diced", "red_pepper 200 g; diced", "avocado 200 g; diced",
+    "cilantro 2 tbsp; chopped, plus more for the rice", "lime 1 each; juiced", "white_rice 200 g ~rice; basmati", "oregano 0; for the rice"],
+  ["Coat the chicken with the salt, pepper, garlic powder, paprika, chili crisp and honey.",
+   "Salsa: mix the pineapple, cucumber, onion, pepper, avocado and cilantro with salt, pepper and the lime juice.",
+   "Cook the rice and season with cilantro, oregano and a pinch of garlic salt.",
+   "Roast or air fry the chicken on a lined pan at 385°F for 16 to 18 minutes, rest 5 minutes, then cut up and toss in the pan juices.",
+   "Divide into 5."],
+  servings=5, cook=25, cuisine="Asian-inspired", tip="Keep the salsa cold and separate; the avocado is best within 2 days.")
+
+J(MP, 37, "turkish-garlic-beef-pasta", "Turkish Garlic Beef Pasta (Yalanci Manti)", 547, [
+    "beef_95 1000 g", "onion 250 g; chopped", "salt 1.5 tsp", "black_pepper 1.5 tsp", "paprika 2.5 tsp", "cumin 2 tsp", "garlic 20 g; minced",
+    "tomato_paste 60 g", "pasta 260 g ~pasta; shells or fusilli",
+    "greek_yogurt 450 g; skyr or thick fat-free yogurt", "garlic 1.5 tsp; minced", "mint_dried 1 tsp", "lemon 0.5 each; juiced",
+    "light_butter 45 g", "paprika 0.5 tsp", "red_pepper_flakes 0.5 tsp", "tomato_paste 15 g",
+    "cherry_tomato 0; chopped, to garnish", "mint 0; to garnish"],
+  ["Stir the yogurt with the garlic, mint, a pinch of salt and the lemon juice.",
+   "Cook the pasta about 8 minutes, saving some of the water.",
+   "Cook the onion in a little oil spray for 8 to 10 minutes until golden, then add the spices, garlic and tomato paste. Turn the heat to high, add the beef and brown it for about 8 minutes.",
+   "Melt the butter on low with the paprika, pepper flakes, tomato paste, a pinch of salt and a splash of pasta water.",
+   "Divide the pasta and beef into 5, top with the garlic yogurt and chili butter, and garnish with tomatoes and mint."],
+  servings=5, cook=30, cuisine="Turkish", tip="Pack the yogurt sauce separately and add it after reheating.")
+
+J(MP, 38, "bang-bang-chicken-rice-bowls", "Bang Bang Chicken Rice Bowls", 595, [
+    "chicken_thigh 1000 g; cubed", "salt 1.5 tsp", "black_pepper 2 tsp", "garlic_powder 2.5 tsp", "onion_powder 2.5 tsp", "paprika 2 tsp; smoked",
+    "ginger_ground 2 tsp", "olive_oil 3 tsp",
+    "light_mayo 100 g", "ff_yogurt 60 g", "sweet_chili_sauce 50 g", "sriracha 50 g", "rice_vinegar 20 g", "parsley 1 tbsp; chopped",
+    "white_rice 260 g ~rice", "light_butter 20 g", "garlic 35 g; finely chopped", "onion 170 g; finely chopped",
+    "salt 1 tsp", "oregano 1 tsp", "parsley_dried 1 tsp", "red_pepper_flakes 1 tsp", "coconut_shredded 35 g", "lemon 0.5 each; zest and juice"],
+  ["Season the chicken with salt, pepper, garlic and onion powder, smoked paprika, ginger and oil.",
+   "Bang bang sauce: mix the mayo, yogurt, sweet chili sauce, sriracha, vinegar and parsley. Save a few spoonfuls for brushing.",
+   "Spread the chicken on a lined pan, brush with the saved sauce, and roast or air fry at 400°F for about 20 minutes.",
+   "Soften the garlic and onion in butter for 5 minutes, add the seasonings and coconut, then the rice, lemon zest and juice.",
+   "Divide into 5 and drizzle with the rest of the sauce."],
+  servings=5, cook=30, cuisine="Asian-inspired", tip=SAUCE_TIP)
+
+J(MP, 39, "orange-pepper-chicken-rice-bowls", "Orange Pepper Chicken Rice Bowls", 518, [
+    "chicken_thigh 1100 g; trimmed", "salt 1 tsp", "black_pepper 2.5 tsp", "garlic_powder 2.5 tsp", "honey 30 g", "sriracha 25 g",
+    "orange_juice 0.5 cup; 1 large orange, plus zest", "soy_sauce 25 g",
+    "cucumber 250 g; thinly sliced", "red_onion 100 g; thinly sliced", "carrot 120 g; grated", "red_pepper 100 g; chopped",
+    "scallion 50 g; chopped", "sesame_seeds 25 g", "honey 15 g", "rice_vinegar 22 g",
+    "white_rice 220 g ~rice; basmati", "light_butter 20 g", "garlic 30 g; finely chopped", "parsley 1.5 tbsp; chopped", "red_pepper_flakes 0; a pinch"],
+  ["Coat the chicken with salt, pepper, garlic powder, honey, sriracha, the orange juice and zest (a little pulp is good) and soy sauce.",
+   "Toss the cucumber, onion, carrot, pepper, green onion and sesame seeds with the honey and vinegar.",
+   "Boil the rice 8 to 10 minutes. Melt the butter, cook the garlic until fragrant, and toss in the rice, parsley, salt and pepper flakes.",
+   "Roast or air fry the chicken on a lined pan at 400°F for about 20 minutes until caramelized, then slice.",
+   "Divide into 5."],
+  servings=5, cook=25, cuisine="Chinese-inspired", tip=SALAD_TIP)
+
+J(MP, 40, "middle-eastern-honey-garlic-chicken", "Middle Eastern Honey Garlic Chicken Bowls", 520, [
+    "chicken_thigh 1100 g; cubed", "salt 1.5 tsp", "black_pepper 1.5 tsp", "paprika 2 tsp; smoked", "garlic_powder 2 tsp", "onion_powder 2 tsp",
+    "cinnamon 1 tsp", "coriander_ground 1.5 tsp", "olive_oil 3 tsp", "plain_yogurt 80 g; or Greek", "honey 30 g",
+    "red_onion 400 g; thinly sliced", "parsley 0.5 cup; chopped", "sumac 1.5 tbsp", "lemon 1 each; juiced",
+    "white_rice 250 g ~rice; basmati, cooked ahead", "light_butter 20 g", "cinnamon 0; a few sticks", "turmeric 0.75 tsp", "salt 0.5 tsp",
+    "paprika 0.5 tsp", "parsley 1 tbsp; chopped"],
+  ["Season the chicken with the salt, pepper, spices, oil, yogurt and honey.",
+   "Pickled onions: toss the red onion with the parsley, sumac, a pinch of salt and the lemon juice.",
+   "Roast or air fry the chicken on a lined pan at 400°F for about 20 minutes until crisp at the edges.",
+   "Melt the butter with a few cinnamon sticks for 2 to 3 minutes, then add the rice, turmeric, salt, paprika and parsley.",
+   "Divide into 5 with the onions on top."],
+  servings=5, cook=25, cuisine="Middle Eastern")
+
+J(MP, 41, "creamy-honey-butter-steak-potatoes", "Creamy Honey Butter Steak & Tuscan Potatoes", 630, [
+    "lean_steak 1000 g; 1 inch cubes", "salt 2 tsp", "black_pepper 2.5 tsp", "parsley_dried 2 tsp", "red_pepper_flakes 1.5 tsp", "paprika 2 tsp",
+    "garlic_powder 2.5 tsp", "olive_oil 3 tsp", "light_butter 30 g", "honey 30 g", "parsley 4 tbsp; chopped, divided",
+    "potato 1000 g; small cubes", "salt 2.5 tsp; divided", "garlic_powder 2 tsp", "paprika 2 tsp", "italian_seasoning 4 tsp; divided",
+    "olive_oil 3 tsp; or cooking spray", "sundried_tomato 120 g; chopped", "light_evap_milk 300 ml", "light_cream_cheese 180 g",
+    "mustard 1.5 tsp; Dijon"],
+  ["Season the steak with salt, pepper, parsley, pepper flakes, paprika, garlic powder and oil.",
+   "Toss the potatoes with 1½ tsp salt, the garlic powder, paprika, 3 tsp herbs and oil, and roast or air fry at 400°F until crisp.",
+   "Sear the steak in butter over medium heat, 3 to 4 minutes a side. Lower the heat and glaze with more butter, the honey and half the parsley.",
+   "In the same pan on low, cook the sun-dried tomatoes with the rest of the salt and herbs for 2 minutes. Stir in the evaporated milk, cream cheese and mustard until smooth, then fold in the potatoes and parsley.",
+   "Divide into 5."],
+  servings=5, cook=35, cuisine="Italian-American")
+
+J(MP, 42, "creamy-mushroom-steak-mash", "Creamy Mushroom Steak, Mash & Parmesan Broccoli", 607, [
+    "lean_steak 1000 g; 1 inch cubes", "salt 2 tsp", "black_pepper 2 tsp", "italian_seasoning 4.5 tsp; divided", "garlic_powder 3 tsp; divided",
+    "parsley_dried 2 tsp", "olive_oil 4 tsp",
+    "potato 1000 g; peeled, in chunks", "light_butter 25 g", "light_evap_milk 300 g; divided",
+    "cremini 200 g; sliced", "thyme 1 tsp; or a few fresh sprigs", "mustard 1.5 tbsp; Dijon", "light_cream_cheese 80 g",
+    "broccoli 200 g; florets", "red_onion 100 g; chopped", "parmesan 80 g; grated", "salt 1 tsp", "red_pepper_flakes 1 tsp"],
+  ["Season the steak with salt, pepper, 3 tsp herbs, 2 tsp garlic powder, the parsley and oil.",
+   "Boil the potatoes about 20 minutes until tender, drain and let them steam dry, then mash with the butter, 50 g warm evaporated milk and salt.",
+   "Toss the broccoli and onion with the Parmesan, remaining herbs and garlic powder, salt, pepper flakes and a little oil spray, and roast at 400°F for about 15 minutes.",
+   "Sear the steak in a little oil, 3 to 4 minutes a side, in batches. Set aside.",
+   "Cook the mushrooms in the same pan 5 minutes, then lower the heat and add the thyme, salt, pepper, mustard, cream cheese and the rest of the evaporated milk. Divide everything into 5 with the sauce on the steak."],
+  servings=5, cook=40, cuisine="American")
+
+J(MP, 43, "crispy-tandoori-chicken-chips", "Crispy Tandoori Chicken, Fries & Coleslaw", 572, [
+    "chicken_thigh 1100 g; trimmed", "garam_masala 2 tsp; tandoori masala", "black_pepper 1 tsp", "paprika 2 tsp; smoked", "garlic_powder 2 tsp",
+    "cumin 1.5 tsp", "coriander_ground 1.5 tsp", "olive_oil 4 tsp", "ff_yogurt 80 g", "lemon 1.5 each; juiced, divided",
+    "potato 1100 g; cut into fries", "black_pepper 1.5 tsp", "garlic_powder 1.5 tsp", "olive_oil 1 tsp; spray", "salt 0",
+    "cabbage 350 g; thinly sliced", "carrot 250 g; grated", "red_onion 150 g; thinly sliced", "cilantro 1 tbsp; chopped",
+    "salt 0.5 tsp", "black_pepper 0.5 tsp", "ff_yogurt 100 g", "light_mayo 80 g", "honey 20 g"],
+  ["Coat the chicken with the tandoori masala, spices, oil, yogurt and the juice of ¾ lemon.",
+   "Coleslaw: toss the cabbage, carrot, onion and cilantro with salt, pepper, yogurt, mayo, honey and the rest of the lemon juice.",
+   "Roast or air fry the chicken on a lined pan with a sprinkle of extra masala at 400°F for about 20 minutes, then rest.",
+   "Season the fries with pepper and garlic powder, spray with oil, and roast or air fry at 400°F for 22 to 27 minutes. Salt after cooking.",
+   "Cut up the chicken, toss in the pan juices, and divide into 5 with the fries and slaw."],
+  servings=5, cook=50, cuisine="Indian", tip=FRIES_TIP,
+  notes="Tandoori masala is counted as garam masala (both are just spices).")
+
+J(MP, 44, "chicken-fajita-mac-classic", "Chicken Fajita Mac n Cheese (4 servings)", 568, [
+    "chicken_breast 750 g; cubed", mix(FAJITA, 2), "olive_oil 2 tsp", "lime 1.5 each; juiced, divided", "light_butter 20 g",
+    "pasta 240 g ~pasta; macaroni", "onion 75 g; finely chopped", "red_onion 75 g; finely chopped", "red_pepper 75 g; finely chopped",
+    "green_pepper 75 g; finely chopped", "milk_1pct 280 g", "light_cream_cheese 50 g", "light_cheddar 35 g; grated", "mozz_shredded 35 g"],
+  ["Toss the chicken with 1½ servings of fajita spice, the oil and the juice of a lime.",
+   "Boil the macaroni 8 minutes and drain. Meanwhile brown the chicken in the butter and set it aside.",
+   "In the same pan cook the onions and peppers with the last ½ serving of spice for 5 minutes.",
+   "Turn the heat right down and stir in the milk, cream cheese, cheddar and mozzarella until melted.",
+   "Fold in the macaroni and chicken with a squeeze of lime and divide into 4."],
+  cook=25, cuisine="Tex-Mex", notes="This is the book's smaller, earlier version of recipe 20.")
+
+J(MP, 45, "chicken-shawarma-loaded-fries", "Chicken Shawarma Loaded Fries", 485, [
+    "chicken_breast 800 g; thinly sliced", "olive_oil 3 tsp", "garlic 15 g; minced",
+    "salt 1.5 tsp", "black_pepper 1.5 tsp", "cumin 1.5 tsp", "turmeric 1.5 tsp", "paprika 1.5 tsp", "cinnamon 0.75 tsp", "lemon 1 each; juiced, divided",
+    "sour_cream 100 g; light, or yogurt", "light_mayo 100 g", "garlic 10 g; minced", "black_pepper 1 tsp",
+    "potato 900 g; thin fries", "salt 1 tsp", "black_pepper 1 tsp", "paprika 1 tsp", "cumin 1 tsp", "olive_oil 2 tsp; optional",
+    "red_onion 0; pickled, to serve", "feta 0; crumbled, to serve"],
+  ["Toss the chicken with the oil, garlic, shawarma spices (1½ servings of the book's mix, as listed) and half the lemon juice.",
+   "Season the fries and roast or air fry at 400°F until crisp.",
+   "Roast or air fry the chicken on a separate lined tray at 400°F for about 15 minutes until charred at the edges.",
+   "White sauce: whisk the sour cream, mayo, garlic, pepper and the rest of the lemon juice.",
+   "Layer the chicken over the fries and top with pickled onions, feta and the sauce. Divide into 4."],
+  cook=30, cuisine="Middle Eastern", tip=FRIES_TIP)
+
+J(MP, 46, "chicken-shawarma-rice-bowls-samurai", "Chicken Shawarma Bowls with Samurai Sauce", 488, [
+    "chicken_breast 750 g; butterflied into thin fillets", "garlic 25 g; minced", "onion_powder 2 tsp", "parsley_dried 2 tsp",
+    "paprika 2 tsp; smoked", "salt 1.5 tsp", "black_pepper 1.5 tsp", "cumin 2 tsp", "lemon 1 each; juiced, divided", "light_butter 40 g",
+    "greek_yogurt 300 g; divided", "cucumber 100 g; chopped", "tomato 120 g; chopped", "parsley 1 tbsp; chopped",
+    "light_mayo 100 g", "hot_sauce 30 g; buffalo or any", "salt 0.5 tsp", "black_pepper 0.5 tsp", "garlic_powder 0.5 tsp", "onion_powder 0.5 tsp", "paprika 0.5 tsp",
+    "white_rice 200 g ~rice; basmati", "turmeric 1 tsp", "paprika 1 tsp", "salt 1 tsp", "cumin 1 tsp", "light_butter 20 g"],
+  ["Season the chicken fillets on both sides with the garlic, spices and ¾ of the lemon juice.",
+   "Golden rice: toast the turmeric, paprika, salt and cumin in the butter for a minute or two, add the rice and water, and simmer until tender.",
+   "Samurai sauce: whisk 200 g yogurt with the mayo, hot sauce, seasonings and remaining lemon juice. Cucumber salad: mix 100 g yogurt with the cucumber, tomato, parsley and a pinch of salt, garlic powder and cumin.",
+   "Cook the chicken in butter over medium heat, 3 to 4 minutes a side, rest, and slice.",
+   "Divide into 4 with the salad and sauce."],
+  cook=25, cuisine="Middle Eastern", tip=SAUCE_TIP)
+
+J(MP, 47, "honey-buffalo-chicken-rice-bowls", "Honey Buffalo Chicken Rice Bowls", 528, [
+    "chicken_breast 800 g; cubed", "garlic 30 g; minced", "black_pepper 2 tsp", "onion_powder 2 tsp", "paprika 2 tsp; smoked", "salt 2 tsp",
+    "olive_oil 2 tsp", "butter 20 g", "honey 20 g", "hot_sauce 60 g; buffalo",
+    "red_cabbage 200 g; thinly sliced", "carrot 150 g; grated", "scallion 100 g; chopped", "cilantro 2 tbsp; chopped", "light_mayo 50 g",
+    "honey 10 g", "salt 1 tsp", "black_pepper 1 tsp",
+    "light_mayo 80 g", "hot_sauce 120 g; buffalo", "honey 20 g", "lemon 0.25 each; juiced", "garlic_powder 0.5 tsp", "paprika 0.5 tsp; smoked",
+    "black_pepper 0.5 tsp", "white_rice 200 g ~rice; basmati"],
+  ["Toss the chicken with the garlic, pepper, onion powder, paprika, salt and oil. Cook the rice.",
+   "Blend the mayo, buffalo sauce, honey, lemon juice and seasonings into a sauce.",
+   "Slaw: toss the cabbage, carrot, green onion and cilantro with the mayo, honey, salt and pepper.",
+   "Cook the chicken in butter over medium-high heat, about 4 minutes a side. Lower the heat and coat with the honey and buffalo sauce.",
+   "Divide the rice, chicken and slaw into 4 and drizzle with the sauce."],
+  cook=25, cuisine="American", tip=SAUCE_TIP)
+
+J(MP, 48, "creamy-tuscan-chicken", "Creamy Tuscan Chicken", 502, [
+    "chicken_breast 800 g; cubed", "garlic 15 g; minced", "basil_dried 3 tsp; divided", "red_pepper_flakes 1 tsp", "salt 2 tsp",
+    "paprika 2 tsp; smoked", "olive_oil 3 tsp", "cherry_tomato 100 g", "spinach 1 cup",
+    "milk_1pct 350 g", "light_cream_cheese 150 g", "parmesan 40 g; grated", "tomato_paste 70 g", "salt 0",
+    "white_rice 210 g ~rice; basmati", "italian_seasoning 0; for the rice"],
+  ["Toss the chicken with the garlic, 2 tsp basil, pepper flakes, salt, smoked paprika and oil. Start the rice.",
+   "Blend the milk, cream cheese, Parmesan, tomato paste, remaining basil and a pinch of salt until smooth.",
+   "Sear the chicken in a little oil over medium-high heat for 4 minutes, flip, then lower the heat and pour in the sauce with the tomatoes and spinach. Cover and simmer, stirring halfway, until thick.",
+   "Season the rice with herbs and salt and divide into 4 with the chicken."],
+  cook=25, cuisine="Italian-American")
+
+J(MP, 49, "korean-beef-rice-bowls", "Korean Beef Rice Bowls", 484, [
+    "beef_95 800 g", "soy_sauce 80 g; light and dark", "honey 30 g", "garlic 30 g; minced", "gochujang 30 g", "sesame_seeds 3 tbsp; divided",
+    "scallion 50 g; chopped", "light_butter 20 g",
+    "light_mayo 100 g", "sriracha 50 g", "garlic_powder 2 tsp; divided", "lemon 0.75 each; juiced",
+    "cucumber 400 g; thinly sliced", "carrot 250 g; grated", "soy_sauce 40 g", "rice_vinegar 40 g", "red_pepper_flakes 1 tsp",
+    "white_rice 210 g ~rice; short grain or basmati"],
+  ["Whisk the soy sauces, honey, garlic, gochujang and 2 tbsp sesame seeds. Start the rice.",
+   "Brown the beef in butter over high heat for 6 to 8 minutes, then pour in the sauce and cook until sticky. Add the green onion.",
+   "Quick pickles: toss the cucumber and carrot with the soy sauce, vinegar, 1 tsp garlic powder, pepper flakes and the last sesame seeds.",
+   "Spicy mayo: whisk the mayo, sriracha, 1 tsp garlic powder and lemon juice.",
+   "Divide into 4 and garnish with more green onion and sesame seeds."],
+  cook=20, cuisine="Korean-inspired", tip=SALAD_TIP)
+
+J(MP, 50, "creamy-butter-chicken-pasta", "Creamy Butter Chicken Pasta", 515, [
+    "chicken_breast 800 g; cubed", "garlic 30 g; minced", "paprika 1 tbsp; smoked", "turmeric 1 tsp", "garam_masala 1.5 tsp", "chili_powder 1.5 tsp",
+    "salt 2 tsp", "black_pepper 2 tsp", "ff_yogurt 260 g; divided", "lemon 1 each; juiced",
+    "pasta 270 g ~pasta; penne (or protein pasta)", "light_butter 30 g", "onion 100 g; thinly sliced", "diced_tomatoes 500 g; canned chopped",
+    "paprika 0.5 tsp; smoked", "turmeric 0.5 tsp", "garam_masala 0.5 tsp", "chili_powder 0.5 tsp", "salt 0.5 tsp", "black_pepper 0.5 tsp",
+    "cashews 30 g", "milk_1pct 15 g", "cilantro 0; to garnish"],
+  ["Coat the chicken with the garlic, spices, 120 g yogurt and the lemon juice.",
+   "Soften the onion in butter for 5 minutes, add the spice mix, tomatoes and cashews, and cook 5 minutes on medium-low. Off the heat stir in 100 g yogurt and let it cool.",
+   "Cook the penne 7 to 8 minutes, saving a cup of the water.",
+   "Blend the cooled sauce with ½ cup pasta water until smooth.",
+   "Sear the chicken in a little butter, about 4 minutes a side, then add the sauce and pasta. Mix the last 40 g yogurt with the milk and drizzle over with cilantro. Divide into 4."],
+  cook=30, cuisine="Indian")
+
+J(MP, 51, "crispy-potatoes-creamy-eggs", "Crispy Potatoes & Creamy Scrambled Eggs", 435, [
+    "potato 800 g; small cubes", "oregano 2 tsp", "garlic_powder 2 tsp", "salt 1 tsp", "black_pepper 1 tsp", "paprika 2 tsp",
+    "olive_oil 3.5 tsp", "red_onion 80 g; finely chopped", "red_pepper 80 g; chopped", "turkey_bacon 160 g; 8 slices, chopped",
+    "egg 4 each", "egg_white 8 each", "light_cream_cheese 100 g", "parsley 0; to garnish",
+    "light_mayo 40 g", "sriracha 20 g"],
+  ["Toss the potatoes with the oregano, garlic powder, salt and pepper and microwave until just tender.",
+   "Crisp them in oil over medium heat for 4 minutes, then add the paprika, onion, pepper and turkey bacon and cook about 5 minutes more until golden.",
+   "Whisk the eggs and whites and scramble slowly over low heat for 4 to 5 minutes, folding in the cream cheese just before they set.",
+   "Mix the mayo and sriracha and drizzle over. Divide into 4."],
+  meals=("breakfast", "lunch"), cook=20, cuisine="American", fridge=3, freezes=False,
+  tip="Reheat gently in short bursts so the eggs don't turn rubbery.")
+
+J(MP, 52, "creamy-garlic-beef-pasta", "Creamy Garlic Beef & Red Pepper Pasta", 477, [
+    "beef_95 600 g", "italian_seasoning 3 tsp; divided", "paprika 3.5 tsp; divided", "salt 2.5 tsp; divided", "black_pepper 2.5 tsp; divided",
+    "olive_oil 4 tsp; divided", "pasta 250 g ~pasta; fusilli", "garlic 15 g; chopped", "tomato 200 g; chopped", "red_pepper 150 g; chopped",
+    "light_cream_cheese 150 g", "parsley 0; to garnish", "parmesan 0; to garnish"],
+  ["Soften the garlic in oil for 2 minutes, add the tomatoes and pepper with half the seasonings, and cook 5 minutes. Let it cool.",
+   "Cook the fusilli about 8 minutes, saving ½ cup of the water.",
+   "Blend the vegetables with the cream cheese and pasta water until smooth.",
+   "Brown the beef in a little oil with the rest of the seasonings over high heat for 6 to 8 minutes.",
+   "Lower the heat, stir in the sauce and pasta and simmer 3 to 4 minutes. Divide into 4 and garnish with parsley and Parmesan."],
+  cook=25, cuisine="Italian-American")
+
+J(MP, 53, "chicken-fajita-rice", "Chicken Fajita Rice with Green Sauce", 408, [
+    "chicken_breast 700 g; butterflied into cutlets", "oregano 1 tbsp", "garlic_powder 1 tbsp", "cumin 2 tsp", "paprika 1 tbsp; smoked",
+    "salt 2 tsp", "black_pepper 2 tsp", "olive_oil 3 tsp",
+    "white_rice 230 g ~rice; basmati", "salt 1 tsp", "paprika 1 tsp", "cumin 1 tsp", "garlic_powder 1 tsp", "turmeric 1 tsp",
+    "red_onion 75 g; thinly sliced", "onion 75 g; thinly sliced", "red_pepper 75 g; thinly sliced", "green_pepper 75 g; thinly sliced",
+    "greek_yogurt 200 g", "light_mayo 60 g", "garlic 4 clove", "cilantro 0.5 cup", "salt 0.5 tsp", "black_pepper 0.5 tsp", "lemon 0.25 each; juiced"],
+  ["Season the chicken cutlets on both sides with the spices and oil.",
+   "Blend the yogurt, mayo, garlic, cilantro, salt, pepper and lemon juice into a green sauce.",
+   "Cook the chicken in a little oil over medium heat, 3 to 4 minutes a side. Set aside.",
+   "In the same pan soften the onions and peppers 4 to 5 minutes, stir in the rice and spices and toast 2 minutes, then add about 420 g water or stock. Cover and simmer on low 8 to 10 minutes.",
+   "Slice the chicken over the rice and drizzle with the sauce. Divide into 4."],
+  cook=30, cuisine="Tex-Mex", tip=SAUCE_TIP)
+
+J(MP, 54, "creamy-spicy-chipotle-chicken-pasta", "Creamy Spicy Chipotle Chicken Pasta", 533, [
+    "chicken_breast 700 g; cubed", "chipotle_adobo 130 g; or chipotle paste, divided", "garlic 20 g; minced", "honey 25 g", "lime 1 each; juiced",
+    "salt 2.5 tsp; divided", "cumin 1.5 tsp", "paprika 1.5 tsp; smoked", "light_butter 25 g", "pasta 200 g ~pasta; penne",
+    "milk_1pct 300 g", "light_cream_cheese 160 g", "parmesan 40 g; grated", "red_pepper_flakes 1 tsp; chipotle flakes, optional",
+    "parsley 0; to garnish"],
+  ["Coat the chicken with 80 g chipotle, the garlic, honey, lime juice, 1½ tsp salt, cumin and smoked paprika.",
+   "Cook the penne 8 to 9 minutes, saving ¼ cup of the water.",
+   "Blend the milk, cream cheese, Parmesan, the rest of the chipotle, pepper flakes, salt and pasta water until smooth.",
+   "Cook the chicken in butter over medium heat, 4 to 5 minutes a side.",
+   "Lower the heat, add the pasta and sauce, and simmer gently until creamy. Garnish with parsley and divide into 4."],
+  cook=25, cuisine="Mexican-inspired")
+
+J(MP, 55, "garlic-herb-chicken-rice-bowls", "Garlic Herb Chicken Rice Bowls", 485, [
+    "chicken_thigh 900 g", "garlic 20 g; paste or minced", "salt 1.5 tsp", "black_pepper 1.5 tsp", "italian_seasoning 2 tsp",
+    "parsley_dried 1.5 tsp", "paprika 1.5 tsp", "red_pepper_flakes 1 tsp; optional", "olive_oil 2 tsp", "light_butter 15 g",
+    "garlic 20 g; chopped", "red_onion 100 g; chopped", "red_pepper 75 g; chopped", "green_pepper 75 g; chopped", "salt 1.5 tsp",
+    "black_pepper 1 tsp", "italian_seasoning 2 tsp", "parsley_dried 1.5 tsp", "paprika 2 tsp", "white_rice 210 g ~rice; basmati",
+    "parsley 1 tbsp; chopped, optional"],
+  ["Coat the chicken with the garlic, seasonings and oil. Boil the rice 8 to 10 minutes and drain.",
+   "Cook the chicken in butter over medium heat, 5 to 6 minutes a side, until deeply golden. Rest.",
+   "In the same pan soften the garlic, onion and peppers 5 to 6 minutes, then stir in the rice seasonings.",
+   "Add the rice and toss until it's evenly orange. Sprinkle with parsley.",
+   "Slice the chicken and divide into 4 with the rice."],
+  cook=25, cuisine="Mediterranean-inspired")
+
+J(MP, 56, "teriyaki-beef-fried-rice", "Teriyaki Beef Fried Rice", 600, [
+    "beef_90 800 g; ground beef", "soy_sauce 50 g; light and dark", "honey 30 g; or maple syrup", "rice_vinegar 25 g", "garlic 20 g; minced",
+    "scallion 1 cup; greens", "sesame_seeds 2.5 tbsp; divided", "light_butter 30 g; divided",
+    "ff_yogurt 50 g", "light_mayo 50 g", "ketchup 25 g", "sriracha 25 g", "garlic_powder 1 tsp",
+    "garlic 1 tbsp; chopped", "onion 80 g; chopped", "scallion 80 g; whites", "egg 2 each", "egg_white 2 each",
+    "white_rice 200 g ~rice; cooked ahead", "soy_sauce 30 g", "chili_garlic_sauce 60 g", "cilantro 0.5 cup; chopped"],
+  ["Cook the rice ahead if you can, and chop the vegetables.",
+   "Brown the beef in butter over high heat for 6 to 8 minutes. Lower to medium, add the garlic, soy sauce, honey, vinegar, green onion tops and sesame seeds, and cook 5 minutes more until crisp at the edges. Set aside.",
+   "Soften the garlic, onion and green onion whites in a little butter for 5 to 6 minutes, push aside and scramble the eggs and whites.",
+   "Add the rice, soy sauce, chili garlic sauce, cilantro and more green onion and sesame seeds and toss well.",
+   "Whisk the yogurt, mayo, ketchup, sriracha and garlic powder (thin with milk) and serve over the beef and rice. Divide into 4."],
+  cook=30, cuisine="Asian-inspired", tip=SAUCE_TIP,
+  notes="The book doesn't give the beef's fat percentage; calories assume 90% lean.")
+
+J(MP, 57, "garlic-parmesan-steak-alfredo", "Garlic Parmesan Steak Alfredo Pasta", 595, [
+    "lean_steak 800 g; 1 inch cubes", "salt 2.5 tsp; divided", "black_pepper 2.5 tsp; divided", "italian_seasoning 3 tsp; divided",
+    "parsley_dried 2.5 tsp; divided", "garlic_powder 1.5 tsp", "paprika 2.5 tsp; smoked, divided", "olive_oil 2 tsp",
+    "light_butter 40 g", "garlic 30 g; minced", "parmesan 70 g; grated, divided",
+    "onion 80 g; chopped", "garlic 15 g; chopped", "light_evap_milk 300 ml", "light_cream_cheese 130 g", "pasta 210 g ~pasta; linguine"],
+  ["Season the steak with 1½ tsp each salt and pepper, 2 tsp herbs, 1½ tsp parsley, the garlic powder, 1½ tsp paprika and oil.",
+   "Cook the linguine 8 to 10 minutes, saving ¼ cup of the water.",
+   "Sear the steak in butter over medium-high heat, 2 minutes a side. Lower the heat and toss with more butter, the minced garlic and 30 g Parmesan. Set aside.",
+   "In the same pan on low, soften the onion and chopped garlic 5 minutes with the rest of the seasonings, then stir in the evaporated milk, cream cheese, remaining Parmesan and pasta water until smooth.",
+   "Toss in the pasta and divide into 4 with the steak."],
+  cook=25, cuisine="Italian-American")
+
+J(MP, 58, "honey-bbq-chicken-mac", "Honey BBQ Chicken Mac & Cheese", 511, [
+    "chicken_breast 700 g; cubed", "garlic 20 g; minced", "black_pepper 1 tsp", "paprika 2 tsp", "salt 1 tsp", "olive_oil 2 tsp",
+    "honey 30 g", "bbq_sauce 40 g; reduced-sugar",
+    "pasta 225 g ~pasta; macaroni", "milk_1pct 250 g", "hot_sauce 60 g; buffalo or any", "light_cream_cheese 120 g", "light_cheddar 40 g",
+    "parsley 0; to garnish"],
+  ["Toss the chicken with the garlic, pepper, paprika, salt and oil. Boil the macaroni 8 minutes and drain.",
+   "Sear the chicken in a lightly oiled pan over medium-high heat, 3 to 4 minutes a side, in batches. Off the heat, toss with the honey and BBQ sauce.",
+   "In the same pan on low, whisk the milk, hot sauce, cream cheese and cheddar until smooth.",
+   "Stir in the macaroni, garnish with parsley and divide into 4 with the chicken."],
+  cook=25, cuisine="American")
+
+J(MP, 59, "garlic-parm-chicken-mash", "Garlic Parmesan Chicken & Creamy Mash", 569, [
+    "chicken_breast 800 g; butterflied into thin fillets", "garlic_powder 2.5 tsp; divided", "italian_seasoning 3.5 tsp; divided", "salt 2.5 tsp; divided",
+    "paprika 2.5 tsp; divided", "olive_oil 3 tsp", "parmesan 60 g; grated, divided",
+    "milk_1pct 250 g", "light_cream_cheese 150 g",
+    "potato 900 g; 1 inch cubes", "light_butter 15 g", "light_evap_milk 100 g", "garlic_powder 1 tsp", "salt 1 tsp", "black_pepper 1 tsp"],
+  ["Rub the chicken with 2 tsp garlic powder, 3 tsp herbs, 2 tsp salt, 2 tsp paprika, the oil and 40 g Parmesan.",
+   "Boil the potatoes 12 to 14 minutes, drain, let them steam dry, then mash with the butter, evaporated milk, garlic powder, salt and pepper.",
+   "Cook the chicken over medium-low heat, 4 minutes a side, until golden and crusted. Rest.",
+   "In the same pan on low, toast the remaining spices, then stir in the milk, cream cheese and last 20 g Parmesan and let it bubble until thick.",
+   "Chop the chicken and divide into 4 with the mash and sauce."],
+  cook=30, cuisine="American")
+
+J(MP, 60, "chili-peanut-chicken-noodles", "Chili Peanut Chicken Noodles", 597, [
+    "chicken_breast 800 g; cubed", "black_pepper 1 tsp", "garlic 20 g; paste", "ginger 20 g; paste", "red_pepper_flakes 2 tsp; divided",
+    "onion_powder 1.5 tsp", "sriracha 75 g; divided", "soy_sauce 105 g; light and dark, divided", "light_butter 20 g", "cilantro 0.5 cup; chopped, divided",
+    "pb 100 g; natural", "rice_vinegar 30 g", "egg_noodles 250 g ~noodle", "scallion 50 g; chopped", "sesame_seeds 0; a handful"],
+  ["Marinate the chicken with the pepper, garlic, ginger, 1 tsp pepper flakes, onion powder, 25 g sriracha and 35 g soy sauce.",
+   "Cook the noodles 5 to 6 minutes, save some of the water, then drain and rinse under cold water.",
+   "Cook the chicken in butter over medium heat, 3 to 4 minutes a side, then toss with a little more butter and some cilantro.",
+   "In the same pan on low, stir the peanut butter, the rest of the soy sauce and sriracha, the vinegar and pepper flakes with a splash of noodle water until smooth.",
+   "Toss in the noodles, green onion, cilantro and sesame seeds and divide into 4 with the chicken."],
+  cook=20, cuisine="Asian-inspired")
+
+J(MP, 61, "korean-bbq-chicken-rice-bowls", "Korean BBQ Chicken Rice Bowls", 484, [
+    "chicken_thigh 900 g; trimmed", "black_pepper 1.5 tsp", "garlic 20 g; paste", "ginger 20 g; paste", "gochujang 40 g", "sriracha 25 g",
+    "sesame_seeds 2 tbsp; divided",
+    "cucumber 400 g; thinly sliced", "salt 1 tsp", "garlic 10 g; paste", "gochujang 15 g", "honey 15 g", "rice_vinegar 30 g",
+    "red_pepper_flakes 1 tsp; optional", "soy_sauce 25 g", "white_rice 200 g ~rice; basmati"],
+  ["Marinate the chicken with the pepper, garlic, ginger, gochujang, sriracha and 1 tbsp sesame seeds. Cook the rice.",
+   "Cucumber salad: toss the cucumber with the salt, garlic, gochujang, honey, vinegar, sesame seeds, pepper flakes and soy sauce. It keeps all week in the fridge.",
+   "Roast or air fry the chicken on a lined pan at 400°F for 16 to 18 minutes until charred at the edges.",
+   "Rest 3 to 4 minutes, slice, and divide into 4 with the rice and salad."],
+  cook=20, cuisine="Korean-inspired", tip=SALAD_TIP)
+
+J(MP, 63, "nacho-cheese-beef-loaded-fries", "Nacho Cheese Beef Loaded Fries", 597, [
+    "beef_95 800 g", mix(TACO, 1), "tomato_paste 30 g", "jalapeno 30 g; pickled, chopped", "light_butter 25 g",
+    "potato 900 g; thin fries", mix(TACO, 1), "olive_oil 2 tsp",
+    "light_evap_milk 180 g", "american_cheese 5 slice", "light_cheddar 50 g; sharp",
+    "tomato 150 g; chopped", "red_onion 100 g; chopped", "red_pepper 150 g; chopped", "green_pepper 150 g; chopped", "avocado 200 g; cubed",
+    "cilantro 25 g; chopped", "lime 1 each; juiced", "honey 15 g", "salt 1 tsp", "black_pepper 1 tsp"],
+  ["Toss the fries with 1 serving of taco spice and the oil, and roast or air fry at 400°F for 20 to 25 minutes.",
+   "Brown the beef in butter over medium-high heat for 5 to 7 minutes, then stir in the other serving of taco spice, the tomato paste, jalapeños and a splash of jalapeño brine for 2 minutes.",
+   "In the same pan on low, melt the evaporated milk, American cheese and cheddar (and a little more brine if you like) into a smooth nacho sauce.",
+   "Side salad: toss the tomatoes, onion, peppers, avocado and cilantro with the lime juice, honey, salt and pepper.",
+   "Top the fries with the beef and nacho cheese and divide into 4 with the salad."],
+  cook=30, cuisine="Tex-Mex", tip=FRIES_TIP)
+
+J(MP, 64, "creamy-garlic-herb-cajun-chicken", "Creamy Garlic Herb Cajun Chicken & Mash", 543, [
+    "chicken_thigh 800 g", "salt 1.5 tsp", "italian_seasoning 2 tsp", "red_pepper_flakes 1.5 tsp", "parsley_dried 1.5 tsp",
+    "garlic_powder 1.5 tsp", "onion_powder 1.5 tsp", "paprika 1.5 tsp", "olive_oil 2 tsp",
+    "potato 800 g; peeled, 1 inch chunks", "light_butter 30 g; divided", "skim_milk 375 ml; divided", "salt 2.25 tsp; divided", "garlic_powder 2.25 tsp; divided",
+    "italian_seasoning 0.75 tsp", "red_pepper_flakes 0.75 tsp", "onion_powder 0.75 tsp", "parsley_dried 0.75 tsp", "paprika 0.75 tsp",
+    "light_cream_cheese 50 g", "parmesan 40 g; grated", "spinach 1 cup; chopped"],
+  ["Season the chicken with the salt, herbs, pepper flakes, parsley, garlic and onion powder, paprika and oil.",
+   "Boil the potatoes 12 to 14 minutes, drain, cover for a few minutes to steam dry, then mash with 20 g butter, 125 ml warm milk, 1½ tsp salt and 1½ tsp garlic powder.",
+   "Roast or air fry the chicken flat on a lined pan at 400°F for 22 to 25 minutes.",
+   "Sauce: melt the rest of the butter on low and toast ¾ tsp each of the seasonings for 2 minutes, then stir in the rest of the milk, the cream cheese, Parmesan and spinach until thick.",
+   "Chop the chicken and divide into 4 with the mash and sauce."],
+  cook=30, cuisine="Cajun",
+  notes="The book lists cream cheese in the method but not the ingredients; 50 g is a guess.")
+
+J(MP, 65, "halal-cart-chicken-rice-bowls", "Halal Cart Chicken Rice Bowls", 511, [
+    "chicken_breast 800 g; ½ inch cubes", "garlic 20 g; paste", "salt 1.5 tsp", "oregano 1.5 tsp", "paprika 1.5 tsp; smoked",
+    "red_pepper_flakes 1 tsp", "cumin 1 tsp", "olive_oil 2 tsp", "lemon 1.5 each; juiced, divided", "light_butter 20 g", "cilantro 0.25 cup; chopped",
+    "garlic 20 g; chopped", "harissa 50 g; or tomato paste", "salt 1 tsp", "oregano 1 tsp", "paprika 1 tsp", "red_pepper_flakes 1 tsp", "cumin 1 tsp",
+    "white_rice 210 g ~rice; basmati",
+    "plain_yogurt 100 g; low-fat", "light_mayo 80 g", "salt 0.5 tsp", "black_pepper 0.5 tsp", "garlic_powder 1 tsp",
+    "iceberg 200 g; shredded", "tomato 250 g; chopped", "cucumber 200 g; chopped"],
+  ["Marinate the chicken with the garlic, spices, oil and the juice of a lemon. Cook the rice.",
+   "White sauce: whisk the yogurt, mayo, salt, pepper, garlic powder and remaining lemon juice.",
+   "Cook the chicken in butter over medium-high heat, 3 to 4 minutes a side, then toss with more butter and the cilantro. Set aside.",
+   "In the same pan cook the garlic with the harissa for 2 minutes, add the spices and a splash of water, then the rice, and mix until it's red.",
+   "Divide the rice, chicken and salad (lettuce, tomato, cucumber) into 4 and drizzle with the white sauce, plus sriracha if you like."],
+  cook=25, cuisine="Middle Eastern", tip=SAUCE_TIP)
+
+J(MP, 66, "buffalo-chicken-potato-bowls", "Buffalo Chicken Potato Bowls", 515, [
+    "chicken_breast 750 g; ½ inch cubes", "salt 1.5 tsp", "parsley_dried 2 tsp", "garlic_powder 2 tsp", "cumin 1.5 tsp", "paprika 2 tsp; smoked",
+    "olive_oil 2 tsp", "hot_sauce 100 g; buffalo", "light_butter 30 g",
+    "hot_sauce 150 g; buffalo", "plain_yogurt 100 g; low-fat", "light_mayo 100 g", "honey 20 g",
+    "potato 800 g; small cubes", "salt 1.5 tsp", "paprika 1.5 tsp; smoked", "garlic_powder 1.5 tsp", "parsley_dried 1.5 tsp", "cumin 1.5 tsp",
+    "olive_oil 2 tsp; or cooking spray",
+    "tomato 150 g; chopped", "red_onion 100 g; finely chopped", "cucumber 100 g; seeded and chopped", "scallion 50 g; chopped",
+    "parsley 1 tbsp; chopped", "lemon 0.5 each; juiced"],
+  ["Season the chicken with the salt, parsley, garlic powder, cumin, smoked paprika and oil.",
+   "Season the potatoes and roast or air fry at 400°F for 18 to 20 minutes.",
+   "Creamy buffalo sauce: mix 150 g buffalo sauce with the yogurt, mayo and honey. Salad: toss the vegetables and parsley with a pinch of salt, pepper, garlic powder, cumin and the lemon juice.",
+   "Cook the chicken in butter over medium-high heat, 3 to 4 minutes a side. Lower the heat and coat with 100 g buffalo sauce.",
+   "Divide into 4 and drizzle with the creamy sauce."],
+  cook=25, cuisine="American", tip=SAUCE_TIP)
+
+J(MP, 67, "creamy-garlic-cheesy-chicken-potatoes-v2", "Creamy Garlic Cheesy Chicken & Potatoes (big batch)", 543, [
+    "chicken_breast 1000 g; cubed", "garlic 30 g; minced", "salt 1.5 tsp", "italian_seasoning 2 tsp", "paprika 2 tsp; smoked", "onion_powder 2 tsp",
+    "red_pepper_flakes 1.5 tsp; optional", "olive_oil 3 tsp", "light_butter 20 g", "skim_milk 300 ml", "light_cream_cheese 160 g; garlic and herb",
+    "mozz_shredded 80 g",
+    "potato 1100 g; small cubes", "salt 1 tsp", "italian_seasoning 1.5 tsp", "garlic_powder 1.5 tsp", "paprika 1.5 tsp", "olive_oil 2 tsp; optional"],
+  ["Season the chicken with the garlic, salt, herbs, smoked paprika, onion powder, pepper flakes and oil.",
+   "Season the potatoes and roast or air fry for 20 to 22 minutes until crisp.",
+   "Cook the chicken in butter over medium heat, 4 to 5 minutes a side, in batches.",
+   "Lower the heat, stir in the milk and cream cheese until smooth, bring to a light bubble, and fold in the potatoes.",
+   "Cover with the mozzarella for 3 to 4 minutes to melt, then divide into 5."],
+  servings=5, cook=35, cuisine="American")
+
+J(MP, 68, "chimichurri-steak-bites-cheesy-mash", "Chimichurri Garlic Steak Bites & Cheesy Mash", 560, [
+    "lean_steak 900 g; 1 inch cubes", "salt 2 tsp", "black_pepper 2 tsp", "parsley_dried 1.5 tsp", "oregano 2 tsp", "garlic_powder 2 tsp",
+    "paprika 1.5 tsp; smoked", "olive_oil 2 tsp", "light_butter 30 g", "garlic 30 g; minced", "parsley 2 tbsp; chopped",
+    "red_pepper_flakes 1 tsp", "lemon 0.5 each; juiced", "salt 0; flaky, to finish",
+    "potato 850 g; peeled, 2 inch chunks", "light_evap_milk 150 g", "mozz_shredded 100 g", "garlic_powder 1 tsp", "salt 1 tsp", "black_pepper 1 tsp"],
+  ["Season the steak with the salt, pepper, parsley, oregano, garlic powder, smoked paprika and oil.",
+   "Boil the potatoes 12 to 14 minutes, drain and cover 5 minutes to steam dry, then mash with the evaporated milk, mozzarella, garlic powder, salt and pepper.",
+   "Sear the steak in a little butter over medium-high heat, about 2 minutes a side.",
+   "Lower the heat and add the rest of the butter, the garlic, parsley, pepper flakes and lemon juice, and toss to coat.",
+   "Divide into 4 with the mash and finish with flaky salt."],
+  cook=30, cuisine="Latin-inspired")
+
+J(MP, 69, "butter-chicken-loaded-fries", "Butter Chicken Loaded Fries", 573, [
+    "potato 900 g; cut into fries", "salt 2 tsp", "cumin 2 tsp", "garlic_powder 2 tsp", "paprika 2 tsp", "garam_masala 1.5 tsp", "olive_oil 2 tsp",
+    "chicken_breast 800 g; cubed", "garlic 30 g; minced", mix(BUTTER_CHICKEN, 3), "ff_yogurt 220 g; divided", "lemon 1 each; juiced",
+    "butter 40 g; divided", "onion 150 g; thinly sliced", "cashews 40 g", "tomato 400 g; chopped, or canned",
+    "mozz_shredded 0; to top", "cilantro 0; to garnish", "red_pepper_flakes 0; to garnish"],
+  ["Coat the chicken with the garlic, 2 servings of the butter chicken spice, 120 g yogurt and the lemon juice.",
+   "Season the fries and air fry or roast at 400°F for about 20 minutes until crisp.",
+   "Soften the onion in butter over medium-high heat for 5 minutes, add the tomatoes, the last serving of spice and the cashews, and simmer 8 to 10 minutes. Off the heat stir in 100 g yogurt, cool a little, and blend smooth.",
+   "Cook the chicken in a clean pan over high heat for 8 minutes, then add the sauce.",
+   "Spoon over the fries, add a little cheese if you like and cover 2 minutes to melt, then garnish with cilantro and pepper flakes. Divide into 4."],
+  cook=35, cuisine="Indian", tip=FRIES_TIP,
+  notes="The book's spice mix (1 serving): 1 tsp each salt, cumin, garlic powder, paprika, garam masala and turmeric, ½ tsp chili powder.")
+
+J(MP, 70, "beef-shawarma-mac", "Beef Shawarma Mac n Cheese", 590, [
+    "lean_steak 800 g; very thinly sliced", mix(SHAWARMA, 3), "olive_oil 2 tsp", "lemon 2 each; juiced, divided", "light_butter 20 g",
+    "pasta 240 g ~pasta; macaroni", "light_evap_milk 250 g", "light_cream_cheese 150 g", "light_cheddar 40 g",
+    "red_onion 200 g; thinly sliced", "parsley 2 tbsp; chopped", "sumac 1 tbsp"],
+  ["Toss the beef with 2 servings of shawarma spice, the oil and the juice of a lemon.",
+   "Cook the macaroni 8 minutes, save some of the water, and drain.",
+   "Mix the red onion with the parsley, sumac and the rest of the lemon juice.",
+   "Sear the beef in batches in butter over high heat for 1 to 2 minutes, then lower the heat and toss until golden. Set aside.",
+   "Toast the last serving of spice in the pan for 2 minutes, stir in the evaporated milk, cream cheese, cheddar and a splash of pasta water until creamy, and fold in the macaroni. Divide into 4 with the beef and onions."],
+  cook=25, cuisine="Middle Eastern")
+
+J(MP, 71, "peri-peri-chicken-spicy-rice", "Peri Peri Chicken & Spicy Rice", 532, [
+    "chicken_thigh 800 g; trimmed", mix(PERI, 1.5), "peri_peri_sauce 100 g; Nando's marinade or similar", "lemon 0.75 each; juiced, divided",
+    "light_butter 20 g", "light_mayo 100 g", "peri_peri_sauce 80 g; hot sauce", "garlic_powder 0.5 tsp", "paprika 0.5 tsp; smoked",
+    "garlic 20 g; chopped", "onion 100 g; chopped", "red_pepper 150 g; chopped", "salt 1 tsp", "cumin 1 tsp", "paprika 1 tsp; smoked",
+    "chili_powder 1 tsp", "turmeric 1 tsp", "tomato_paste 50 g", "white_rice 210 g ~rice; basmati, cooked ahead", "parsley 1 tbsp; chopped"],
+  ["Coat the chicken with the peri peri spice, marinade and some lemon juice. Marinate at least 30 minutes, or overnight.",
+   "Peri-naise: mix the mayo, hot sauce, garlic powder, smoked paprika and a squeeze of lemon.",
+   "Cook the chicken in butter over medium-high heat, about 5 minutes a side, in batches.",
+   "In the same pan soften the garlic, onion and pepper 3 to 4 minutes, stir in the spices and tomato paste for 3 to 4 minutes, then the rice and parsley.",
+   "Divide into 4 with the chicken and peri-naise."],
+  cook=25, cuisine="Portuguese-inspired", tip=SAUCE_TIP)
+
+J(MP, 72, "black-pepper-beef-garlic-fried-rice", "Black Pepper Beef & Garlic Fried Rice", 545, [
+    "lean_steak 800 g; very thinly sliced", "soy_sauce 40 g; dark and light", "black_pepper 3 tsp; divided", "garlic_powder 2 tsp",
+    "baking_soda 1 tsp; tenderizes the beef", "cornstarch 35 g; divided", "olive_oil 3 tsp", "light_butter 40 g; divided",
+    "onion 150 g; thinly sliced", "red_pepper 150 g; thinly sliced", "green_pepper 150 g; thinly sliced",
+    "beef_broth 200 g", "soy_sauce 70 g; dark and light, divided", "hoisin 25 g", "rice_vinegar 20 g",
+    "garlic 50 g; chopped", "white_rice 200 g ~rice; cooked ahead", "red_pepper_flakes 1 tsp"],
+  ["Toss the beef with the soy sauces, 2 tsp pepper, garlic powder, baking soda, 25 g cornstarch and oil.",
+   "Whisk the broth, 50 g soy sauce, hoisin, vinegar, 1 tsp pepper and 10 g cornstarch.",
+   "Sear the beef in batches in butter over high heat, 1 to 2 minutes a side, until crisp. Set aside.",
+   "Soften the onion and peppers 5 minutes, return the beef, add the sauce and simmer on low 3 to 5 minutes until glossy.",
+   "Fry the garlic in butter until golden, toss in the rice, 20 g soy sauce and pepper flakes, and divide into 4 with the beef."],
+  cook=25, cuisine="Chinese-inspired")
+
+J(MP, 73, "crispy-spicy-beef-noodles", "Crispy Spicy Beef Noodles", 521, [
+    "beef_95 800 g", "light_butter 20 g", "scallion 100 g; chopped, plus more to garnish", "garlic 30 g; chopped", "ginger 20 g; chopped",
+    "red_onion 150 g; thinly sliced", "red_pepper 150 g; thinly sliced", "egg_noodles 220 g ~noodle",
+    "soy_sauce 70 g; light and dark", "honey 30 g", "sweet_chili_sauce 35 g", "rice_vinegar 25 g", "chili_garlic_sauce 60 g",
+    "red_pepper_flakes 1 tsp", "sesame_seeds 1 tsp", "water 20 g"],
+  ["Mix the soy sauces, honey, sweet chili, vinegar, chili garlic sauce, pepper flakes, sesame seeds and water.",
+   "Brown the beef in butter over medium-high heat for 6 to 8 minutes until the liquid cooks off. Add half the sauce and some green onion and cook 5 minutes more until crisp. Set aside.",
+   "Boil the noodles 5 minutes and drain.",
+   "In the same pan cook the garlic, ginger and green onion 3 to 4 minutes, then the red onion and pepper for 5.",
+   "Add the beef, the rest of the sauce and the noodles and toss. Divide into 4 and top with green onion and sesame seeds."],
+  cook=25, cuisine="Chinese-inspired")
+
+J(MP, 74, "cheesy-beef-bolognese-potato-skillet", "Cheesy Beef Bolognese & Potato Skillet", 556, [
+    "beef_95 800 g", "onion 100 g; finely chopped", "celery 100 g; finely chopped", "carrot 150 g; grated", "garlic 30 g; chopped",
+    "salt 1 tsp", "black_pepper 1 tsp", "light_butter 25 g", "tomato_paste 150 g", "oregano 1 tsp", "garlic_powder 1 tsp", "paprika 1 tsp",
+    "diced_tomatoes 600 g; canned chopped", "parmesan 40 g; grated", "mozz_shredded 40 g", "parsley 0; to garnish",
+    "potato 800 g; small cubes", "garlic_powder 1 tsp", "red_pepper_flakes 1 tsp", "paprika 1 tsp", "oregano 1 tsp", "basil_dried 1 tsp", "olive_oil 2 tsp"],
+  ["Season the potatoes and air fry or roast at 400°F for 20 minutes.",
+   "Soften the onion, celery, garlic and carrot in butter for 5 to 6 minutes with the salt and pepper. Set aside.",
+   "Brown the beef in a little more butter over medium-high heat for 5 to 7 minutes, then stir in the tomato paste, spices and chopped tomatoes and simmer 5 minutes.",
+   "Return the vegetables, add the Parmesan, cover and simmer 8 to 10 minutes.",
+   "Fold in the potatoes, top with mozzarella and parsley, cover until melted, and divide into 4."],
+  cook=40, cuisine="Italian-American")
+
+J(MP, 75, "garlic-shrimp-fried-rice", "Garlic Shrimp Fried Rice", 503, [
+    "shrimp 800 g; peeled and deveined", "soy_sauce 45 g; light and dark", "black_pepper 1 tsp", "garlic_powder 1.5 tsp", "onion_powder 1.5 tsp",
+    "red_pepper_flakes 1 tsp", "light_butter 30 g; divided",
+    "light_mayo 80 g", "ketchup 25 g", "sriracha 25 g", "rice_vinegar 25 g", "paprika 0.5 tsp", "ginger_ground 0.5 tsp",
+    "garlic 15 g; chopped", "scallion 80 g; chopped, plus more to garnish", "peas_carrots 200 g; frozen", "egg 4 each",
+    "white_rice 200 g ~rice; cooked a day ahead", "soy_sauce 30 g; light and dark", "oyster_sauce 30 g"],
+  ["Toss the shrimp with the soy sauces, pepper, garlic and onion powder and pepper flakes.",
+   "Yum yum sauce: mix the mayo, ketchup, sriracha, vinegar, paprika and ginger.",
+   "Cook the shrimp in a little butter over medium heat, 1 to 2 minutes a side. Set aside.",
+   "Cook the garlic and green onion 2 minutes, add the peas and carrots for 2, then push aside and scramble the eggs.",
+   "Add the rice, soy sauce, oyster sauce and the rest of the butter, toss, then return the shrimp. Divide into 4 and drizzle with the sauce."],
+  cook=20, cuisine="Chinese-inspired", fridge=3, tip=SAUCE_TIP)
+
+J(MP, 76, "roasted-creamy-garlic-chicken-broccoli", "Roasted Creamy Garlic Chicken & Broccoli", 464, [
+    "chicken_breast 800 g; butterflied", "oregano 2.5 tsp", "garlic_powder 3.5 tsp; divided", "red_pepper_flakes 2.5 tsp; divided", "paprika 2 tsp",
+    "salt 2 tsp; divided", "olive_oil 4 tsp; divided",
+    "broccoli 600 g; small florets", "black_pepper 1.5 tsp", "parmesan 40 g; grated", "red_onion 100 g; sliced", "garlic 5 clove; whole, for roasting",
+    "walnuts 0; a handful, crushed",
+    "plain_yogurt 100 g; low-fat", "light_mayo 80 g", "feta 80 g; light", "honey 20 g", "lemon 0.25 each; juiced"],
+  ["Season the chicken on both sides with the oregano, 2 tsp garlic powder, 1 tsp pepper flakes, paprika, 1 tsp salt and 2 tsp oil.",
+   "Toss the broccoli with the rest of the pepper flakes, garlic powder and salt, the pepper, Parmesan, red onion and oil. Put the garlic cloves in the middle and roast or air fry at 400°F for 15 to 16 minutes.",
+   "Cook the chicken over medium heat, 5 to 6 minutes a side, rest, and cube.",
+   "Blend the roasted garlic with the yogurt, mayo, feta, honey and lemon juice.",
+   "Toss the broccoli and chicken with the sauce, top with walnuts and divide into 4."],
+  cook=25, cuisine="Mediterranean-inspired",
+  tip="Good cold, or reheat in an air fryer at 370°F for about 5 minutes.")
+
+J(MP, 77, "creamy-lemon-garlic-shrimp-linguine", "Creamy Lemon Garlic Shrimp Linguine", 490, [
+    "shrimp 800 g; peeled", "garlic 20 g; minced", "italian_seasoning 4 tsp; divided", "red_pepper_flakes 1.75 tsp; divided",
+    "paprika 2.75 tsp; smoked, divided", "salt 1.75 tsp; divided", "lemon 1.25 each; juiced, divided", "olive_oil 2.5 tsp",
+    "light_butter 40 g", "parsley 1 tbsp; chopped", "milk_1pct 250 g", "light_cream_cheese 120 g", "parmesan 40 g; grated",
+    "garlic_powder 0.75 tsp", "spinach 1 cup", "pasta 230 g ~pasta; linguine"],
+  ["Toss the shrimp with the garlic, 2 tsp herbs, 1 tsp pepper flakes, 2 tsp smoked paprika, 1 tsp salt, ¾ of the lemon juice and the oil.",
+   "Cook the linguine 7 to 8 minutes, saving some of the water.",
+   "Sauté the shrimp in butter over medium heat, about 2 minutes a side. Lower the heat and toss with more butter, parsley and a squeeze of lemon. Set aside.",
+   "In the same pan on low, stir the milk, cream cheese, Parmesan, remaining seasonings and a splash of pasta water until thick.",
+   "Toss in the pasta, spinach, shrimp and the last of the lemon, and divide into 4."],
+  cook=20, cuisine="Italian-American", fridge=3)
+
+J(MP, 78, "chicken-tikka-masala-veggie-rice", "Chicken Tikka Masala & Veggie Garlic Rice", 515, [
+    "chicken_breast 800 g; cubed", "plain_yogurt 100 g", mix(TIKKA, 2.5), "garlic 35 g; minced, divided", "ginger 20 g; paste",
+    "white_rice 210 g ~rice; basmati", "mixed_veg 150 g; carrots, corn, green beans, peas", "turmeric 1 tsp", "salt 1 tsp", "cumin 1 tbsp; seeds",
+    "light_butter 35 g; divided", "onion 80 g; finely chopped", "diced_tomatoes 400 g; blended", "light_cream_cheese 130 g",
+    "cilantro 0; to garnish"],
+  ["Coat the chicken with the yogurt, 1½ servings of tikka spice, 20 g garlic and the ginger. Air fry or roast on a lined tray at 400°F for 20 minutes.",
+   "Rice: sauté the vegetables in butter 3 to 4 minutes, add the rest of the garlic, salt, turmeric and cumin seeds for 5 minutes, then the rice and water. Simmer covered about 8 minutes.",
+   "Sauce: soften the onion in butter 2 minutes, add the last serving of spice and the blended tomatoes, and cook 8 minutes until thick.",
+   "Off the heat stir in the cream cheese (thin with a splash of water or milk), then fold in the chicken.",
+   "Garnish with cilantro and divide into 4 with the rice."],
+  cook=30, cuisine="Indian")
+
+J(MP, 79, "cheeseburger-potato-bowls", "Cheeseburger Sweet Potato Bowls", 493, [
+    "sweet_potato 800 g; small cubes", "salt 1 tsp", "black_pepper 1 tsp", "garlic_powder 1 tsp", "onion_powder 1 tsp", "paprika 1 tsp; smoked",
+    "olive_oil 2 tsp",
+    "light_mayo 100 g", "ketchup 80 g; reduced-sugar", "mustard 30 g; yellow", "onion_powder 1 tsp", "black_pepper 0.5 tsp", "paprika 0.5 tsp; smoked",
+    "pickles 0; a splash of pickle juice",
+    "beef_95 800 g", "salt 2 tsp", "black_pepper 2 tsp", "light_butter 30 g", "light_cheddar 80 g",
+    "iceberg 1 head; thinly sliced", "red_onion 200 g; chopped", "tomato 200 g; chopped", "pickles 100 g; chopped"],
+  ["Season the sweet potatoes and roast or air fry at 400°F for 25 to 30 minutes.",
+   "Special sauce: mix the mayo, ketchup, mustard, onion powder, pepper, smoked paprika and a splash of pickle juice.",
+   "Pickle salad: toss the lettuce, onion, tomato and pickles. Keep the lettuce apart until you eat so it stays crisp.",
+   "Brown the beef in butter over medium-high heat for 6 to 8 minutes and season with salt and pepper. Sprinkle with cheese.",
+   "Divide into 4 with the sauce."],
+  cook=30, cuisine="American", tip=SALAD_TIP)
+
+J(MP, 80, "buttery-garlic-steak-eggs", "Buttery Garlic Steak & Eggs", 622, [
+    "lean_steak 800 g; 1 inch cubes", "salt 2 tsp", "black_pepper 2 tsp", "garlic_powder 2 tsp", "parsley_dried 2 tsp", "olive_oil 2 tsp",
+    "butter 18 g", "garlic 0; minced, to finish", "parsley 0; to finish",
+    "plain_yogurt 100 g", "light_mayo 50 g", "chipotle_adobo 50 g; or chipotle paste", "salt 1 tsp", "paprika 1 tsp; smoked", "garlic_powder 1 tsp",
+    "potato 700 g; small cubes", "salt 1 tsp", "black_pepper 1 tsp", "cumin 1 tsp", "paprika 1 tsp", "garlic_powder 1 tsp", "olive_oil 2 tsp; optional",
+    "egg 8 each"],
+  ["Season the steak with the salt, pepper, garlic powder, parsley and oil.",
+   "Season the potatoes and roast or air fry at 400°F for 20 to 22 minutes.",
+   "Blend the yogurt, mayo, chipotle and seasonings into a sauce.",
+   "Sear the steak in butter over high heat, 2 to 3 minutes a side, then toss with fresh garlic and parsley. Set aside.",
+   "Scramble the eggs in the same pan over medium-low heat with salt and pepper. Divide into 4 and drizzle with the sauce."],
+  meals=("breakfast", "lunch", "dinner"), cook=30, cuisine="American", fridge=3, tip=SAUCE_TIP)
+
+J(MP, 81, "chicken-gyros-bowls", "Chicken Gyros Bowls with Garlic Naan", 525, [
+    "potato 700 g; cut into fries", "salt 1 tsp", "black_pepper 1 tsp", "garlic_powder 1 tsp", "paprika 1 tsp", "olive_oil 2 tsp",
+    "ff_yogurt 500 g; divided", "cucumber 100 g; grated", "lemon 1.5 each; juiced, divided",
+    "chicken_breast 400 g", "chicken_thigh 400 g", "garlic 20 g; minced", mix(GYROS, 1.5), "olive_oil 2 tsp",
+    "ap_flour 180 g", "salt 1 tsp", "garlic_powder 1 tsp", "baking_powder 1 tsp",
+    "iceberg 0; shredded, for the salad", "tomato 0; chopped, for the salad", "red_onion 0; thinly sliced, for the salad"],
+  ["Halve the chicken pieces and marinate with the garlic, gyros spice, oil, 100 g yogurt, the juice of a lemon and a teaspoon of zest.",
+   "Thread onto skewers and roast or air fry at 400°F for about 25 minutes. Rest, covered.",
+   "Season the fries and roast or air fry at 400°F for 20 to 25 minutes (alongside the chicken if there's room).",
+   "Tzatziki: mix 200 g yogurt with the cucumber, salt and the rest of the lemon juice.",
+   "Naan: mix the flour, 200 g yogurt, salt, garlic powder and baking powder into a dough, split into 4, roll thin and cook in a dry or lightly buttered pan 2 to 3 minutes a side. Divide everything into 4 with a simple salad."],
+  cook=35, cuisine="Greek", tip="Keep the salad separate and reheat the chicken and fries in an air fryer.")
+
+J(MP, 82, "golden-steak-fried-rice", "Golden Steak Fried Rice", 509, [
+    "lean_steak 800 g; thinly sliced", "black_pepper 2 tsp", "soy_sauce 50 g; light and dark", "oyster_sauce 30 g", "baking_soda 1 tsp; tenderizes the beef",
+    "light_butter 35 g; divided", "scallion 230 g; whites and greens separated", "garlic 25 g; minced", "egg 4 each; yolks and whites separated",
+    "white_rice_cooked 560 g; a day old", "soy_sauce 35 g; light and dark", "sriracha 0; to drizzle"],
+  ["Marinate the beef with the pepper, soy sauces, oyster sauce and baking soda.",
+   "Stir the egg yolks into the cold rice until every grain is golden.",
+   "Sear the beef in butter over medium-high heat, 2 to 3 minutes a side, without crowding. Set aside.",
+   "Soften the green onion whites and garlic on medium-low 3 to 4 minutes, push aside and scramble the egg whites.",
+   "Add the golden rice, soy sauce, green onion tops, a little butter and the beef and toss well. Divide into 4 and drizzle with sriracha."],
+  cook=20, cuisine="Chinese-inspired")
+
+J(MP, 83, "mongolian-beef-noodles", "Mongolian Beef Noodles", 471, [
+    "lean_steak 700 g; very thin strips", "soy_sauce 45 g; light and dark", "garlic_powder 2 tsp", "black_pepper 2 tsp",
+    "baking_soda 0.5 tsp", "olive_oil 2 tsp", "cornstarch 28 g; divided", "egg_noodles 220 g ~noodle",
+    "scallion 180 g; whites and greens separated", "garlic 15 g; chopped", "red_onion 100 g; thinly sliced",
+    "soy_sauce 40 g; dark and light", "oyster_sauce 50 g", "water 125 g", "red_pepper_flakes 0; to garnish", "sesame_seeds 0; to garnish"],
+  ["Marinate the beef 15 minutes with the soy sauces, garlic powder, pepper, baking soda, oil and 20 g cornstarch.",
+   "Boil the noodles 4 to 5 minutes, drain and rinse with cold water.",
+   "Cook the beef in a lightly oiled pan over medium-high heat, 2 to 3 minutes a side, in batches.",
+   "Cook the garlic, green onion whites and red onion 4 to 5 minutes, add the soy sauces, oyster sauce and water, simmer, then stir in the rest of the cornstarch mixed with a little water.",
+   "Toss in the beef, green onion tops and noodles, garnish and divide into 4."],
+  cook=20, cuisine="Chinese-inspired")
+
+J(MP, 84, "korean-fried-chicken", "Korean Fried Chicken with Rice & Pickled Cucumbers", 0, [
+    "chicken_breast 700 g; cubed", "garlic_powder 3 tsp; divided", "black_pepper 1.5 tsp", "paprika 2 tsp", "salt 1 tsp", "cornstarch 30 g",
+    "olive_oil 2 tsp", "soy_sauce 60 g; light and dark", "water 50 g", "honey 25 g", "gochujang 40 g",
+    "cucumber 400 g; thinly sliced", "soy_sauce 50 g; light and dark", "rice_vinegar 15 g", "red_pepper_flakes 1 tsp; optional",
+    "sesame_seeds 1 tbsp", "white_rice 210 g ~rice"],
+  ["Toss the chicken with 2 tsp garlic powder, the pepper, paprika, salt and cornstarch. Cook the rice.",
+   "Pan-fry the chicken in the oil over medium heat, about 4 minutes a side, until crisp. Set aside.",
+   "In the same pan on low, stir the soy sauces, water, honey and gochujang into a glaze and simmer briefly, then toss the chicken in it.",
+   "Pickled cucumbers: toss the cucumber with the soy sauces, vinegar, 1 tsp garlic powder, pepper flakes and sesame seeds.",
+   "Divide into 4."],
+  cook=25, cuisine="Korean-inspired", tip=SALAD_TIP)
+
+J(MP, 85, "chicken-biryani", "Chicken Biryani", 0, [
+    "chicken_breast 800 g; cubed", "garlic 30 g; minced", "ginger 20 g; paste", "garam_masala 3 tsp; divided", "salt 2.5 tsp; divided",
+    "paprika 2 tsp", "cumin 2 tsp", "turmeric 1 tsp", "lemon 2 each; 1 juiced, 1 thinly sliced", "ff_yogurt 120 g", "olive_oil 4 tsp; divided",
+    "light_butter 20 g", "red_onion 250 g; thinly sliced", "tomato 200 g; chopped", "cilantro 2 tbsp; chopped",
+    "white_rice 210 g ~rice; basmati", "water 125 g; with a pinch of saffron"],
+  ["Marinate the chicken with the garlic, ginger, 2 tsp garam masala, 2 tsp salt, paprika, cumin, turmeric, lemon juice, yogurt and 2 tsp oil. Cook the rice.",
+   "Toss the onions with the rest of the oil and air fry or roast at 380°F for 10 to 12 minutes until crisp.",
+   "Cook the chicken in butter over medium-high heat, about 4 minutes a side. Lower the heat, add half the onions, the tomatoes, cilantro and the rest of the salt and garam masala, cover and cook 10 minutes into a thick curry.",
+   "Layer the rice, lemon slices, the rest of the onions and cilantro over the chicken, twice, and sprinkle with the saffron water.",
+   "Cover on low 5 to 10 minutes, then divide into 4."],
+  cook=40, cuisine="Indian")
+
+J(MP, 86, "creamy-spicy-salmon-ramen", "Creamy Spicy Salmon Noodles", 0, [
+    "salmon 800 g; skinless, 4 fillets", "garlic_powder 1.5 tsp", "paprika 2.5 tsp; smoked, divided", "salt 2.5 tsp; divided",
+    "black_pepper 2.5 tsp; divided", "olive_oil 2 tsp", "garlic 15 g; finely chopped", "chili_garlic_sauce 20 g",
+    "light_coconut_milk 500 g", "egg_noodles 220 g ~noodle", "scallion 80 g; chopped", "soy_sauce 35 g; light and dark"],
+  ["Season the salmon on both sides with garlic powder, 1½ tsp smoked paprika, 1½ tsp salt and 1½ tsp pepper.",
+   "Sear in the oil over medium heat, 4 to 5 minutes a side. Set aside.",
+   "Boil the noodles about 5 minutes, until slightly underdone, and drain.",
+   "In the same pan on medium-low, cook the garlic 2 minutes, then add the chili garlic sauce, coconut milk and the rest of the salt, pepper and paprika.",
+   "Add the noodles, green onion and soy sauces, simmer 3 to 4 minutes to thicken, and divide into 4 with the salmon on top."],
+  cook=25, cuisine="Asian-inspired", fridge=3)
+
+J(MP, 87, "dynamite-chicken-loaded-fries", "Dynamite Chicken Loaded Fries", 0, [
+    "chicken_breast 800 g; cubed", "oregano 4 tsp; divided", "garlic_powder 3.5 tsp; divided", "onion_powder 1.5 tsp", "black_pepper 3 tsp; divided",
+    "soy_sauce 40 g; light and dark", "cornstarch 45 g; optional", "olive_oil 4 tsp; divided",
+    "light_mayo 80 g", "chili_garlic_sauce 25 g", "sriracha 20 g", "sweet_chili_sauce 30 g", "lemon 0.25 each; juiced",
+    "potato 800 g; cut into fries", "salt 1.5 tsp", "paprika 1.5 tsp", "scallion 40 g; chopped", "sesame_seeds 2 tsp"],
+  ["Toss the chicken with 2 tsp oregano, 1½ tsp garlic powder, the onion powder, 1½ tsp pepper, soy sauces and cornstarch.",
+   "Season the fries with the salt, the rest of the pepper, oregano and garlic powder, the paprika and oil, and roast or air fry at 400°F until crisp.",
+   "Dynamite sauce: mix the mayo, chili garlic sauce, sriracha, sweet chili sauce and lemon juice.",
+   "Cook the chicken in a little oil over medium-high heat, about 4 minutes a side, until crisp, then toss in the sauce.",
+   "Divide the fries and chicken into 4 and top with green onion and sesame seeds."],
+  cook=30, cuisine="Asian-inspired", tip=FRIES_TIP)
+
+J(MP, 88, "crispy-orange-chicken-noodles", "Crispy Orange Chicken Noodles", 0, [
+    "chicken_breast 800 g; cubed", "salt 1 tsp", "black_pepper 2 tsp", "garlic_powder 2 tsp", "paprika 2 tsp", "cornstarch 50 g; divided",
+    "olive_oil 2.5 tsp", "orange_juice 300 g; fresh", "soy_sauce 40 g; dark and light", "honey 35 g", "water 50 g", "red_pepper_flakes 1 tsp",
+    "garlic 15 g; finely chopped", "ginger 15 g; finely chopped", "egg_noodles 220 g ~noodle", "scallion 40 g; chopped", "sesame_seeds 2 tsp"],
+  ["Toss the chicken with the salt, pepper, garlic powder, paprika and 40 g cornstarch.",
+   "Cook the noodles as the package says, rinse with cold water and drain.",
+   "Pan-fry the chicken in the oil over medium-high heat, about 4 minutes a side, until crisp. Set aside.",
+   "Cook the garlic, ginger and pepper flakes 2 minutes, add the orange juice (and a teaspoon of zest if you like), soy sauces and honey, and simmer 5 minutes. Thicken with the rest of the cornstarch mixed into the water.",
+   "Toss in the chicken, noodles and green onion, top with sesame seeds and divide into 4."],
+  cook=25, cuisine="Chinese-inspired")
+
+J(MP, 89, "creamy-garlic-cheesy-steak-potatoes", "Creamy Garlic Cheesy Steak & Potatoes", 0, [
+    "lean_steak 800 g; cubed", "garlic 15 g; minced", "salt 2 tsp", "black_pepper 2 tsp", "italian_seasoning 4 tsp; divided",
+    "paprika 3 tsp; smoked, divided", "olive_oil 4 tsp; divided", "light_butter 20 g",
+    "potato 800 g; small cubes", "garlic_powder 2 tsp",
+    "onion 100 g; finely chopped", "cremini 100 g; finely chopped", "cherry_tomato 100 g; chopped", "milk_1pct 250 g",
+    "light_cream_cheese 140 g", "parmesan 40 g; grated", "lemon 0.5 each; juiced", "light_cheddar 30 g",
+    "red_pepper_flakes 0; to garnish", "parsley 0; to garnish"],
+  ["Season the steak with the garlic, salt, pepper, 2 tsp herbs, 1 tsp smoked paprika and 2 tsp oil.",
+   "Season the potatoes with the garlic powder, remaining herbs and paprika and oil, and roast or air fry at 400°F until crisp.",
+   "Sear the steak in butter over medium-high heat, about 3 minutes a side. Set aside.",
+   "Cook the onion, mushrooms and tomatoes 5 minutes, lower the heat and stir in the milk, cream cheese and Parmesan.",
+   "Add the lemon juice, steak and potatoes, sprinkle with cheddar to melt, garnish and divide into 4."],
+  cook=30, cuisine="American")
+
+J(MP, 90, "butter-chicken-shawarma-rice-bowls", "Butter Chicken Shawarma Rice Bowls", 0, [
+    "chicken_breast 800 g; thin strips", "garlic 25 g; minced", "tomato_paste 50 g", "salt 1 tsp", "black_pepper 1 tsp", "onion_powder 2 tsp",
+    "cinnamon 1 tsp", "paprika 2 tsp", "olive_oil 2 tsp", "lemon 0.75 each; juiced, divided",
+    "light_butter 30 g", "onion 100 g; thinly sliced", "tomato 400 g; chopped, or canned", "cashews 40 g", "plain_yogurt 120 g; low-fat",
+    "salt 1 tsp", "black_pepper 1 tsp", "paprika 1 tsp", "garlic_powder 1 tsp", "turmeric 0.5 tsp", "cumin 1 tsp", "garam_masala 1 tsp",
+    "white_rice 200 g ~rice; basmati", "salt 1 tsp", "paprika 1 tsp", "turmeric 1 tsp",
+    "tomato 150 g; chopped", "red_onion 100 g; thinly sliced", "parsley 1 tbsp; chopped", "salt 0.5 tsp", "black_pepper 0.5 tsp", "garlic_powder 0.5 tsp"],
+  ["Marinate the chicken with the garlic, tomato paste, salt, pepper, onion powder, cinnamon, paprika, oil and half the lemon juice.",
+   "Boil the rice with the salt, turmeric and paprika for 8 to 10 minutes.",
+   "Spread the chicken flat on a lined pan and roast or air fry at 375°F for 12 to 15 minutes.",
+   "Sauce: soften the onion in butter 5 minutes, add the tomatoes, cashews and butter chicken seasoning and cook 5 to 7 minutes, then stir in the yogurt, cool and blend smooth.",
+   "Toss the tomato, onion and parsley with salt, pepper, garlic powder and the rest of the lemon. Divide into 4 with the sauce over the chicken."],
+  cook=30, cuisine="Indian", tip=SAUCE_TIP)
+
+J(MP, 91, "creamy-chicken-alfredo", "Creamy Chicken Alfredo", 0, [
+    "chicken_breast 700 g; butterflied", "italian_seasoning 3 tsp; divided", "paprika 2 tsp; smoked", "garlic_powder 2 tsp", "salt 2.5 tsp; divided",
+    "black_pepper 2.5 tsp; divided", "olive_oil 2 tsp", "pasta 230 g ~pasta; spaghetti",
+    "garlic 15 g; finely chopped", "onion 80 g; finely chopped", "milk_1pct 300 g", "light_cream_cheese 150 g", "parmesan 40 g",
+    "parsley 0; to garnish"],
+  ["Season the chicken on both sides with 2 tsp herbs, the smoked paprika, garlic powder, 1½ tsp each salt and pepper, and the oil.",
+   "Cook the spaghetti about 8 minutes, saving ¼ cup of the water.",
+   "Blend the milk, cream cheese, Parmesan, remaining herbs, salt, pepper and the pasta water.",
+   "Cook the chicken in a little oil over medium heat, 3 to 4 minutes a side. Set aside.",
+   "Soften the garlic and onion 2 to 3 minutes, lower the heat, add the sauce and stir until thick. Toss in the spaghetti and divide into 4 with the sliced chicken and parsley."],
+  cook=25, cuisine="Italian-American")
+
+J(MP, 92, "chicken-chow-mein", "Chicken Chow Mein Noodles", 0, [
+    "chicken_breast 700 g; thin strips", "paprika 1.5 tsp", "black_pepper 1 tsp", "garlic_powder 1.5 tsp", "soy_sauce 40 g; light and dark",
+    "egg_noodles 220 g ~noodle", "garlic 1 tbsp; minced", "red_onion 1 each; sliced", "red_pepper 1 each; sliced", "scallion 1 cup; chopped",
+    "bean_sprouts 1 cup", "soy_sauce 50 g", "oyster_sauce 55 g", "rice_vinegar 10 g; optional", "sesame_seeds 0; to garnish",
+    "red_pepper_flakes 0; to garnish"],
+  ["Marinate the chicken with the paprika, pepper, garlic powder and soy sauces.",
+   "Boil the noodles 4 to 5 minutes and drain.",
+   "Cook the chicken in a little oil over medium heat for 6 to 8 minutes until golden. Set aside.",
+   "Stir-fry the onion, pepper and green onion 5 minutes over medium-high heat, then add the garlic, soy sauce, oyster sauce, vinegar and noodles.",
+   "Add the chicken and bean sprouts, toss, garnish and divide into 4."],
+  cook=20, cuisine="Chinese-inspired")
+
+J(MP, 93, "chipotle-steak-bowls", "Chipotle Steak Bowls", 0, [
+    "lean_steak 800 g; 1 inch thick steaks", "garlic_powder 2 tsp", "parsley_dried 2 tsp", "paprika 2 tsp", "cumin 2 tsp", "salt 2 tsp",
+    "black_pepper 2 tsp", "olive_oil 3 tsp",
+    "avocado 140 g", "ff_yogurt 200 g", "cilantro 0.75 cup; divided", "garlic_powder 0.5 tsp", "salt 0.5 tsp", "black_pepper 0.5 tsp",
+    "tomato 200 g; chopped", "red_onion 150 g; chopped", "red_pepper 100 g; chopped", "green_pepper 100 g; chopped",
+    "lime 1.5 each; juiced, divided", "white_rice 210 g ~rice; basmati",
+    "iceberg 0; shredded, optional", "black_beans 0; optional", "corn 0; optional", "mozz_shredded 0; optional"],
+  ["Rub the steaks with the spices and oil.",
+   "Blend the avocado, yogurt, a big handful of cilantro, garlic powder, salt and pepper into a sauce.",
+   "Cook the rice and stir in chopped cilantro, the juice of half a lime and salt.",
+   "Cook the steaks in a little oil or butter over medium heat, about 4 minutes a side depending on thickness. Rest and slice.",
+   "Pico: mix the tomato, onion, peppers, cilantro, salt, pepper and lime juice. Divide into 4 with any extras you like."],
+  cook=25, cuisine="Mexican-inspired", tip=SAUCE_TIP)
+
+J(MP, 94, "korean-beef-fried-rice", "Korean Beef Fried Rice", 0, [
+    "beef_95 800 g", "soy_sauce 100 g", "honey 25 g", "garlic 20 g; minced", "gochujang 30 g",
+    "egg 3 each", "white_rice 200 g ~rice; cooked the day before if you can", "onion 100 g; chopped", "carrot 150 g; diced",
+    "scallion 0; to garnish", "sesame_seeds 0; to garnish",
+    "light_mayo 50 g", "gochujang 20 g", "rice_vinegar 2 tsp"],
+  ["Cook the rice ahead and let it cool. Stir together the soy sauce, honey, garlic and gochujang.",
+   "Brown the beef over medium-high heat for 7 to 8 minutes, add half the sauce and cook until sticky. Set aside.",
+   "Scramble the eggs in the same pan and set aside.",
+   "Cook the onion and carrot 4 to 5 minutes, add the rice and the rest of the sauce and fry until hot, then fold in the eggs and beef.",
+   "Stir the mayo, gochujang and vinegar into a spicy mayo. Divide into 4 and top with green onion, sesame seeds and the mayo."],
+  cook=25, cuisine="Korean-inspired", tip=SAUCE_TIP)
+
+J(MP, 95, "honey-crispy-chicken-mac", "Honey Crispy Chicken Mac n Cheese", 0, [
+    "chicken_breast 700 g; cubed", "hot_sauce 55 g", "salt 1 tsp", "garlic_powder 1 tsp", "paprika 1 tsp", "egg 2 each",
+    "cornflakes 90 g; crushed", "pasta 200 g ~pasta; macaroni", "milk_1pct 350 g", "light_cream_cheese 120 g",
+    "light_cheddar 60 g; grated", "honey 25 g", "lemon 0.5 each; juiced", "parsley 0; to garnish"],
+  ["Toss the chicken with half the hot sauce and the spices, dip in beaten egg, then coat in the crushed cornflakes.",
+   "Air fry or bake at 400°F for 15 to 18 minutes, turning once, until crisp and cooked through.",
+   "Boil the macaroni until just short of done and drain.",
+   "Warm the milk and cream cheese over low heat until smooth, melt in the cheddar and fold in the macaroni.",
+   "Warm the rest of the hot sauce with the honey and lemon juice, toss the chicken in it, and divide into 4 over the mac."],
+  cook=30, cuisine="American", tip="Keep the crispy chicken in its own container so it stays crunchy.")
+
+J(MP, 96, "beef-bulgogi-kimchi-fried-rice", "Beef Bulgogi Kimchi Fried Rice", 0, [
+    "lean_steak 900 g; thinly sliced", "soy_sauce 60 g", "honey 25 g", "garlic 15 g; minced", "ginger 10 g; grated", "sesame_oil 2 tsp",
+    "gochujang 20 g", "carrot 150 g; diced", "white_rice 210 g ~rice; jasmine, cooked ahead", "kimchi 100 g; chopped",
+    "kimchi 30 g; the juice", "scallion 40 g; chopped", "sesame_seeds 0; to garnish"],
+  ["Marinate the sliced steak with the soy sauce, honey, garlic, ginger and sesame oil.",
+   "Sear the steak in batches over high heat, 1 to 2 minutes a side, and set aside.",
+   "Cook the carrot 3 minutes, add the kimchi and gochujang for 2 minutes, then the rice and kimchi juice and fry until hot.",
+   "Fold in the steak and green onion, top with sesame seeds and divide into 4."],
+  cook=25, cuisine="Korean-inspired")
+
+J(MP, 97, "creamy-garlic-pepper-steak", "Creamy Garlic Pepper Steak & Rice", 0, [
+    "lean_steak 800 g; cubed", "salt 1.5 tsp", "black_pepper 3 tsp; coarse", "garlic_powder 2 tsp", "olive_oil 2 tsp",
+    "garlic 15 g; minced", "milk_1pct 280 g", "light_cream_cheese 165 g", "parmesan 40 g; grated", "spinach 60 g",
+    "white_rice_cooked 540 g"],
+  ["Season the steak with the salt, plenty of black pepper, garlic powder and oil.",
+   "Sear in batches over medium-high heat, 2 to 3 minutes a side. Set aside.",
+   "Soften the garlic 1 minute, lower the heat and stir in the milk, cream cheese and Parmesan until smooth. Wilt in the spinach.",
+   "Return the steak to the sauce and divide into 4 over the rice."],
+  cook=20, cuisine="American")
+
+J(MP, 98, "mexican-chicken-rice", "One-Pan Mexican Chicken & Rice", 0, [
+    "chicken_breast 800 g; cubed", mix(TACO, 1.5), "olive_oil 2 tsp", "onion 100 g; chopped", "garlic 10 g; minced",
+    "black_beans 100 g; drained", "diced_tomatoes 400 g", "white_rice 210 g ~rice; uncooked", "water 310 g",
+    "corn 0; optional", "cilantro 0; to garnish", "lime 0; to serve"],
+  ["Season the chicken with 1 serving of taco spice and the oil and brown it in a deep pan, 5 to 6 minutes. Set aside.",
+   "Soften the onion and garlic 3 minutes, stir in the rest of the spice, the tomatoes, rice and water, and bring to a boil.",
+   "Cover and simmer on low for 15 to 18 minutes until the rice is tender.",
+   "Stir in the beans and chicken, warm through, and divide into 4 with cilantro and lime."],
+  cook=30, cuisine="Mexican-inspired")
+
+J(MP, 99, "peri-peri-chicken-mac", "Peri Peri Chicken Mac n Cheese", 0, [
+    "chicken_breast 400 g; cubed", "chicken_thigh 400 g; cubed", "peri_peri_sauce 100 g; as a marinade", mix(PERI, 1),
+    "pasta 240 g ~pasta; macaroni", "onion 100 g; finely chopped", "tomato_paste 50 g", "milk_1pct 300 g",
+    "light_cream_cheese 180 g", "light_cheddar 40 g", "peri_peri_sauce 50 g; hot, to drizzle", "parsley 0; to garnish"],
+  ["Marinate the chicken in the peri peri marinade and spice mix.",
+   "Boil the macaroni until just short of done and drain.",
+   "Cook the chicken over medium-high heat for 8 to 10 minutes until charred and cooked through. Set aside.",
+   "Soften the onion 3 minutes, stir in the tomato paste for a minute, then the milk and cream cheese until smooth. Melt in the cheddar and fold in the macaroni.",
+   "Divide into 4 with the chicken on top and a drizzle of hot peri peri sauce."],
+  cook=30, cuisine="Portuguese-inspired")
+
+J(MP, 100, "chicken-shawarma-fries", "Chicken Shawarma & Fries", 0, [
+    "chicken_thigh 900 g; thin slices", "tomato_paste 60 g", mix(SHAWARMA, 1.5), "lemon 1 each; juiced", "olive_oil 2 tsp",
+    "potato 800 g; cut into fries", "salt 1 tsp", "paprika 1 tsp", "garlic_powder 1 tsp",
+    "greek_yogurt 200 g", "light_mayo 75 g", "garlic 10 g; grated", "lemon 0.5 each; juiced",
+    "coleslaw_mix 200 g", "parsley 0; to garnish"],
+  ["Marinate the chicken with the tomato paste, shawarma spice, lemon juice and oil.",
+   "Layer the chicken tightly in a loaf pan and roast at 400°F for 25 minutes, then rest and slice thin.",
+   "Season the fries and bake or air fry until golden, about 20 minutes.",
+   "Mix the yogurt, mayo, garlic and lemon into a garlic sauce and toss a little with the slaw.",
+   "Divide the fries, chicken and slaw into 4 with the sauce on the side."],
+  cook=30, cuisine="Middle Eastern", tip=FRIES_TIP)
+
+J(MP, 101, "crispy-sticky-orange-chicken", "Crispy Sticky Orange Chicken & Rice", 0, [
+    "chicken_breast 800 g; cubed", "salt 1 tsp", "black_pepper 1 tsp", "garlic_powder 1.5 tsp", "cornstarch 40 g; divided",
+    "olive_oil 2 tsp", "orange_juice 350 g", "soy_sauce 50 g", "honey 30 g", "garlic 10 g; minced", "ginger 10 g; grated",
+    "white_rice 200 g ~rice", "scallion 0; to garnish", "sesame_seeds 0; to garnish"],
+  ["Toss the chicken with the seasoning and most of the cornstarch. Cook the rice.",
+   "Pan-fry the chicken in the oil over medium-high heat until crisp, 4 minutes a side. Set aside.",
+   "Simmer the orange juice, soy sauce, honey, garlic and ginger 5 minutes and thicken with the rest of the cornstarch in a splash of water.",
+   "Toss the chicken in the sauce and divide into 4 with the rice, green onion and sesame seeds."],
+  cook=25, cuisine="Chinese-inspired")
+
+J(MP, 102, "creamy-steak-fajita-pasta", "Creamy Steak Fajita Pasta", 0, [
+    "lean_steak 700 g; thin strips", mix(FAJITA, 1.5), "olive_oil 2 tsp", "onion 100 g; sliced", "red_pepper 100 g; sliced",
+    "green_pepper 100 g; sliced", "garlic 10 g; minced", "milk_1pct 300 g", "light_cream_cheese 150 g", "parmesan 40 g",
+    "pasta 243 g ~pasta; penne", "cilantro 0; to garnish"],
+  ["Season the steak with 1 serving of fajita spice and the oil. Boil the penne until just short of done.",
+   "Sear the steak over high heat, 1 to 2 minutes a side, and set aside.",
+   "Cook the onion and peppers 5 minutes, add the garlic and rest of the spice, then stir in the milk, cream cheese and Parmesan until smooth.",
+   "Fold in the penne and steak and divide into 4."],
+  cook=25, cuisine="Tex-Mex")
+
+J(MP, 103, "sticky-honey-garlic-chicken", "Sticky Honey Garlic Chicken & Rice", 0, [
+    "chicken_thigh 800 g; cubed", "salt 1 tsp", "black_pepper 1 tsp", "paprika 1.5 tsp", "garlic_powder 1.5 tsp", "cornstarch 20 g",
+    "garlic 20 g; minced", "sriracha 25 g", "soy_sauce 50 g", "honey 45 g", "sesame_oil 2 tsp", "white_rice 200 g ~rice",
+    "scallion 0; to garnish", "sesame_seeds 0; to garnish"],
+  ["Toss the chicken with the spices and cornstarch. Cook the rice.",
+   "Brown the chicken over medium-high heat, 6 to 8 minutes, until golden.",
+   "Add the garlic for a minute, then the sriracha, soy sauce and honey and simmer until sticky. Finish with sesame oil.",
+   "Divide into 4 with the rice and top with green onion and sesame seeds."],
+  cook=20, cuisine="Asian-inspired")
+
+J(MP, 104, "chicken-pad-thai", "Chicken Pad Thai", 0, [
+    "chicken_breast 800 g; thin strips", "salt 0.5 tsp", "garlic_powder 1 tsp", "paprika 1 tsp", "olive_oil 2 tsp",
+    "tamarind 40 g", "soy_sauce 40 g", "honey 20 g", "fish_sauce 5 g", "sriracha 10 g", "garlic 10 g; minced",
+    "egg 3 each", "rice_noodles 150 g ~noodle", "bean_sprouts 80 g", "scallion 40 g; chopped", "peanuts 30 g; crushed",
+    "lime 1 each; wedges", "cilantro 0; to garnish"],
+  ["Soak or boil the rice noodles as the package says and drain. Whisk the tamarind, soy sauce, honey, fish sauce and sriracha.",
+   "Season the chicken and stir-fry in the oil over high heat, 5 to 6 minutes. Set aside.",
+   "Scramble the eggs with the garlic, then add the noodles and sauce and toss until coated.",
+   "Fold in the chicken, sprouts and green onion, and divide into 4 with peanuts, lime and cilantro."],
+  cook=20, cuisine="Thai-inspired")
+
+J(MP, 105, "cheesy-garlic-steak-sweet-potato", "Cheesy Garlic Steak & Sweet Potato", 0, [
+    "lean_steak 800 g; cubed", "salt 1.5 tsp", "black_pepper 1.5 tsp", "garlic_powder 2 tsp", "paprika 2 tsp; smoked", "olive_oil 2 tsp",
+    "light_butter 20 g", "garlic 15 g; minced", "parsley 2 tbsp; chopped",
+    "sweet_potato 800 g; cubed", "salt 1 tsp", "paprika 1 tsp", "cinnamon 0.5 tsp", "olive_oil 2 tsp", "light_cheddar 40 g; grated"],
+  ["Toss the sweet potato with salt, paprika, cinnamon and oil and roast or air fry at 400°F for 20 to 25 minutes.",
+   "Season the steak and sear in batches over medium-high heat, 2 to 3 minutes a side.",
+   "Lower the heat, add the butter, garlic and parsley and toss to coat.",
+   "Divide into 4, sprinkle with cheddar and melt under the broiler or in the microwave."],
+  cook=30, cuisine="American", tip=FRIES_TIP)
+
+J(MP, 106, "chicken-teriyaki-fried-rice", "Chicken Teriyaki Fried Rice", 0, [
+    "chicken_thigh 800 g; cubed", "teriyaki 60 g", "garlic_powder 1 tsp", "black_pepper 1 tsp", "egg 4 each",
+    "carrot 100 g; diced", "frozen_peas 40 g", "bean_sprouts 50 g", "white_rice 200 g ~rice; cooked ahead", "oyster_sauce 30 g",
+    "soy_sauce 20 g", "scallion 0; to garnish", "sesame_seeds 0; to garnish"],
+  ["Marinate the chicken with half the teriyaki, the garlic powder and pepper. Cook the rice ahead and cool it.",
+   "Cook the chicken over medium-high heat for 7 to 8 minutes, then glaze with the rest of the teriyaki. Set aside.",
+   "Scramble the eggs and set aside. Stir-fry the carrot and peas 3 minutes.",
+   "Add the rice, oyster sauce and soy sauce and fry until hot, then fold in the eggs, sprouts and chicken. Divide into 4."],
+  cook=25, cuisine="Japanese-inspired")
+
+J(MP, 107, "cheesy-beef-loaded-fries", "Cheesy Beef Loaded Fries", 0, [
+    "potato 900 g; cut into fries", mix(TACO, 1), "olive_oil 2 tsp", "beef_95 800 g", mix(TACO, 1.5), "tomato_paste 30 g",
+    "light_cheddar 70 g; grated", "greek_yogurt 100 g", "light_mayo 60 g", "hot_sauce 15 g", "garlic_powder 0.5 tsp",
+    "scallion 0; to garnish", "jalapeno 0; optional"],
+  ["Season the fries with 1 serving of taco spice and oil and bake or air fry at 400°F for about 20 minutes.",
+   "Brown the beef 8 minutes, then stir in the tomato paste and the rest of the spice for 3 minutes.",
+   "Stir the yogurt, mayo, hot sauce and garlic powder into a sauce.",
+   "Divide the fries into 4, top with beef and cheddar, melt, and add the sauce, green onion and jalapeño."],
+  cook=30, cuisine="Tex-Mex", tip=FRIES_TIP)
+
+J(MP, 108, "cheesy-bbq-chicken-potatoes", "Cheesy BBQ Chicken & Potatoes", 0, [
+    "chicken_breast 800 g; cubed", "salt 1 tsp", "black_pepper 1 tsp", "paprika 2 tsp; smoked", "garlic_powder 1.5 tsp",
+    "onion_powder 1.5 tsp", "olive_oil 2 tsp", "bbq_sauce 100 g", "potato 800 g; small cubes", "italian_seasoning 2 tsp",
+    "salt 1 tsp", "olive_oil 2 tsp", "mozz_shredded 60 g", "scallion 0; to garnish"],
+  ["Toss the potatoes with the herbs, salt and oil and roast or air fry at 400°F for 20 to 22 minutes.",
+   "Season the chicken and cook over medium-high heat for 7 to 8 minutes, then stir in the BBQ sauce to glaze.",
+   "Divide the potatoes and chicken into 4, top with mozzarella and melt under the broiler or in the microwave."],
+  cook=30, cuisine="American", tip=FRIES_TIP)
+
+J(MP, 109, "one-pan-tomato-chicken", "One-Pan Tomato Chicken & Rice", 0, [
+    "chicken_breast 800 g; cubed", "salt 1.5 tsp", "black_pepper 1 tsp", "paprika 2 tsp", "garlic_powder 1.5 tsp",
+    "italian_seasoning 2 tsp", "olive_oil 2 tsp", "red_onion 100 g; chopped", "garlic 15 g; minced", "diced_tomatoes 800 g",
+    "white_rice 200 g ~rice", "basil 0; to garnish", "parmesan 0; optional"],
+  ["Season the chicken and brown it in the oil, 5 to 6 minutes. Cook the rice.",
+   "Soften the onion and garlic 3 minutes, add the tomatoes and herbs and simmer 10 minutes until thick.",
+   "Return the chicken to the sauce for 5 minutes and divide into 4 with the rice and fresh basil."],
+  cook=30, cuisine="Italian-inspired")
+
+J(MP, 110, "meal-prep-beef-chilli", "Meal Prep Beef Chili", 0, [
+    "beef_95 1000 g", "onion 150 g; chopped", "garlic 20 g; minced", mix(TACO, 2), "tomato_paste 200 g", "diced_tomatoes 600 g",
+    "jalapeno 100 g; chopped", "chipotle_adobo 100 g", "beef_broth 350 g", "kidney_beans 300 g; drained",
+    "light_cheddar 50 g", "white_rice 250 g ~rice", "cilantro 0; to garnish"],
+  ["Brown the beef in a large pot, 8 to 10 minutes. Add the onion, garlic and jalapeños for 4 minutes.",
+   "Stir in the spices and tomato paste for 2 minutes, then the tomatoes, chipotle and broth.",
+   "Simmer 30 minutes, add the beans and cook 10 minutes more. Cook the rice.",
+   "Divide into 5 with the rice and top with cheddar and cilantro."],
+  servings=5, cook=50, cuisine="Tex-Mex", fridge=4)
+
+# ---- "Batch Cooking Your Proteins" section: one big tray of protein (and its sauce) to pair with rice, wraps or salad all week.
+BATCH = "Batch-cook protein for the week: pair it with rice, potatoes, wraps or salad."
+BATCH_TIP = "Store the meat whole with its pan juices and slice it only when serving, so it stays juicy."
+
+
+def B(k, id, name, ings, steps, servings=6, **kw):
+    J(MP, f"{k} in Batch Cooking Your Proteins", id, name, 0, ings, steps, servings=servings, prep=10,
+      desc=BATCH, tip=kw.pop("tip", BATCH_TIP), fridge=4, **kw)
+
+
+SHEET = "Spread on a lined sheet pan in one layer and bake or air fry at 400°F for {t} minutes, until cooked through and lightly charred."
+REST = "Rest 5 minutes and store with the pan juices."
+
+B(1, "batch-korean-bbq-chicken", "Korean BBQ Chicken (Batch Protein)", [
+    "chicken_thigh 1200 g; boneless, trimmed", "black_pepper 2 tsp", "garlic 30 g; paste", "ginger 30 g; paste", "gochujang 50 g",
+    "sriracha 40 g", "soy_sauce 30 g; light", "sesame_seeds 3 tbsp",
+    "light_mayo 80 g", "plain_yogurt 100 g", "gochujang 15 g", "rice_vinegar 2 tsp", "honey 20 g"],
+  ["Toss the chicken with the pepper, garlic, ginger, gochujang, sriracha, soy sauce and sesame seeds. Marinate at least an hour.",
+   SHEET.format(t="16 to 18"), REST,
+   "Stir the mayo, yogurt, gochujang, vinegar and honey into a spicy sauce for serving."],
+  cook=18, cuisine="Korean-inspired", servings=7)
+
+B(2, "batch-bang-bang-chicken", "Bang Bang Chicken (Batch Protein)", [
+    "chicken_thigh 1000 g; cubed", "salt 1.5 tsp", "black_pepper 2 tsp", "garlic_powder 2.5 tsp", "onion_powder 2.5 tsp",
+    "paprika 2 tsp; smoked", "ginger_ground 2 tsp", "olive_oil 3 tsp",
+    "light_mayo 100 g", "ff_yogurt 60 g", "sweet_chili_sauce 50 g; reduced sugar", "sriracha 50 g", "rice_vinegar 20 g", "parsley 1 tbsp; chopped"],
+  ["Season the chicken with the spices and oil.",
+   "Stir the mayo, yogurt, sweet chili sauce, sriracha, vinegar and parsley into the bang bang sauce and brush a little over the chicken.",
+   SHEET.format(t="22 to 25"), "Keep the rest of the sauce for serving."],
+  cook=25, cuisine="Asian-inspired")
+
+B(3, "batch-garlic-herb-cajun-chicken", "Garlic Herb Cajun Chicken (Batch Protein)", [
+    "chicken_thigh 1000 g", "salt 2 tsp", "italian_seasoning 3 tsp", "red_pepper_flakes 1.5 tsp", "parsley_dried 2 tsp",
+    "garlic_powder 3 tsp", "onion_powder 3 tsp", "paprika 3 tsp", "olive_oil 3 tsp"],
+  ["Toss the chicken with all the seasoning and the oil.", SHEET.format(t="22 to 25"), REST],
+  cook=25, cuisine="Cajun-inspired")
+
+B(4, "batch-tandoori-chicken", "Tandoori Chicken (Batch Protein)", [
+    "chicken_thigh 1100 g; trimmed", "garam_masala 2 tsp; tandoori masala", "black_pepper 1 tsp", "paprika 2 tsp; smoked",
+    "garlic_powder 2 tsp", "cumin 1.5 tsp", "coriander_ground 1.5 tsp", "olive_oil 4 tsp", "ff_yogurt 80 g", "lemon 0.75 each; juiced"],
+  ["Mix the chicken with the spices, oil, yogurt and lemon juice and marinate at least an hour.", SHEET.format(t="20 to 25"), REST],
+  cook=25, cuisine="Indian", notes="Tandoori masala is counted as garam masala.", servings=7)
+
+B(5, "batch-honey-chipotle-chicken", "Honey Chipotle Pineapple Chicken (Batch Protein)", [
+    "chicken_thigh 1000 g", "salt 1.5 tsp", "oregano 1.5 tsp", "garlic_powder 1.5 tsp", "paprika 1.5 tsp; smoked", "cumin 1.5 tsp",
+    "chipotle_adobo 70 g", "honey 50 g", "lime 0.75 each; juiced", "pineapple 200 g; chunks",
+    "plain_yogurt 100 g; low-fat", "light_mayo 50 g", "chipotle_adobo 25 g", "pineapple 50 g", "salt 0.5 tsp", "garlic_powder 0.5 tsp",
+    "onion_powder 0.5 tsp", "lime 0; a squeeze"],
+  ["Toss the chicken and pineapple with the spices, chipotle, honey and lime juice.", SHEET.format(t="20 to 23"), REST,
+   "Blend the yogurt, mayo, chipotle, pineapple, spices and lime into a sauce."],
+  cook=23, cuisine="Mexican-inspired")
+
+B(6, "batch-chicken-shawarma", "Chicken Shawarma (Batch Protein)", [
+    "chicken_thigh 1000 g", "garlic 30 g; minced", "salt 2 tsp", "black_pepper 2 tsp", "paprika 2 tsp; smoked", "onion_powder 2 tsp",
+    "cumin 1.5 tsp", "cinnamon 1.5 tsp", "sumac 1.5 tsp", "tomato_paste 80 g", "olive_oil 3 tsp", "lemon 0.75 each; juiced",
+    "ff_yogurt 150 g", "light_mayo 75 g", "honey 25 g", "salt 0.5 tsp", "black_pepper 0.5 tsp", "garlic_powder 1 tsp", "pickles 25 g; the juice, to thin"],
+  ["Mix the chicken with the garlic, spices, tomato paste, oil and lemon juice.", SHEET.format(t="20 to 23"), REST,
+   "Whisk the yogurt, mayo, honey, seasoning and pickle juice into a garlic white sauce."],
+  cook=23, cuisine="Middle Eastern")
+
+B(7, "batch-orange-chicken", "Orange Chicken (Batch Protein)", [
+    "chicken_thigh 1000 g; cubed", "black_pepper 1.5 tsp", "garlic 20 g; minced", "ginger 20 g; paste", "red_pepper_flakes 2 tsp",
+    "honey 30 g", "sriracha 30 g", "orange_juice 100 g; fresh", "soy_sauce 25 g; dark"],
+  ["Toss the chicken with everything else, including a teaspoon or two of orange zest.", SHEET.format(t="19 to 22"), REST],
+  cook=22, cuisine="Chinese-inspired")
+
+B(8, "batch-orange-pepper-chicken", "Orange Pepper Chicken (Batch Protein)", [
+    "chicken_thigh 1100 g; trimmed", "salt 1 tsp", "black_pepper 2.5 tsp", "garlic_powder 2.5 tsp", "honey 30 g", "sriracha 25 g",
+    "orange_juice 80 g; juice and zest of 1 large orange", "soy_sauce 25 g; light"],
+  ["Mix the chicken with the seasoning, honey, sriracha, orange juice and zest, and soy sauce.", SHEET.format(t="25 to 27"), REST],
+  cook=27, cuisine="Asian-inspired", servings=7)
+
+B(9, "batch-chipotle-beef", "Juicy Chipotle Beef (Batch Protein)", [
+    "beef_95 1000 g", "light_butter 20 g", "salt 2 tsp", "garlic_powder 2.5 tsp", "onion_powder 2.5 tsp", "paprika 2.5 tsp",
+    "parsley_dried 2 tsp", "cumin 2 tsp", "chipotle_adobo 80 g", "honey 20 g",
+    "greek_yogurt 250 g; low-fat", "light_mayo 100 g", "chipotle_adobo 80 g", "honey 25 g", "lime 0.5 each; juiced",
+    "salt 0.5 tsp", "garlic_powder 0.5 tsp", "paprika 0.5 tsp"],
+  ["Brown the beef in the butter over medium-high heat for 8 to 10 minutes.",
+   "Lower the heat, stir in the spices, chipotle and honey with a splash of water, and cook 3 to 4 minutes until juicy.",
+   "Blend the yogurt, mayo, chipotle, honey, lime and seasoning into a creamy chipotle sauce."],
+  cook=15, cuisine="Mexican-inspired", tip="Store the sauce separately.")
+
+B(10, "batch-taco-beef", "Cheesy Taco Beef (Batch Protein)", [
+    "beef_95 1000 g", "butter 25 g", "tomato_paste 50 g", mix(TACO, 2), "mozz_shredded 60 g",
+    "greek_yogurt 125 g; nonfat", "light_mayo 100 g", "chipotle_adobo 62 g", "hot_sauce 25 g; buffalo", "honey 25 g",
+    "salt 1 tsp", "paprika 1 tsp", "garlic_powder 1 tsp"],
+  ["Brown the beef in the butter for 8 to 10 minutes, then stir in the tomato paste and taco spice for 3 to 4 minutes.",
+   "Top with mozzarella and let it melt.",
+   "Blend the yogurt, mayo, chipotle, hot sauce, honey and seasoning into a spicy sauce."],
+  cook=15, cuisine="Tex-Mex", tip="Store the sauce separately.")
+
+B(11, "batch-chilli-lime-chicken", "Chili Lime Chicken with Green Sauce (Batch Protein)", [
+    "chicken_thigh 1000 g; trimmed", "salt 1 tsp", "black_pepper 1.5 tsp", "garlic 30 g; minced", "red_pepper_flakes 1.5 tsp",
+    "paprika 2 tsp; smoked", "honey 20 g", "lime 1 each; zest and juice", "soy_sauce 20 g; light",
+    "greek_yogurt 150 g", "light_mayo 50 g", "honey 10 g", "jalapeno 15 g; 1 green chile, seeded", "cilantro 20 g; a large handful"],
+  ["Mix the chicken with the seasoning, garlic, honey, lime zest and juice, and soy sauce.", SHEET.format(t="20 to 22"), REST,
+   "Blend the yogurt, mayo, honey, chile and cilantro with a pinch of salt and pepper into a green sauce."],
+  cook=22, cuisine="Mexican-inspired")
+
+B(12, "batch-honey-chilli-crisp-chicken", "Honey Chili Crisp Chicken (Batch Protein)", [
+    "chicken_thigh 1000 g; trimmed", "salt 1.5 tsp", "black_pepper 1.5 tsp", "garlic_powder 2 tsp", "paprika 2 tsp",
+    "chili_crisp 35 g; drained, mostly the crisp", "honey 35 g"],
+  ["Toss the chicken with the seasoning, chili crisp and honey.",
+   "Spread on a lined sheet pan and bake or air fry at 385°F for 16 to 18 minutes, until golden and lightly charred.", REST],
+  cook=18, cuisine="Chinese-inspired")
+
+B(13, "batch-korean-ground-beef", "Korean Ground Beef (Batch Protein)", [
+    "beef_95 1000 g", "sesame_seeds 4 tbsp", "scallion 100 g; chopped",
+    "soy_sauce 125 g; light and dark", "honey 35 g", "garlic 25 g; minced", "gochujang 40 g",
+    "ff_yogurt 150 g", "light_mayo 80 g", "gochujang 35 g", "garlic_powder 1 tsp", "rice_vinegar 4 tsp"],
+  ["Whisk the soy sauces, honey, garlic and gochujang into a marinade.",
+   "Brown the beef over medium-high heat for 6 to 8 minutes.",
+   "Lower the heat, add half the marinade, the green onion and sesame seeds, and cook 4 to 5 minutes until sticky. Add the rest as you like.",
+   "Mix the yogurt, mayo, gochujang, garlic powder and vinegar into a spicy sauce."],
+  cook=15, cuisine="Korean-inspired", tip="Store the sauce separately.")
+
+B(14, "batch-garlic-herb-chicken", "Garlic Herb Chicken (Batch Protein)", [
+    "chicken_thigh 1100 g", "garlic 40 g; minced", "salt 2.5 tsp", "black_pepper 2.5 tsp", "italian_seasoning 4 tsp",
+    "parsley_dried 2.5 tsp", "paprika 3 tsp", "red_pepper_flakes 1.5 tsp", "olive_oil 4 tsp", "light_butter 30 g"],
+  ["Toss the chicken with the garlic, seasoning and oil.",
+   "Cook in the butter over medium heat, 5 to 6 minutes a side, in batches, until deep golden and cooked through.",
+   "Rest and store whole with the buttery pan juices."],
+  cook=25, cuisine="Mediterranean-inspired", servings=7)
+
+B(15, "batch-garlic-teriyaki-beef", "Garlic Teriyaki Beef with Yum Yum Sauce (Batch Protein)", [
+    "beef_95 1000 g", "light_butter 30 g", "soy_sauce 80 g; light and dark", "honey 40 g; or maple syrup", "rice_vinegar 30 g",
+    "garlic 35 g; minced", "scallion 100 g; chopped", "sesame_seeds 2.5 tbsp",
+    "ff_yogurt 100 g", "light_mayo 100 g", "ketchup 50 g; reduced sugar", "sriracha 50 g", "garlic_powder 1.5 tsp", "milk_1pct 0; a splash"],
+  ["Mix the soy sauces, honey, vinegar and garlic into a teriyaki sauce.",
+   "Brown the beef in the butter over medium-high heat for 6 to 8 minutes.",
+   "Lower the heat, add the sauce, green onion and sesame seeds and cook 4 to 5 minutes until sticky.",
+   "Whisk the yogurt, mayo, ketchup, sriracha and garlic powder into a yum yum sauce, thinning with milk."],
+  cook=15, cuisine="Japanese-inspired", tip="Store the sauce separately.")
+
+B(16, "batch-nacho-jalapeno-beef", "Jalapeño Beef with Nacho Cheese Sauce (Batch Protein)", [
+    "beef_95 1000 g", "light_butter 30 g", "tomato_paste 40 g", mix(TACO, 2), "jalapeno 50 g; pickled, chopped",
+    "light_evap_milk 200 g", "american_cheese 120 g; 6 slices", "light_cheddar 80 g"],
+  ["Brown the beef in the butter over medium-high heat for 5 to 7 minutes.",
+   "Stir in the taco spice, tomato paste, jalapeños and a splash of their juice for 2 minutes.",
+   "In the same pan on low, melt the evaporated milk, American cheese and cheddar into a nacho sauce, thinning with jalapeño juice."],
+  cook=15, cuisine="Tex-Mex", notes="The book adds about 90 g of jalapeño juice; it's left out of the calories.", tip="Store the cheese sauce separately and reheat it gently.")
+
+B(17, "batch-beef-shawarma", "Beef Shawarma (Batch Protein)", [
+    "sirloin 1000 g; sliced very thin", mix(SHAWARMA, 2.5), "olive_oil 4 tsp", "lemon 1 each; juiced", "light_butter 30 g",
+    "red_onion 250 g; thinly sliced", "parsley 2.5 tbsp; chopped", "sumac 1.5 tbsp", "lemon 1 each; juiced"],
+  ["Marinate the beef with the shawarma spice, oil and lemon juice.",
+   "Mix the onion, parsley, sumac and lemon juice into a topping.",
+   "Sear the beef in some butter over high heat 1 to 2 minutes, then lower the heat, add the rest of the butter and cook through.",
+   "Store the beef and onion topping separately."],
+  cook=12, cuisine="Middle Eastern")

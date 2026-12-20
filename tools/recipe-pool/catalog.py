@@ -250,7 +250,7 @@ CAT = {
  "ff_yogurt": ("01118", "plain fat-free yogurt", D, {"dairy"}, {"cup": 245, "tbsp": 15}),
  "plain_yogurt": ("01116", "plain whole-milk yogurt", D, {"dairy"}, {"cup": 245, "tbsp": 15}),
  "light_mayo": ("04641", "light mayonnaise", C, {"egg"}, {"tbsp": 15}),
- "light_evap_milk": ("01097", "fat-free evaporated milk", S, {"dairy"}, {"cup": 256, "can": 354}),
+ "light_evap_milk": ("01097", "fat-free evaporated milk", S, {"dairy"}, {"cup": 256, "can": 354, "ml": 1.06}),
  "milk_1pct": ("01082", "milk, 1% or skim", D, {"dairy"}, {"cup": 244, "tbsp": 15.25, "ml": 1.03}),
  "beef_95": ("23557", "95% lean ground beef", M, {"meat"}, {}),
  "lean_steak": ("23611", "lean top sirloin or top round steak", M, {"meat"}, {}),
@@ -271,6 +271,8 @@ CAT = {
  "mixed_veg": ("11583", "frozen mixed vegetables", FZ, set(), {"cup": 135}),
  "peas_carrots": ("11322", "frozen peas and carrots", FZ, set(), {"cup": 140}),
  "kimchi": ("11118", "kimchi", P, set(), {"cup": 150}),
+ "cornflakes": ("08020", "corn flakes cereal", G, set(), {"cup": 28}),
+ "tamarind": ("09322", "tamarind paste", C, set(), {"tbsp": 18}),
  "orange_juice": ("09206", "orange juice", P, set(), {"cup": 248, "tbsp": 15.5}),
  "hot_sauce": ("06961", "hot sauce (Frank's or similar)", C, set(), {"tbsp": 15, "tsp": 5}),
  "sweet_chili_sauce": ("CUSTOM-SWEETCHILI", "sweet chili sauce", C, set(), {"tbsp": 19}),
@@ -287,11 +289,18 @@ CAT = {
  "mango": ("09176", "mango", P, set(), {"each": 336, "cup": 165}),
  "sundried_tomato": ("11956", "sun-dried tomatoes in oil, drained", S, set(), {"cup": 110}),
  "pineapple_juice": ("09273", "pineapple juice", S, set(), {"cup": 250, "ml": 1.04}),
- "skim_milk": ("01085", "skim milk", D, {"dairy"}, {"cup": 245, "tbsp": 15.3}),
+ "mint_dried": ("02066", "dried mint", SP, set(), {"tsp": 0.5}),
+ "mint": ("02065", "fresh mint", P, set(), {"tbsp": 5.7}),
+ "turkey_bacon": ("07254", "turkey bacon", M, {"meat", "poultry"}, {"slice": 20}),
+ "egg_white": ("01124", "egg whites", D, {"egg"}, {"each": 33, "cup": 243}),
+ "american_cheese": ("01042", "American cheese slices", D, {"dairy"}, {"slice": 20}),
+ "light_coconut_milk": ("CUSTOM-LITECOCO", "light coconut milk", S, {"tree_nut"}, {"cup": 240, "can": 400}),
+ "skim_milk": ("01085", "skim milk", D, {"dairy"}, {"cup": 245, "tbsp": 15.3, "ml": 1.03}),
 }
 
 # Values for items USDA SR28 doesn't cover (per 100 g)
 CUSTOM = {
+ "CUSTOM-LITECOCO": dict(desc="Light coconut milk (typical label values; not in USDA SR28)", kcal=70, protein=0.5, fat=7.0, carb=1.5, fiber=0.0, sugar=1.0),
 
  "CUSTOM-SWEETCHILI": dict(desc="Sweet chili sauce (typical label values; not in USDA SR28)", kcal=200, protein=0.5, fat=0.5, carb=48.0, fiber=1.0, sugar=45.0),
  "CUSTOM-CHILICRISP": dict(desc="Chili crisp (typical label values; not in USDA SR28)", kcal=650, protein=4.0, fat=65.0, carb=12.0, fiber=4.0, sugar=2.0),
