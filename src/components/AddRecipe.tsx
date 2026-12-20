@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { deleteFamilyRecipe, getRecipe, isFamilyRecipe, saveFamilyRecipe, starterRecipe } from '../lib/recipes'
+import { addRecipeFile, deleteFamilyRecipe, getRecipe, isFamilyRecipe, saveFamilyRecipe, starterRecipe } from '../lib/recipes'
 import { useSyncState } from '../lib/syncStatus'
 import { isNativeApp } from '../lib/native'
 import { loadFoods, type Food } from '../lib/import/foods'
@@ -20,6 +20,8 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [fileNote, setFileNote] = useState('')
+  const fileInput = useRef<HTMLInputElement>(null)
   const sync = useSyncState()
   const editId = 'editId' in start ? start.editId : null
   const editing = editId ? getRecipe(editId) : undefined
@@ -130,6 +132,31 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
       <button type="button" className="link" disabled={!foods} onClick={() => foods && setDraft(emptyDraft())}>
         Or type a recipe in yourself
       </button>
+      <button type="button" className="link" onClick={() => fileInput.current?.click()}>
+        Or load a recipe file
+      </button>
+      <input
+        ref={fileInput}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        aria-label="Recipe file"
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (!file) return
+          void file.text().then((text) => {
+            const res = addRecipeFile(text)
+            if ('error' in res) return setFileNote(res.error)
+            const n = res.added + res.replaced
+            setFileNote(
+              `Added ${n} recipe${n === 1 ? '' : 's'} to the family recipes${res.replaced ? ` (${res.replaced} updated)` : ''}.` +
+                (sync.kind === 'signed-in' ? ' They’re shared with the other phone too.' : ''),
+            )
+          })
+        }}
+      />
+      {fileNote && <p className="muted small-note">{fileNote}</p>}
     </div>
   )
 }

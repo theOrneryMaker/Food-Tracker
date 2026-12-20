@@ -60,7 +60,7 @@ CAT = {
  "butter_lettuce": ("11250", "butter lettuce", P, set(), {"head": 163, "leaf": 8}),
  "cucumber": ("11205", "cucumber", P, set(), {"each": 301, "cup": 104}),
  "tomato": ("11529", "tomatoes", P, set(), {"each": 123, "cup": 180}),
- "cherry_tomato": ("11529", "cherry or grape tomatoes", P, set(), {"cup": 149, "pint": 300}),
+ "cherry_tomato": ("11529", "cherry or grape tomatoes", P, set(), {"cup": 149, "pint": 300, "each": 17}),
  "feta": ("01019", "feta cheese", D, {"dairy"}, {"cup": 150}),
  "olives": ("09193", "olives (black or kalamata)", S, set(), {"each": 4.4, "cup": 134}),
  "deli_turkey": ("07081", "deli turkey breast", M, {"meat", "poultry"}, {"slice": 28}),
@@ -242,18 +242,105 @@ CAT = {
  "tortellini": ("22901", "frozen cheese tortellini", FZ, {"gluten", "dairy", "egg"}, {"bag": 340}),
  "pierogies": ("32025", "frozen potato and onion pierogies", FZ, {"gluten", "dairy", "egg"}, {"pkg": 454}),
  "low_carb_tortilla": ("CUSTOM-LCTORTILLA", "small low-carb tortillas", B, {"gluten"}, {"each": 28}),
+
+ # ---- added for the Jalal Sameja cookbooks (2026-12) ----
+ "light_butter": ("04601", "light butter", D, {"dairy"}, {"tbsp": 14, "tsp": 4.7}),
+ "light_cream_cheese": ("43274", "light cream cheese", D, {"dairy"}, {"tbsp": 15, "cup": 240}),
+ "light_cheddar": ("01260", "reduced-fat cheddar", D, {"dairy"}, {"cup": 113, "slice": 21}),
+ "ff_yogurt": ("01118", "plain fat-free yogurt", D, {"dairy"}, {"cup": 245, "tbsp": 15}),
+ "plain_yogurt": ("01116", "plain whole-milk yogurt", D, {"dairy"}, {"cup": 245, "tbsp": 15}),
+ "light_mayo": ("04641", "light mayonnaise", C, {"egg"}, {"tbsp": 15}),
+ "light_evap_milk": ("01097", "fat-free evaporated milk", S, {"dairy"}, {"cup": 256, "can": 354, "ml": 1.06}),
+ "milk_1pct": ("01082", "milk, 1% or skim", D, {"dairy"}, {"cup": 244, "tbsp": 15.25, "ml": 1.03}),
+ "beef_95": ("23557", "95% lean ground beef", M, {"meat"}, {}),
+ "lean_steak": ("23611", "lean top sirloin or top round steak", M, {"meat"}, {}),
+ "chicken_ground": ("05332", "ground chicken", M, {"meat", "poultry"}, {}),
+ "egg_noodles": ("20109", "dry egg noodles", G, {"gluten", "egg"}, {"cup": 38}),
+ "rice_noodles": ("20133", "dry rice noodles", G, set(), {}),
+ "cashews": ("12087", "raw cashews", SN, {"tree_nut"}, {"cup": 137, "tbsp": 9}),
+ "walnuts": ("12155", "walnuts", SN, {"tree_nut"}, {"cup": 117, "tbsp": 7.5}),
+ "oyster_sauce": ("06176", "oyster sauce", C, {"shellfish"}, {"tbsp": 18}),
+ "teriyaki": ("06112", "teriyaki sauce", C, {"soy", "gluten"}, {"tbsp": 18}),
+ "pickles": ("11937", "dill pickles", S, set(), {"each": 35, "tbsp": 9}),
+ "iceberg": ("11252", "iceberg lettuce", P, set(), {"head": 755, "cup": 72}),
+ "nutmeg": ("02025", "ground nutmeg", SP, set(), {"tsp": 2.2}),
+ "coriander_ground": ("02013", "ground coriander", SP, set(), {"tsp": 1.8}),
+ "garam_masala": ("02015", "garam masala", SP, set(), {"tsp": 2, "tbsp": 6.3}),
+ "parsley_dried": ("02029", "dried parsley", SP, set(), {"tsp": 0.5, "tbsp": 1.6}),
+ "sumac": ("02028", "ground sumac", SP, set(), {"tsp": 2.3, "tbsp": 6.8}),
+ "mixed_veg": ("11583", "frozen mixed vegetables", FZ, set(), {"cup": 135}),
+ "peas_carrots": ("11322", "frozen peas and carrots", FZ, set(), {"cup": 140}),
+ "kimchi": ("11118", "kimchi", P, set(), {"cup": 150}),
+ "bun": ("18350", "burger bun (light brioche)", B, {"gluten"}, {"each": 44}),
+ "pita": ("18041", "pita or flatbread", B, {"gluten"}, {"each": 60}),
+ "chicken_wings": ("05100", "chicken wings", M, set(), {"each": 55}),
+ "allspice": ("02001", "ground allspice", SP, set(), {"tsp": 1.9}),
+ "almond_milk": ("14091", "unsweetened almond milk", D, {"tree_nut"}, {"cup": 262}),
+ "jam": ("19297", "strawberry jam (low sugar)", C, set(), {"tbsp": 20}),
+ "cocoa": ("19165", "unsweetened cocoa powder", BK, set(), {"tbsp": 5.4}),
+ "kiwi": ("09148", "kiwi", P, set(), {"each": 69}),
+ "applesauce": ("09019", "unsweetened applesauce", S, set(), {"cup": 244}),
+ "instant_coffee": ("14214", "instant coffee", C, set(), {"tsp": 1}),
+ "coconut_flour": ("CUSTOM-COCOFLOUR", "coconut flour", BK, {"tree_nut"}, {"cup": 112}),
+ "watermelon": ("09326", "watermelon", P, set(), {"cup": 152}),
+ "raspberries": ("09302", "raspberries", P, set(), {"cup": 123}),
+ "dates": ("09421", "Medjool dates", SN, set(), {"each": 24}),
+ "rice_krispies": ("08065", "crisp rice cereal", G, set(), {"cup": 29}),
+ "grenadine": ("CUSTOM-GRENADINE", "grenadine syrup", C, set(), {"tbsp": 20}),
+ "rice_cakes": ("19051", "plain rice cakes", SN, set(), {"each": 9}),
+ "mango_juice": ("09436", "mango juice or nectar", P, set(), {"cup": 251}),
+ "self_rising_flour": ("20082", "self-rising flour", BK, {"gluten"}, {"cup": 125, "tbsp": 7.8}),
+ "cornflakes": ("08020", "corn flakes cereal", G, set(), {"cup": 28}),
+ "tamarind": ("09322", "tamarind paste", C, set(), {"tbsp": 18}),
+ "orange_juice": ("09206", "orange juice", P, set(), {"cup": 248, "tbsp": 15.5}),
+ "hot_sauce": ("06961", "hot sauce (Frank's or similar)", C, set(), {"tbsp": 15, "tsp": 5}),
+ "sweet_chili_sauce": ("CUSTOM-SWEETCHILI", "sweet chili sauce", C, set(), {"tbsp": 19}),
+ "chili_garlic_sauce": ("06631", "chili garlic sauce", C, set(), {"tbsp": 18, "tsp": 6}),
+ "chili_crisp": ("CUSTOM-CHILICRISP", "chili crisp (chili oil with crunchy bits)", C, {"soy"}, {"tbsp": 13, "tsp": 4.3}),
+ "gochujang": ("CUSTOM-GOCHUJANG", "gochujang (Korean chili paste)", C, {"soy", "gluten"}, {"tbsp": 20}),
+ "harissa": ("CUSTOM-HARISSA", "harissa paste", C, set(), {"tbsp": 15, "tsp": 5}),
+ "peri_peri_sauce": ("CUSTOM-PERIPERI", "peri-peri sauce (Nando's or similar)", C, set(), {"tbsp": 15}),
+ "whey_protein": ("14066", "whey protein powder", BK, {"dairy"}, {"scoop": 30}),
+ "white_bread": ("18069", "white or sourdough bread", B, {"gluten"}, {"slice": 29}),
+ "ff_cottage": ("01014", "fat-free cottage cheese", D, {"dairy"}, {"cup": 226}),
+ "jalapeno": ("11979", "jalapeños", P, set(), {"each": 14, "cup": 90}),
+ "coconut_shredded": ("12108", "unsweetened shredded coconut", BK, {"tree_nut"}, {"cup": 80, "tbsp": 5}),
+ "mango": ("09176", "mango", P, set(), {"each": 336, "cup": 165}),
+ "sundried_tomato": ("11956", "sun-dried tomatoes in oil, drained", S, set(), {"cup": 110}),
+ "pineapple_juice": ("09273", "pineapple juice", S, set(), {"cup": 250, "ml": 1.04}),
+ "mint_dried": ("02066", "dried mint", SP, set(), {"tsp": 0.5}),
+ "mint": ("02065", "fresh mint", P, set(), {"tbsp": 5.7}),
+ "turkey_bacon": ("07254", "turkey bacon", M, {"meat", "poultry"}, {"slice": 20}),
+ "egg_white": ("01124", "egg whites", D, {"egg"}, {"each": 33, "cup": 243}),
+ "american_cheese": ("01042", "American cheese slices", D, {"dairy"}, {"slice": 20}),
+ "light_coconut_milk": ("CUSTOM-LITECOCO", "light coconut milk", S, {"tree_nut"}, {"cup": 240, "can": 400}),
+ "skim_milk": ("01085", "skim milk", D, {"dairy"}, {"cup": 245, "tbsp": 15.3, "ml": 1.03}),
 }
 
 # Values for items USDA SR28 doesn't cover (per 100 g)
 CUSTOM = {
+ "CUSTOM-LITECOCO": dict(desc="Light coconut milk (typical label values; not in USDA SR28)", kcal=70, protein=0.5, fat=7.0, carb=1.5, fiber=0.0, sugar=1.0),
+
+ "CUSTOM-SWEETCHILI": dict(desc="Sweet chili sauce (typical label values; not in USDA SR28)", kcal=200, protein=0.5, fat=0.5, carb=48.0, fiber=1.0, sugar=45.0),
+ "CUSTOM-CHILICRISP": dict(desc="Chili crisp (typical label values; not in USDA SR28)", kcal=650, protein=4.0, fat=65.0, carb=12.0, fiber=4.0, sugar=2.0),
+ "CUSTOM-GOCHUJANG": dict(desc="Gochujang (typical label values; not in USDA SR28)", kcal=230, protein=5.0, fat=1.5, carb=50.0, fiber=2.0, sugar=25.0),
+ "CUSTOM-HARISSA": dict(desc="Harissa paste (typical label values; not in USDA SR28)", kcal=130, protein=3.0, fat=8.0, carb=12.0, fiber=5.0, sugar=6.0),
+ "CUSTOM-PERIPERI": dict(desc="Peri-peri sauce (typical label values; not in USDA SR28)", kcal=60, protein=1.0, fat=3.0, carb=7.0, fiber=1.0, sugar=4.0),
  "CUSTOM-CURRYPASTE": dict(desc="Thai yellow curry paste (typical label values; not in USDA SR28)",
                           kcal=110, protein=2.5, fat=4.0, carb=16.0, fiber=3.0, sugar=6.0),
+ "CUSTOM-COCOFLOUR": dict(desc="Coconut flour (typical label values; not in USDA SR28)", kcal=400, protein=18.0, fat=12.0, carb=60.0, fiber=38.0, sugar=10.0),
+ "CUSTOM-GRENADINE": dict(desc="Grenadine syrup (typical label values; not in USDA SR28)", kcal=270, protein=0, fat=0, carb=67.0, fiber=0, sugar=60.0),
  "CUSTOM-ZERO": dict(desc="No calories to speak of", kcal=0, protein=0, fat=0, carb=0, fiber=0, sugar=0),
  "CUSTOM-LCTORTILLA": dict(desc="Small low-carb tortilla (typical label values; not in USDA SR28)",
                            kcal=200, protein=18.0, fat=7.0, carb=50.0, fiber=36.0, sugar=0.0),
 }
 
 NOTES = {
+
+ "garam_masala": "No USDA entry; curry powder used as a stand-in (a teaspoon is under 10 kcal either way).",
+ "sumac": "No USDA entry; paprika used as a stand-in (a teaspoon is under 10 kcal either way).",
+ "hot_sauce": "USDA canned hot chili pepper sauce.",
+ "chili_garlic_sauce": "USDA sriracha used as a stand-in.",
  "five_spice": "No USDA entry; ground cinnamon used as a stand-in (a teaspoon is under 10 kcal either way).",
  "italian_seasoning": "USDA dried oregano used as a stand-in.",
  "creole_seasoning": "USDA paprika used as a stand-in.",
@@ -281,5 +368,22 @@ NOTES = {
  "skirt": "USDA inside skirt steak.",
  "clams_can": "Counts the drained clams (about 85 g a can); the juice adds almost nothing.",
  "low_carb_tortilla": "Not in USDA SR28; typical label values used.",
+ "chicken_wings": "Amounts are the edible meat and skin, about 55% of the raw bone-in weight.",
  "crab": "USDA canned blue crab.",
 }
+
+# Fill in tsp <-> tbsp for anything that has only one of them (1 tbsp = 3 tsp).
+for _v in CAT.values():
+    _u = _v[4]
+    if "cup" in _u and "tbsp" not in _u and "tsp" not in _u:
+        _u["tbsp"] = round(_u["cup"] / 16, 2)
+    if "tsp" in _u and "tbsp" not in _u:
+        _u["tbsp"] = round(_u["tsp"] * 3, 2)
+    elif "tbsp" in _u and "tsp" not in _u:
+        _u["tsp"] = round(_u["tbsp"] / 3, 2)
+    # Jalal's Cookbook gives liquids in ml: 1 cup is about 240 ml, 1 tbsp about 15 ml.
+    if "ml" not in _u and (_v[2] in (C, D, F) or _v[0] is None or "juice" in _v[1] or "broth" in _v[1] or "milk" in _v[1] or "stock" in _v[1]):
+        if "cup" in _u:
+            _u["ml"] = round(_u["cup"] / 240, 3)
+        elif "tbsp" in _u:
+            _u["ml"] = round(_u["tbsp"] / 15, 3)
