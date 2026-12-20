@@ -2684,3 +2684,81 @@ J(JC, 134, "jc-sweet-potato-pancakes", "Sweet Potato Protein Pancakes", 520, [
   ["Prick the sweet potatoes and microwave about 8 minutes, then peel and mash.", "Mix in the egg whites, vanilla, salt, cinnamon and protein until smooth.",
    "Cook ¼-cup pancakes 2 minutes a side (about 7) and top with low-sugar syrup."],
   servings=1, cook=20, cuisine="American", **{**BF, "fridge": 3, "freezes": True}, notes="The book counts all 7 pancakes as one serving.")
+
+# ---- Jalal's Cookbook: smoothies, shakes and sweet recipes
+SN_ = dict(meals=("snack",), fridge=1, freezes=False, prep=5, cook=0)
+
+J(JC, 136, "jc-red-smoothie", "Red Smoothie", 0, [
+    "watermelon 1 cup", "strawberries 1 cup", "raspberries 1 cup", "mint 2 g; 8 to 10 leaves", "lime 0.5 each; juiced", "water 120 g; plus ice"],
+  ["Blend everything with a handful of ice until smooth."],
+  servings=1, cuisine="American", **SN_, notes="The book gives no calories for this one.")
+
+J(JC, 141, "jc-bangin-protein-smoothie", "Strawberry Banana Protein Smoothie", 500, [
+    "banana 1 each; frozen", "strawberries 0.5 cup; frozen", "dates 2 each", "almond_milk 60 ml", "greek_yogurt 1 tbsp", "pb 1 tbsp; or any nut butter",
+    "whey_protein 1 scoop; vanilla"],
+  ["Blend until thick and smooth, keeping a couple of strawberries back to top it."],
+  servings=1, cuisine="American", **{**SN_, "meals": ("breakfast", "snack")})
+
+J(JC, 142, "jc-grenadine-refresher", "Grenadine Summer Refresher", 0, [
+    "grenadine 1 tbsp", "strawberries 0.25 cup; diced", "lime 1 each; juice and slices", "water 300 g; sparkling or still, plus ice"],
+  ["Fill a big glass with ice, add the grenadine, strawberries and lime, and top up with sparkling water."],
+  servings=1, cuisine="American", **SN_, notes="The book gives no calories for this one.")
+
+J(JC, 143, "jc-snickers-shake", "Chocolate Peanut Butter Protein Shake", 500, [
+    "banana 100 g; frozen", "dates 2 each", "whey_protein 1 scoop; chocolate", "pb 2 tbsp; crunchy", "cocoa 0.5 tbsp", "almond_milk 1 cup",
+    "peanuts 0; crushed, to top"],
+  ["Blend everything with a handful of ice for at least 30 seconds.", "Pour and top with crushed peanuts and a drizzle of sugar-free chocolate syrup."],
+  servings=1, cuisine="American", **SN_)
+
+J(JC, 145, "jc-fudgy-choc-cookies", "Soft & Fudgy Chocolate Oat Cookies", 108, [
+    "oats 80 g; blended", "whey_protein 1 scoop; optional", "baking_powder 1 tsp", "salt 0.5 tsp", "cocoa 1 tbsp", "applesauce 125 g", "honey 30 g",
+    "choc_chips 15 g; dark"],
+  ["Mix the blended oats, protein, cocoa, baking powder, salt, applesauce and honey, then fold in the chocolate chips.",
+   "Spoon 6 cookies onto a lined tray and bake at 350°F for 7 minutes. Cool 5 minutes on a rack."],
+  servings=6, cuisine="American", **{**SN_, "cook": 7, "fridge": 4, "freezes": True}, notes="A serving is one cookie.")
+
+J(JC, 146, "jc-protein-ice-cream", "Mango Strawberry Protein Ice Cream", 450, [
+    "mango 1 cup; frozen", "strawberries 1 cup; frozen", "greek_yogurt 1 cup; low-fat", "whey_protein 1.5 scoop; vanilla"],
+  ["Blend at least 5 minutes until thick and smooth.", "Spread in a container and freeze 3 to 4 hours."],
+  servings=1, cuisine="American", **{**SN_, "freezes": True}, notes="The book counts the whole batch as one serving.")
+
+J(JC, 147, "jc-chewy-pb-cookies", "Chewy Peanut Butter Protein Cookies", 104, [
+    "pb 0.5 cup; natural", "egg 1 each", "egg_white 33 g", "brown_sugar 0.25 cup; coconut sugar", "whey_protein 2 scoop", "baking_soda 0.25 tsp",
+    "coconut_flour 2 tbsp", "choc_chips 0.25 cup; dark, optional"],
+  ["Mix the peanut butter, eggs and sugar, then the protein, baking soda and coconut flour into a dough. Add chocolate chips if you like.",
+   "Spoon 12 cookies onto a lined tray, flatten slightly and bake at 340°F for just 5 minutes."],
+  servings=12, cuisine="American", **{**SN_, "cook": 5, "fridge": 5, "freezes": True}, notes="A serving is one cookie. Coconut sugar is counted as brown sugar.")
+
+J(JC, 148, "jc-protein-rice-krispies-bars", "Protein Crispy Rice Bars", 113, [
+    "rice_krispies 2 cup", "pb 0.5 cup; melted", "honey 0.33 cup", "whey_protein 2 scoop"],
+  ["Mix everything together and press firmly into a dish.", "Drizzle with melted dark chocolate if you like, chill 1 hour, and cut into bars."],
+  servings=14, cuisine="American", **{**SN_, "fridge": 7, "freezes": True}, notes="The book doesn't say how many bars; 14 matches its calories.")
+
+J(JC, 149, "jc-cottage-cheese-pancakes", "Fluffy Cottage Cheese Pancakes", 385, [
+    "cottage_cheese 200 g; low-fat", "coconut_flour 40 g", "baking_powder 1 tsp", "vanilla 1 tbsp", "egg 1 each", "egg_white 33 g", "blueberries 0.25 cup"],
+  ["Blend the cottage cheese, coconut flour, eggs, baking powder and vanilla 2 to 4 minutes and rest 10 minutes.",
+   "Cook ¼-cup pancakes on medium about 2 minutes a side (about 6).", "Top with blueberries and low-sugar syrup."],
+  servings=1, cuisine="American", **{**SN_, "meals": ("breakfast",), "cook": 15})
+
+J(JC, 150, "jc-golden-smoothie-bowl", "Golden Mango Smoothie Bowl", 500, [
+    "mango 150 g; frozen", "banana 150 g; frozen", "almond_milk 125 ml", "greek_yogurt 120 g; low-fat", "whey_protein 1 scoop; optional",
+    "turmeric 1 tsp", "chia 1 tsp", "granola 5 g", "blueberries 0.5 cup"],
+  ["Blend everything except the toppings 2 to 4 minutes until thick.", "Pour into a bowl and top with chia, granola and blueberries."],
+  servings=1, cuisine="American", **{**SN_, "meals": ("breakfast", "snack")})
+
+J(JC, 151, "jc-fudgy-brownie-bowl", "Fudgy Protein Brownie Bowl", 192, [
+    "oats 6 g; 1 tbsp oat flour", "cocoa 1.5 tbsp", "whey_protein 0.5 scoop; 2 tbsp vanilla", "applesauce 2 tbsp", "almond_milk 3 tbsp", "vanilla 0.5 tsp"],
+  ["Mix everything in a bowl until smooth.", "Microwave 40 to 50 seconds so it stays soft."],
+  servings=1, cuisine="American", **{**SN_, "cook": 1})
+
+J(JC, 152, "jc-5-ingredient-cookies", "5-Ingredient Banana Oat Cookies", 85, [
+    "banana 1.5 each; ripe", "oats 80 g", "whey_protein 1 scoop; vanilla", "egg 1 each", "choc_chips 15 g; dark"],
+  ["Mash the bananas, then mix in the egg, oats and protein, and fold in the chocolate chips.", "Spoon 8 cookies onto a lined tray and bake at 350°F for 8 to 10 minutes."],
+  servings=8, cuisine="American", **{**SN_, "cook": 10, "fridge": 4, "freezes": True}, notes="A serving is one cookie.")
+
+J(JC, 153, "jc-rice-pancakes", "Leftover Rice Protein Pancakes", 500, [
+    "white_rice_cooked 1 cup", "egg 2 each", "egg_white 66 g; 2 whites", "whey_protein 1 scoop", "baking_powder 1 tsp", "cinnamon 1 tsp", "vanilla 1 tsp",
+    "banana 0.5 each; to top"],
+  ["Blend everything but the banana a few minutes, adjusting with more whites or rice.", "Cook ¼-cup pancakes on low-medium 1 minute a side (about 5).",
+   "Top with banana and low-sugar syrup."],
+  servings=1, cuisine="American", **{**SN_, "meals": ("breakfast",), "cook": 10})

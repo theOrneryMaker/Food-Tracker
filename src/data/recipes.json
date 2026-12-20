@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generated": "2026-12-20",
-  "updated": "2026-12-20T03:05:15Z",
-  "version": "ee3f0ef2bfdd",
+  "updated": "2026-12-20T03:06:00Z",
+  "version": "0127214ab4b3",
   "nutritionSource": {
     "name": "USDA National Nutrient Database for Standard Reference, Release 28 (SR28)",
     "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
@@ -1967,6 +1967,30 @@
       "note": ""
     },
     {
+      "id": "cottage_cheese",
+      "name": "cottage cheese, 2%",
+      "aisle": "Dairy & Eggs",
+      "usdaNdb": "01015",
+      "usdaDescription": "CHEESE,COTTAGE,LOWFAT,2% MILKFAT",
+      "per100g": {
+        "kcal": 81.0,
+        "protein": 10.45,
+        "carbs": 4.76,
+        "fat": 2.27,
+        "fiber": 0
+      },
+      "unitGrams": {
+        "cup": 226,
+        "tbsp": 14.12,
+        "tsp": 4.71,
+        "ml": 0.942
+      },
+      "flags": [
+        "dairy"
+      ],
+      "note": ""
+    },
+    {
       "id": "crab",
       "name": "lump crab meat",
       "aisle": "Meat & Seafood",
@@ -2152,6 +2176,25 @@
       "unitGrams": {
         "tsp": 2,
         "tbsp": 6.3
+      },
+      "flags": [],
+      "note": ""
+    },
+    {
+      "id": "dates",
+      "name": "Medjool dates",
+      "aisle": "Snacks, Nuts & Dried Fruit",
+      "usdaNdb": "09421",
+      "usdaDescription": "DATES,MEDJOOL",
+      "per100g": {
+        "kcal": 277.0,
+        "protein": 1.81,
+        "carbs": 74.97,
+        "fat": 0.15,
+        "fiber": 6.7
+      },
+      "unitGrams": {
+        "each": 24
       },
       "flags": [],
       "note": ""
@@ -2801,6 +2844,27 @@
         "cup": 149,
         "tbsp": 9.31,
         "tsp": 3.1
+      },
+      "flags": [],
+      "note": ""
+    },
+    {
+      "id": "grenadine",
+      "name": "grenadine syrup",
+      "aisle": "Condiments & Sauces",
+      "usdaNdb": "CUSTOM-GRENADINE",
+      "usdaDescription": "Grenadine syrup (typical label values; not in USDA SR28)",
+      "per100g": {
+        "kcal": 270,
+        "protein": 0,
+        "carbs": 67.0,
+        "fat": 0,
+        "fiber": 0
+      },
+      "unitGrams": {
+        "tbsp": 20,
+        "tsp": 6.67,
+        "ml": 1.333
       },
       "flags": [],
       "note": ""
@@ -4752,6 +4816,27 @@
       "note": "No USDA entry for dry ranch mix; USDA dry taco seasoning mix used as a stand-in (similar spice/starch mix)."
     },
     {
+      "id": "raspberries",
+      "name": "raspberries",
+      "aisle": "Produce",
+      "usdaNdb": "09302",
+      "usdaDescription": "RASPBERRIES,RAW",
+      "per100g": {
+        "kcal": 52.0,
+        "protein": 1.2,
+        "carbs": 11.94,
+        "fat": 0.65,
+        "fiber": 6.5
+      },
+      "unitGrams": {
+        "cup": 123,
+        "tbsp": 7.69,
+        "tsp": 2.56
+      },
+      "flags": [],
+      "note": ""
+    },
+    {
       "id": "red_cabbage",
       "name": "red cabbage",
       "aisle": "Produce",
@@ -4892,6 +4977,27 @@
       },
       "unitGrams": {
         "each": 9
+      },
+      "flags": [],
+      "note": ""
+    },
+    {
+      "id": "rice_krispies",
+      "name": "crisp rice cereal",
+      "aisle": "Pantry: Grains, Pasta & Beans",
+      "usdaNdb": "08065",
+      "usdaDescription": "CEREALS RTE,KELLOGG,KELLOGG'S RICE KRISPIES",
+      "per100g": {
+        "kcal": 381.0,
+        "protein": 6.75,
+        "carbs": 85.05,
+        "fat": 2.05,
+        "fiber": 0.4
+      },
+      "unitGrams": {
+        "cup": 29,
+        "tbsp": 1.81,
+        "tsp": 0.6
       },
       "flags": [],
       "note": ""
@@ -6053,6 +6159,27 @@
         "tbsp": 15,
         "tsp": 5.0,
         "ml": 0.988
+      },
+      "flags": [],
+      "note": ""
+    },
+    {
+      "id": "watermelon",
+      "name": "watermelon",
+      "aisle": "Produce",
+      "usdaNdb": "09326",
+      "usdaDescription": "WATERMELON,RAW",
+      "per100g": {
+        "kcal": 30.0,
+        "protein": 0.61,
+        "carbs": 7.55,
+        "fat": 0.15,
+        "fiber": 0.4
+      },
+      "unitGrams": {
+        "cup": 152,
+        "tbsp": 9.5,
+        "tsp": 3.17
       },
       "flags": [],
       "note": ""
@@ -91829,6 +91956,1832 @@
         "Cook ¼-cup pancakes 2 minutes a side (about 7) and top with low-sugar syrup."
       ],
       "notes": "From Jalal's Cookbook by Jalal Sameja, page 134. The book lists 520 kcal a serving. The book counts all 7 pancakes as one serving."
+    },
+    {
+      "id": "jc-red-smoothie",
+      "name": "Red Smoothie",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 136",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "vegan",
+        "gluten-free",
+        "dairy-free",
+        "quick"
+      ],
+      "allergens": [],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 571,
+      "servingWeightG": 571,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 165.0,
+          "protein": 4.0,
+          "carbs": 40.0,
+          "fat": 2.0,
+          "fiber": 12.0
+        },
+        "perServing": {
+          "kcal": 164.6,
+          "protein": 3.6,
+          "carbs": 39.9,
+          "fat": 1.5,
+          "fiber": 11.9
+        },
+        "per100g": {
+          "kcal": 28.8,
+          "protein": 0.6,
+          "carbs": 7.0,
+          "fat": 0.3,
+          "fiber": 2.1
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "watermelon",
+          "name": "watermelon",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 152.0,
+          "optional": false,
+          "kcal": 46,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "strawberries",
+          "name": "strawberries",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 152.0,
+          "optional": false,
+          "kcal": 49,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "raspberries",
+          "name": "raspberries",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 123.0,
+          "optional": false,
+          "kcal": 64,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "mint",
+          "name": "fresh mint",
+          "quantity": 2.0,
+          "unit": "g",
+          "displayQuantity": "2",
+          "note": "8 to 10 leaves",
+          "grams": 2.0,
+          "optional": false,
+          "kcal": 1,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "juiced",
+          "grams": 22.0,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "water",
+          "name": "water",
+          "quantity": 120.0,
+          "unit": "g",
+          "displayQuantity": "120",
+          "note": "plus ice",
+          "grams": 120.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": null
+        }
+      ],
+      "steps": [
+        "Blend everything with a handful of ice until smooth."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 136. The book gives no calories for this one."
+    },
+    {
+      "id": "jc-bangin-protein-smoothie",
+      "name": "Strawberry Banana Protein Smoothie",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 141",
+      "mealTypes": [
+        "breakfast",
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "high-protein",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "peanut",
+        "tree_nut"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 368,
+      "servingWeightG": 368,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 482.0,
+          "protein": 31.0,
+          "carbs": 75.0,
+          "fat": 10.0,
+          "fiber": 10.0
+        },
+        "perServing": {
+          "kcal": 481.8,
+          "protein": 31.5,
+          "carbs": 75.1,
+          "fat": 10.2,
+          "fiber": 9.5
+        },
+        "per100g": {
+          "kcal": 131.0,
+          "protein": 8.6,
+          "carbs": 20.4,
+          "fat": 2.8,
+          "fiber": 2.6
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "banana",
+          "name": "bananas",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "frozen",
+          "grams": 118.0,
+          "optional": false,
+          "kcal": 105,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "strawberries",
+          "name": "strawberries",
+          "quantity": 0.5,
+          "unit": "cup",
+          "displayQuantity": "½",
+          "note": "frozen",
+          "grams": 76.0,
+          "optional": false,
+          "kcal": 24,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "dates",
+          "name": "Medjool dates",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 48.0,
+          "optional": false,
+          "kcal": 133,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        },
+        {
+          "ingredientId": "almond_milk",
+          "name": "unsweetened almond milk",
+          "quantity": 60.0,
+          "unit": "ml",
+          "displayQuantity": "60",
+          "note": "",
+          "grams": 65.5,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "pb",
+          "name": "peanut butter",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "or any nut butter",
+          "grams": 16.0,
+          "optional": false,
+          "kcal": 96,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.0,
+          "unit": "scoop",
+          "displayQuantity": "1",
+          "note": "vanilla",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Blend until thick and smooth, keeping a couple of strawberries back to top it."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 141. The book lists 500 kcal a serving."
+    },
+    {
+      "id": "jc-grenadine-refresher",
+      "name": "Grenadine Summer Refresher",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 142",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "vegan",
+        "gluten-free",
+        "dairy-free",
+        "quick"
+      ],
+      "allergens": [],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 402,
+      "servingWeightG": 402,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 77.0,
+          "protein": 0.0,
+          "carbs": 20.0,
+          "fat": 0.0,
+          "fiber": 1.0
+        },
+        "perServing": {
+          "kcal": 77.2,
+          "protein": 0.4,
+          "carbs": 20.0,
+          "fat": 0.1,
+          "fiber": 0.9
+        },
+        "per100g": {
+          "kcal": 19.2,
+          "protein": 0.1,
+          "carbs": 5.0,
+          "fat": 0.0,
+          "fiber": 0.2
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "grenadine",
+          "name": "grenadine syrup",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 54,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "strawberries",
+          "name": "strawberries",
+          "quantity": 0.25,
+          "unit": "cup",
+          "displayQuantity": "¼",
+          "note": "diced",
+          "grams": 38.0,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juice and slices",
+          "grams": 44.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "water",
+          "name": "water",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "sparkling or still, plus ice",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": null
+        }
+      ],
+      "steps": [
+        "Fill a big glass with ice, add the grenadine, strawberries and lime, and top up with sparkling water."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 142. The book gives no calories for this one."
+    },
+    {
+      "id": "jc-snickers-shake",
+      "name": "Chocolate Peanut Butter Protein Shake",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 143",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "peanut",
+        "tree_nut"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 475,
+      "servingWeightG": 475,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 564.0,
+          "protein": 35.0,
+          "carbs": 71.0,
+          "fat": 21.0,
+          "fiber": 9.0
+        },
+        "perServing": {
+          "kcal": 564.4,
+          "protein": 34.6,
+          "carbs": 70.9,
+          "fat": 20.6,
+          "fiber": 9.3
+        },
+        "per100g": {
+          "kcal": 118.9,
+          "protein": 7.3,
+          "carbs": 14.9,
+          "fat": 4.3,
+          "fiber": 2.0
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "banana",
+          "name": "bananas",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "frozen",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 89,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "dates",
+          "name": "Medjool dates",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 48.0,
+          "optional": false,
+          "kcal": 133,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.0,
+          "unit": "scoop",
+          "displayQuantity": "1",
+          "note": "chocolate",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "pb",
+          "name": "peanut butter",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "crunchy",
+          "grams": 32.0,
+          "optional": false,
+          "kcal": 191,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "cocoa",
+          "name": "unsweetened cocoa powder",
+          "quantity": 0.5,
+          "unit": "tbsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 2.7,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "almond_milk",
+          "name": "unsweetened almond milk",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 262.0,
+          "optional": false,
+          "kcal": 39,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "peanuts",
+          "name": "roasted peanuts",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "crushed, to top",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        }
+      ],
+      "steps": [
+        "Blend everything with a handful of ice for at least 30 seconds.",
+        "Pour and top with crushed peanuts and a drizzle of sugar-free chocolate syrup."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 143. The book lists 500 kcal a serving."
+    },
+    {
+      "id": "jc-fudgy-choc-cookies",
+      "name": "Soft & Fudgy Chocolate Oat Cookies",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 145",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": true,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 7,
+      "servings": 6,
+      "servingNote": "",
+      "totalWeightG": 293,
+      "servingWeightG": 49,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 647.0,
+          "protein": 39.0,
+          "carbs": 108.0,
+          "fat": 11.0,
+          "fiber": 14.0
+        },
+        "perServing": {
+          "kcal": 107.9,
+          "protein": 6.5,
+          "carbs": 17.9,
+          "fat": 1.9,
+          "fiber": 2.3
+        },
+        "per100g": {
+          "kcal": 220.9,
+          "protein": 13.3,
+          "carbs": 36.8,
+          "fat": 3.9,
+          "fiber": 4.7
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "oats",
+          "name": "old-fashioned rolled oats",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "blended",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 311,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.0,
+          "unit": "scoop",
+          "displayQuantity": "1",
+          "note": "optional",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "baking_powder",
+          "name": "baking powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.6,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cocoa",
+          "name": "unsweetened cocoa powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 5.4,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "applesauce",
+          "name": "unsweetened applesauce",
+          "quantity": 125.0,
+          "unit": "g",
+          "displayQuantity": "125",
+          "note": "",
+          "grams": 125.0,
+          "optional": false,
+          "kcal": 52,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 91,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "choc_chips",
+          "name": "semisweet chocolate chips",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "dark",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Mix the blended oats, protein, cocoa, baking powder, salt, applesauce and honey, then fold in the chocolate chips.",
+        "Spoon 6 cookies onto a lined tray and bake at 350°F for 7 minutes. Cool 5 minutes on a rack."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 145. The book lists 108 kcal a serving. A serving is one cookie."
+    },
+    {
+      "id": "jc-protein-ice-cream",
+      "name": "Mango Strawberry Protein Ice Cream",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 146",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "high-protein",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 589,
+      "servingWeightG": 589,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 440.0,
+          "protein": 61.0,
+          "carbs": 47.0,
+          "fat": 3.0,
+          "fiber": 7.0
+        },
+        "perServing": {
+          "kcal": 440.0,
+          "protein": 60.7,
+          "carbs": 47.4,
+          "fat": 2.7,
+          "fiber": 7.1
+        },
+        "per100g": {
+          "kcal": 74.7,
+          "protein": 10.3,
+          "carbs": 8.0,
+          "fat": 0.5,
+          "fiber": 1.2
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "mango",
+          "name": "mango",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "frozen",
+          "grams": 165.0,
+          "optional": false,
+          "kcal": 99,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "strawberries",
+          "name": "strawberries",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "frozen",
+          "grams": 152.0,
+          "optional": false,
+          "kcal": 49,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "low-fat",
+          "grams": 227.0,
+          "optional": false,
+          "kcal": 134,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.5,
+          "unit": "scoop",
+          "displayQuantity": "1½",
+          "note": "vanilla",
+          "grams": 45.0,
+          "optional": false,
+          "kcal": 158,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Blend at least 5 minutes until thick and smooth.",
+        "Spread in a container and freeze 3 to 4 hours."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 146. The book lists 450 kcal a serving. The book counts the whole batch as one serving."
+    },
+    {
+      "id": "jc-chewy-pb-cookies",
+      "name": "Chewy Peanut Butter Protein Cookies",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 147",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "low-carb",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "egg",
+        "peanut",
+        "tree_nut"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 5,
+      "servings": 12,
+      "servingNote": "",
+      "totalWeightG": 384,
+      "servingWeightG": 32,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1538.0,
+          "protein": 90.0,
+          "carbs": 122.0,
+          "fat": 86.0,
+          "fiber": 16.0
+        },
+        "perServing": {
+          "kcal": 128.2,
+          "protein": 7.5,
+          "carbs": 10.2,
+          "fat": 7.2,
+          "fiber": 1.3
+        },
+        "per100g": {
+          "kcal": 400.3,
+          "protein": 23.4,
+          "carbs": 31.8,
+          "fat": 22.5,
+          "fiber": 4.2
+        }
+      },
+      "storage": {
+        "fridgeDays": 5,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "pb",
+          "name": "peanut butter",
+          "quantity": 0.5,
+          "unit": "cup",
+          "displayQuantity": "½",
+          "note": "natural",
+          "grams": 129.0,
+          "optional": false,
+          "kcal": 771,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "egg_white",
+          "name": "egg whites",
+          "quantity": 33.0,
+          "unit": "g",
+          "displayQuantity": "33",
+          "note": "",
+          "grams": 33.0,
+          "optional": false,
+          "kcal": 17,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "brown_sugar",
+          "name": "brown sugar",
+          "quantity": 0.25,
+          "unit": "cup",
+          "displayQuantity": "¼",
+          "note": "coconut sugar",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 209,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 2.0,
+          "unit": "scoop",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 60.0,
+          "optional": false,
+          "kcal": 211,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "baking_soda",
+          "name": "baking soda",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "displayQuantity": "¼",
+          "note": "",
+          "grams": 1.1,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "coconut_flour",
+          "name": "coconut flour",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 14.0,
+          "optional": false,
+          "kcal": 56,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "choc_chips",
+          "name": "semisweet chocolate chips",
+          "quantity": 0.25,
+          "unit": "cup",
+          "displayQuantity": "¼",
+          "note": "dark, optional",
+          "grams": 42.0,
+          "optional": false,
+          "kcal": 202,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Mix the peanut butter, eggs and sugar, then the protein, baking soda and coconut flour into a dough. Add chocolate chips if you like.",
+        "Spoon 12 cookies onto a lined tray, flatten slightly and bake at 340°F for just 5 minutes."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 147. The book lists 104 kcal a serving. A serving is one cookie. Coconut sugar is counted as brown sugar."
+    },
+    {
+      "id": "jc-protein-rice-krispies-bars",
+      "name": "Protein Crispy Rice Bars",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 148",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "low-carb",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "peanut"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 14,
+      "servingNote": "",
+      "totalWeightG": 359,
+      "servingWeightG": 26,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1544.0,
+          "protein": 80.0,
+          "carbs": 174.0,
+          "fat": 68.0,
+          "fiber": 9.0
+        },
+        "perServing": {
+          "kcal": 110.3,
+          "protein": 5.7,
+          "carbs": 12.4,
+          "fat": 4.9,
+          "fiber": 0.6
+        },
+        "per100g": {
+          "kcal": 430.2,
+          "protein": 22.2,
+          "carbs": 48.5,
+          "fat": 19.1,
+          "fiber": 2.4
+        }
+      },
+      "storage": {
+        "fridgeDays": 7,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "rice_krispies",
+          "name": "crisp rice cereal",
+          "quantity": 2.0,
+          "unit": "cup",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 58.0,
+          "optional": false,
+          "kcal": 221,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "pb",
+          "name": "peanut butter",
+          "quantity": 0.5,
+          "unit": "cup",
+          "displayQuantity": "½",
+          "note": "melted",
+          "grams": 129.0,
+          "optional": false,
+          "kcal": 771,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 0.33,
+          "unit": "cup",
+          "displayQuantity": "⅓",
+          "note": "",
+          "grams": 111.9,
+          "optional": false,
+          "kcal": 340,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 2.0,
+          "unit": "scoop",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 60.0,
+          "optional": false,
+          "kcal": 211,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Mix everything together and press firmly into a dish.",
+        "Drizzle with melted dark chocolate if you like, chill 1 hour, and cut into bars."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 148. The book lists 113 kcal a serving. The book doesn't say how many bars; 14 matches its calories."
+    },
+    {
+      "id": "jc-cottage-cheese-pancakes",
+      "name": "Fluffy Cottage Cheese Pancakes",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 149",
+      "mealTypes": [
+        "breakfast"
+      ],
+      "profiles": [
+        "vegetarian",
+        "high-protein",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "egg",
+        "tree_nut"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 377,
+      "servingWeightG": 377,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 470.0,
+          "protein": 38.0,
+          "carbs": 42.0,
+          "fat": 14.0,
+          "fiber": 16.0
+        },
+        "perServing": {
+          "kcal": 470.5,
+          "protein": 38.3,
+          "carbs": 42.4,
+          "fat": 14.3,
+          "fiber": 16.1
+        },
+        "per100g": {
+          "kcal": 124.7,
+          "protein": 10.1,
+          "carbs": 11.2,
+          "fat": 3.8,
+          "fiber": 4.3
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "cottage_cheese",
+          "name": "cottage cheese, 2%",
+          "quantity": 200.0,
+          "unit": "g",
+          "displayQuantity": "200",
+          "note": "low-fat",
+          "grams": 200.0,
+          "optional": false,
+          "kcal": 162,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "coconut_flour",
+          "name": "coconut flour",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 160,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "baking_powder",
+          "name": "baking powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.6,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "vanilla",
+          "name": "vanilla extract",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 12.6,
+          "optional": false,
+          "kcal": 36,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "egg_white",
+          "name": "egg whites",
+          "quantity": 33.0,
+          "unit": "g",
+          "displayQuantity": "33",
+          "note": "",
+          "grams": 33.0,
+          "optional": false,
+          "kcal": 17,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "blueberries",
+          "name": "blueberries (fresh or frozen)",
+          "quantity": 0.25,
+          "unit": "cup",
+          "displayQuantity": "¼",
+          "note": "",
+          "grams": 37.0,
+          "optional": false,
+          "kcal": 21,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Blend the cottage cheese, coconut flour, eggs, baking powder and vanilla 2 to 4 minutes and rest 10 minutes.",
+        "Cook ¼-cup pancakes on medium about 2 minutes a side (about 6).",
+        "Top with blueberries and low-sugar syrup."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 149. The book lists 385 kcal a serving."
+    },
+    {
+      "id": "jc-golden-smoothie-bowl",
+      "name": "Golden Mango Smoothie Bowl",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 150",
+      "mealTypes": [
+        "breakfast",
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "high-protein",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten",
+        "tree_nut"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 672,
+      "servingWeightG": 672,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 516.0,
+          "protein": 42.0,
+          "carbs": 81.0,
+          "fat": 6.0,
+          "fiber": 12.0
+        },
+        "perServing": {
+          "kcal": 515.8,
+          "protein": 41.5,
+          "carbs": 80.8,
+          "fat": 6.3,
+          "fiber": 11.5
+        },
+        "per100g": {
+          "kcal": 76.7,
+          "protein": 6.2,
+          "carbs": 12.0,
+          "fat": 0.9,
+          "fiber": 1.7
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "mango",
+          "name": "mango",
+          "quantity": 150.0,
+          "unit": "g",
+          "displayQuantity": "150",
+          "note": "frozen",
+          "grams": 150.0,
+          "optional": false,
+          "kcal": 90,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "banana",
+          "name": "bananas",
+          "quantity": 150.0,
+          "unit": "g",
+          "displayQuantity": "150",
+          "note": "frozen",
+          "grams": 150.0,
+          "optional": false,
+          "kcal": 134,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "almond_milk",
+          "name": "unsweetened almond milk",
+          "quantity": 125.0,
+          "unit": "ml",
+          "displayQuantity": "125",
+          "note": "",
+          "grams": 136.5,
+          "optional": false,
+          "kcal": 20,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 120.0,
+          "unit": "g",
+          "displayQuantity": "120",
+          "note": "low-fat",
+          "grams": 120.0,
+          "optional": false,
+          "kcal": 71,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.0,
+          "unit": "scoop",
+          "displayQuantity": "1",
+          "note": "optional",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "turmeric",
+          "name": "ground turmeric",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "chia",
+          "name": "chia seeds",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.0,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        },
+        {
+          "ingredientId": "granola",
+          "name": "granola",
+          "quantity": 5.0,
+          "unit": "g",
+          "displayQuantity": "5",
+          "note": "",
+          "grams": 5.0,
+          "optional": false,
+          "kcal": 24,
+          "aisle": "Bakery & Bread"
+        },
+        {
+          "ingredientId": "blueberries",
+          "name": "blueberries (fresh or frozen)",
+          "quantity": 0.5,
+          "unit": "cup",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 74.0,
+          "optional": false,
+          "kcal": 42,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Blend everything except the toppings 2 to 4 minutes until thick.",
+        "Pour into a bowl and top with chia, granola and blueberries."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 150. The book lists 500 kcal a serving."
+    },
+    {
+      "id": "jc-fudgy-brownie-bowl",
+      "name": "Fudgy Protein Brownie Bowl",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 151",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "low-carb",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "containsOats": true,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 1,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 111,
+      "servingWeightG": 111,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 121.0,
+          "protein": 15.0,
+          "carbs": 14.0,
+          "fat": 2.0,
+          "fiber": 4.0
+        },
+        "perServing": {
+          "kcal": 120.8,
+          "protein": 14.7,
+          "carbs": 13.6,
+          "fat": 2.3,
+          "fiber": 4.4
+        },
+        "per100g": {
+          "kcal": 109.0,
+          "protein": 13.2,
+          "carbs": 12.3,
+          "fat": 2.1,
+          "fiber": 4.0
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "oats",
+          "name": "old-fashioned rolled oats",
+          "quantity": 6.0,
+          "unit": "g",
+          "displayQuantity": "6",
+          "note": "1 tbsp oat flour",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 23,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "cocoa",
+          "name": "unsweetened cocoa powder",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "displayQuantity": "1½",
+          "note": "",
+          "grams": 8.1,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 0.5,
+          "unit": "scoop",
+          "displayQuantity": "½",
+          "note": "2 tbsp vanilla",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 53,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "applesauce",
+          "name": "unsweetened applesauce",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 30.5,
+          "optional": false,
+          "kcal": 13,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "almond_milk",
+          "name": "unsweetened almond milk",
+          "quantity": 3.0,
+          "unit": "tbsp",
+          "displayQuantity": "3",
+          "note": "",
+          "grams": 49.1,
+          "optional": false,
+          "kcal": 7,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "vanilla",
+          "name": "vanilla extract",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 2.1,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Mix everything in a bowl until smooth.",
+        "Microwave 40 to 50 seconds so it stays soft."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 151. The book lists 192 kcal a serving."
+    },
+    {
+      "id": "jc-5-ingredient-cookies",
+      "name": "5-Ingredient Banana Oat Cookies",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 152",
+      "mealTypes": [
+        "snack"
+      ],
+      "profiles": [
+        "vegetarian",
+        "low-carb",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "egg"
+      ],
+      "containsOats": true,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "servings": 8,
+      "servingNote": "",
+      "totalWeightG": 352,
+      "servingWeightG": 44,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 718.0,
+          "protein": 46.0,
+          "carbs": 105.0,
+          "fat": 16.0,
+          "fiber": 15.0
+        },
+        "perServing": {
+          "kcal": 89.7,
+          "protein": 5.7,
+          "carbs": 13.2,
+          "fat": 2.0,
+          "fiber": 1.9
+        },
+        "per100g": {
+          "kcal": 203.9,
+          "protein": 13.0,
+          "carbs": 29.9,
+          "fat": 4.5,
+          "fiber": 4.2
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "banana",
+          "name": "bananas",
+          "quantity": 1.5,
+          "unit": "each",
+          "displayQuantity": "1½",
+          "note": "ripe",
+          "grams": 177.0,
+          "optional": false,
+          "kcal": 158,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "oats",
+          "name": "old-fashioned rolled oats",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 311,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.0,
+          "unit": "scoop",
+          "displayQuantity": "1",
+          "note": "vanilla",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "choc_chips",
+          "name": "semisweet chocolate chips",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "dark",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Baking"
+        }
+      ],
+      "steps": [
+        "Mash the bananas, then mix in the egg, oats and protein, and fold in the chocolate chips.",
+        "Spoon 8 cookies onto a lined tray and bake at 350°F for 8 to 10 minutes."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 152. The book lists 85 kcal a serving. A serving is one cookie."
+    },
+    {
+      "id": "jc-rice-pancakes",
+      "name": "Leftover Rice Protein Pancakes",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 153",
+      "mealTypes": [
+        "breakfast"
+      ],
+      "profiles": [
+        "vegetarian",
+        "high-protein",
+        "gluten-free",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "egg"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 424,
+      "servingWeightG": 424,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 562.0,
+          "protein": 48.0,
+          "carbs": 65.0,
+          "fat": 11.0,
+          "fiber": 4.0
+        },
+        "perServing": {
+          "kcal": 561.8,
+          "protein": 48.2,
+          "carbs": 65.0,
+          "fat": 10.8,
+          "fiber": 4.5
+        },
+        "per100g": {
+          "kcal": 132.4,
+          "protein": 11.4,
+          "carbs": 15.3,
+          "fat": 2.5,
+          "fiber": 1.1
+        }
+      },
+      "storage": {
+        "fridgeDays": 1,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 158.0,
+          "optional": false,
+          "kcal": 205,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 143,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "egg_white",
+          "name": "egg whites",
+          "quantity": 66.0,
+          "unit": "g",
+          "displayQuantity": "66",
+          "note": "2 whites",
+          "grams": 66.0,
+          "optional": false,
+          "kcal": 34,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "whey_protein",
+          "name": "whey protein powder",
+          "quantity": 1.0,
+          "unit": "scoop",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "baking_powder",
+          "name": "baking powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.6,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "cinnamon",
+          "name": "ground cinnamon",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.6,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "vanilla",
+          "name": "vanilla extract",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.2,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "banana",
+          "name": "bananas",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "to top",
+          "grams": 59.0,
+          "optional": false,
+          "kcal": 53,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Blend everything but the banana a few minutes, adjusting with more whites or rice.",
+        "Cook ¼-cup pancakes on low-medium 1 minute a side (about 5).",
+        "Top with banana and low-sugar syrup."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 153. The book lists 500 kcal a serving."
     }
   ]
 }
