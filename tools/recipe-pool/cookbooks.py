@@ -2187,3 +2187,197 @@ J(JC, 68, "jc-chicken-kebabs-yellow-rice", "Chicken Kebabs with Yellow Rice", 42
   ["Marinate the chicken and thread onto 4 skewers.", "Soften the veg in the oil, toast the rice with the seasoning, add 300 ml water and simmer 8 to 10 minutes.",
    "Blend the mint sauce.", "Cook the skewers over high heat 4 to 5 minutes a side and serve on the rice."],
   servings=2, cook=25, cuisine="Middle Eastern")
+
+J(JC, 69, "jc-power-burrito", "Power Burrito", 540, [
+    "chicken_breast 270 g", "olive_oil 1 tsp", "garlic_powder 1 tbsp", "onion_powder 1 tbsp", "cumin 1 tsp", "oregano 1 tbsp", "paprika 1 tbsp", "salt 1 tsp",
+    "white_rice_cooked 90 g; seasoned, with beans", "black_beans 40 g", "low_carb_tortilla 2 each; high-protein", "mozz_shredded 20 g",
+    "red_pepper 0.5 each; cooked", "avocado 30 g; mashed", "jalapeno 0; a few slices"],
+  ["Season the chicken with the oil and spices.",
+   "Simmer the rice and black beans with the same seasoning in twice as much water, 8 to 10 minutes (this makes extra rice).",
+   "Cook the chicken 5 minutes a side, rest and chop; cook the pepper after it.",
+   "Fill each wrap with rice and beans, chicken, cheese, pepper, avocado and jalapeños, roll up and toast."],
+  servings=2, cook=20, cuisine="Tex-Mex", notes="Only the rice that goes in the burritos is counted.")
+
+J(JC, 70, "jc-one-pot-chicken-parm", "One-Pot Chicken Parm", 531, [
+    "chicken_breast 540 g; halved", "parmesan 15 g; grated", "paprika 1 tsp; smoked", "oregano 2 tsp", "garlic_powder 2 tsp", "salt 1 tsp",
+    "diced_tomatoes 400 g", "mozz_shredded 30 g", "olive_oil 1 tsp", "white_rice_cooked 280 g"],
+  ["Coat the chicken in the Parmesan and spices.",
+   "Sear 4 minutes, flip, lower the heat and pour the tomatoes around it with more oregano, garlic and salt.",
+   "Top the chicken with mozzarella, cover 2 to 3 minutes to melt, and serve over rice."],
+  servings=2, cook=15, cuisine="Italian-American")
+
+J(JC, 71, "jc-juicy-chicken-burger", "Juicy Chicken Burger", 493, [
+    "chicken_breast 270 g; 2 thin cuts", "light_mayo 30 g", "sriracha 1 tsp", "garlic_powder 1 tsp", "onion_powder 1 tsp", "cumin 1 tsp", "salt 1 tsp",
+    "bun 2 each", "hot_sauce 2 tsp", "light_mayo 2 tbsp", "tomato 0.5 each; sliced", "red_onion 20 g; pickled", "romaine 1 cup",
+    "mozzarella 40 g; 2 light slices"],
+  ["Marinate the chicken in the mayo, sriracha and spices.", "Cook 3 to 4 minutes a side and rest 5 minutes.",
+   "Build in toasted buns with spicy mayo, chicken, tomato, pickled onion, lettuce and cheese."],
+  servings=2, cook=10, cuisine="American", fridge=3, freezes=False)
+
+J(JC, 72, "jc-loaded-nachos", "Loaded Chicken Nachos", 347, [
+    "low_carb_tortilla 2 each; cut into triangles", "salt 0.25 tsp", "garlic_powder 0.5 tsp", "parsley_dried 0.5 tsp", "red_pepper_flakes 0.25 tsp",
+    "chicken_breast 280 g; halved", "olive_oil 1 tsp", "chili_powder 0.5 tsp", "paprika 1 tsp", "cumin 1 tsp", "garlic_powder 1 tsp",
+    "tomato 1 each", "red_onion 1 each", "avocado 75 g", "cilantro 2 tbsp", "lime 0.5 each; juiced", "mozz_shredded 30 g", "sour_cream 40 g; fat-free"],
+  ["Spray the tortilla triangles, season and bake at 350°F for 5 minutes.", "Season the chicken, cook 4 minutes a side and shred.",
+   "Mix the tomato, onion, avocado, cilantro, salt, pepper and lime into a salsa.",
+   "Top the chips with chicken and cheese, bake 3 to 4 minutes, and finish with salsa and sour cream."],
+  meals=("lunch", "dinner", "snack"), servings=2, cook=15, cuisine="Tex-Mex", fridge=1, freezes=False)
+
+J(JC, 73, "jc-whole-chicken-tray", "Juicy & Tender Tray-Baked Chicken", 525, [
+    "chicken_breast 500 g; 2 breasts", "chicken_thigh 300 g; 2 thighs", "olive_oil 1 tbsp", "garlic 1 tbsp; crushed", "ginger 1 tbsp; crushed",
+    "sriracha 1.5 tbsp", "soy_sauce 1 tbsp", "honey 1 tbsp", "lemon 1 each; juiced", "paprika 1 tbsp", "red_pepper 1 each", "green_pepper 1 each",
+    "red_onion 1 each", "red_pepper_flakes 0; to taste", "parsley 0; to garnish"],
+  ["Marinate the chicken pieces, as long as you can.", "Lay the peppers and onion in a tray, set the chicken on top and season.",
+   "Cover with foil and bake at 430°F for 20 minutes, then uncover and broil 5 to 7 minutes.", "Baste with the juices and serve with potatoes or rice."],
+  servings=2, cook=30, cuisine="Asian-inspired", notes="The book uses a whole chicken, or 4 boneless breasts.")
+
+J(JC, 74, "jc-honey-chicken-rice", "Honey Chicken & Rice", 510, [
+    "chicken_breast 540 g; bite-size", "soy_sauce 1 tbsp", "paprika 1 tbsp", "garlic_powder 1 tbsp", "lemon 1 each; juiced", "honey 1 tbsp",
+    "red_pepper 1 each; diced", "spinach 1 cup", "white_rice_cooked 240 g"],
+  ["Toss the chicken with the soy sauce, garlic powder, paprika and half the lemon.", "Cook 2 minutes a side, turn off the heat and toss in honey.",
+   "Soften the pepper and spinach, covered, then add the chicken, rice, and more honey, soy sauce and lemon to taste."],
+  servings=2, cook=15, cuisine="Asian-inspired")
+
+J(JC, 75, "jc-thin-crust-pizza", "Thin Crust Chicken Pizza", 570, [
+    "pita 1 each; thin Lebanese flatbread", "tomato_paste 2.5 tbsp", "mozz_shredded 50 g", "chicken_breast 200 g; bite-size", "salt 0.25 tsp",
+    "black_pepper 0.25 tsp", "garlic_powder 0.5 tsp", "paprika 0.5 tsp", "red_onion 0.5 each; diced", "red_pepper 0.5 each", "cherry_tomato 60 g",
+    "italian_seasoning 1 tsp"],
+  ["Season the chicken and cook over high heat 5 minutes.", "Top the flatbread with tomato paste, mozzarella, chicken, onion, pepper, tomatoes and herbs.",
+   "Bake at 350°F for 10 minutes."],
+  servings=1, cook=15, cuisine="Italian-inspired", fridge=2, freezes=False)
+
+J(JC, 76, "jc-lean-stuffed-peppers", "Lean Chicken Stuffed Peppers", 210, [
+    "chicken_breast 540 g; small pieces", "red_pepper 4 each; halved", "salt 1 tsp", "black_pepper 1 tsp", "olive_oil 1 tsp", "garlic_powder 1 tbsp",
+    "paprika 1 tbsp; smoked", "onion 1 each; finely chopped", "zucchini 0.5 each; chopped", "jalapeno 1 each", "light_cheddar 40 g"],
+  ["Season the chicken.", "Cook the onion and zucchini with the same spices 5 minutes and set aside, then brown the chicken 5 minutes and mix back in.",
+   "Fill the pepper halves and bake at 350°F for 15 minutes, then top with jalapeño and cheese and bake 5 more."],
+  servings=3, cook=25, cuisine="Mexican-inspired", notes="A serving is 3 pepper halves (the book counts 8 halves, about 2⅔ servings).")
+
+J(JC, 77, "jc-one-pot-cajun-chicken-rice", "One Pot Cajun Chicken & Rice", 560, [
+    "chicken_breast 540 g; butterflied", "creole_seasoning 1 tbsp; Cajun", "olive_oil 1 tbsp", "onion 1 each; diced", "red_pepper 1 each; diced",
+    "jalapeno 1 each; chile pepper", "white_rice 185 g ~rice; 1 cup", "water 420 g", "creole_seasoning 1 tsp"],
+  ["Rub the chicken with the Cajun seasoning and oil.", "Sear 5 minutes, flip, lower the heat, and add the onion, pepper, chile, rice, water and more seasoning.",
+   "Cover and simmer 10 to 12 minutes, stirring once at 6 minutes."],
+  servings=2, cook=20, cuisine="Cajun-inspired", notes="The book's 1 cup of rice for 2 servings is generous; we kept it.")
+
+J(JC, 78, "jc-pizza-bites", "High Protein Rice Cake Pizza Bites", 93, [
+    "rice_cakes 6 each", "chicken_breast 225 g; cooked weight 150 g", "olive_oil 1 tsp", "salt 1 tsp", "garlic_powder 1 tsp", "paprika 1 tsp",
+    "italian_seasoning 2 tsp", "tomato_paste 60 g", "mozz_shredded 55 g", "red_onion 0.5 each; finely chopped", "red_pepper 0.5 each; finely chopped",
+    "tomato 0.5 each; chopped"],
+  ["Season and cook the chicken 4 minutes a side, then shred.", "Spread tomato paste on the rice cakes and top with cheese, chicken and veg.",
+   "Bake at 350°F for 8 minutes and eat hot."],
+  meals=("snack", "lunch"), servings=6, cook=15, cuisine="Italian-inspired", fridge=2, freezes=False, notes="A serving is one rice cake.")
+
+J(JC, 79, "jc-cheesy-beef-bolognese-tacos", "Cheesy Beef Bolognese Tacos", 249, [
+    "beef_95 400 g", "onion 1 each; diced", "carrot 3 each; grated", "olive_oil 2 tsp", "salt 1 tsp", "black_pepper 1 tsp", "tomato_paste 50 g",
+    "oregano 1 tsp", "garlic_powder 1 tsp", "paprika 1.5 tsp; smoked", "diced_tomatoes 400 g", "flour_tortilla 6 each; mini", "mozz_shredded 50 g",
+    "parmesan 0; optional"],
+  ["Cook the onion and carrot with the salt, pepper and tomato paste 5 minutes.", "Add the beef and spices and brown 5 to 8 minutes, then the tomatoes for 4 to 5.",
+   "Dip each tortilla in the sauce, fill with beef and mozzarella and toast both sides in a second pan."],
+  servings=6, cook=25, cuisine="Italian-Mexican", notes="A serving is one taco.")
+
+J(JC, 80, "jc-double-double-cheeseburgers", "Double-Double Style Smash Cheeseburgers", 502, [
+    "beef_95 400 g; 4 balls", "bun 2 each", "tomato 0.5 each; 2 slices", "american_cheese 60 g; 4 light slices", "onion 0.25 each; thin",
+    "romaine 1 cup", "pickles 20 g", "light_butter 20 g", "light_mayo 30 g", "ketchup 20 g; reduced sugar", "pickles 7 g; the juice",
+    "paprika 0.5 tsp; smoked", "onion_powder 0.5 tsp", "black_pepper 0.5 tsp"],
+  ["Roll the beef into 4 balls, season and chill. Mix the special sauce.",
+   "Smash the balls thin in a hot buttered pan, cook 2 to 3 minutes, flip and top with cheese, then cover with a splash of water to melt.",
+   "Build: sauce, lettuce, tomato, patty, onion, patty, bun."],
+  servings=2, cook=10, cuisine="American", fridge=2, freezes=False)
+
+J(JC, 81, "jc-chinese-beef-stir-fry", "Chinese Beef Stir Fry", 487, [
+    "lean_steak 400 g; thin strips", "soy_sauce 18 g", "black_pepper 1 tsp", "garlic_powder 1 tsp", "baking_soda 1 tsp; optional",
+    "soy_sauce 35 g", "oyster_sauce 40 g", "sesame_oil 10 g", "water 25 g", "garlic_powder 0.5 tsp", "sesame_seeds 1 tsp",
+    "red_pepper 0.5 each; sliced", "scallion 3 each", "white_rice_cooked 240 g"],
+  ["Marinate the beef with the soy sauce, pepper, garlic powder and baking soda. Mix the sticky sauce.",
+   "Sear the beef 3 minutes a side and set aside.", "Soften the pepper 5 minutes, add the sauce and bubble to thicken, then toss in the beef and green onion. Serve with rice."],
+  servings=2, cook=15, cuisine="Chinese-inspired")
+
+J(JC, 82, "jc-creamy-beef-pasta", "High Protein Creamy Beef Pasta", 478, [
+    "olive_oil 2 tsp", "garlic 4 clove", "red_pepper 1 each", "tomato 1 each", "salt 1 tsp", "black_pepper 1 tsp", "italian_seasoning 2 tsp", "paprika 2 tsp",
+    "light_cream_cheese 100 g", "beef_95 300 g", "pasta 120 g ~pasta; fusilli", "parmesan 10 g"],
+  ["Boil the pasta, saving ½ cup of the water.", "Soften the garlic, pepper and tomato with seasoning 5 minutes, then blend with the pasta water and cream cheese.",
+   "Brown the beef 5 minutes with the same seasoning, then add the pasta and sauce and top with Parmesan."],
+  servings=2, cook=25, cuisine="Italian-inspired")
+
+J(JC, 83, "jc-high-protein-lasagna", "High Protein Lasagna", 465, [
+    "ff_cottage 200 g", "light_cream_cheese 200 g", "parmesan 30 g", "milk_1pct 65 ml", "italian_seasoning 1 tsp", "garlic_powder 1 tsp",
+    "olive_oil 1.5 tsp", "onion 1 each; finely chopped", "carrot 2 each; grated", "salt 1 tsp", "black_pepper 1 tsp", "tomato_paste 50 g",
+    "beef_95 500 g", "paprika 1 tbsp; smoked", "beef_broth 140 ml", "diced_tomatoes 400 g", "garlic_powder 1 tsp", "italian_seasoning 1 tsp",
+    "pasta 210 g; lasagna sheets", "mozz_shredded 75 g", "basil 0; a few leaves"],
+  ["Blend the cottage cheese, cream cheese, Parmesan, milk, herbs and garlic into a white sauce.",
+   "Cook the onion, carrot, salt, pepper and tomato paste 5 minutes, add the beef and paprika for 5, then the stock, tomatoes and seasoning. Simmer 10 to 15 minutes.",
+   "Boil the lasagna sheets 6 minutes.", "Layer meat, sheets and white sauce three times in a 9-inch dish, top with mozzarella and bake at 350°F for 25 to 30 minutes."],
+  servings=5, cook=60, cuisine="Italian-American", notes="The book doesn't give a serving count; 5 servings matches its calories.")
+
+J(JC, 84, "jc-spaghetti-bolognese", "Healthy Spaghetti Bolognese", 526, [
+    "pasta 120 g ~pasta; spaghetti", "olive_oil 2 tsp", "garlic 4 clove; minced", "onion 1 each; chopped", "celery 20 g; half a stalk, chopped", "carrot 1 each; chopped",
+    "beef_95 400 g", "tomato_paste 2 tbsp", "diced_tomatoes 400 g", "salt 1.5 tsp", "black_pepper 1 tsp", "basil_dried 1 tbsp", "parmesan 20 g"],
+  ["Soften the garlic 2 minutes, then the onion, celery and carrot 5.", "Brown the beef 5 minutes, add the tomato paste, tomatoes and seasoning.",
+   "Boil the spaghetti 8 minutes, add ½ cup of its water to the sauce, and simmer covered 10 minutes.", "Serve topped with Parmesan and basil."],
+  servings=2, cook=30, cuisine="Italian-American")
+
+J(JC, 85, "jc-one-pan-tomato-beef-pasta", "One-Pan Tomato Beef Pasta", 480, [
+    "olive_oil 1 tsp", "beef_95 300 g", "onion 1 each; chopped", "garlic_powder 1 tsp", "italian_seasoning 1 tbsp", "salt 1 tsp", "black_pepper 1 tsp",
+    "worcestershire 1 tbsp", "marinara 1 cup", "red_pepper 1 cup; chopped", "water 475 g", "ww_pasta 135 g ~pasta", "mozz_shredded 0; optional"],
+  ["Brown the beef with the onion, seasoning and Worcestershire 8 minutes.", "Add the pasta sauce, peppers, water and dry pasta.",
+   "Cover and simmer 15 to 18 minutes, stirring now and then, until the pasta is tender."],
+  servings=2, cook=30, cuisine="Italian-American")
+
+J(JC, 86, "jc-beefy-pasta", "Beefy Roasted Pepper Pasta", 550, [
+    "beef_95 200 g", "ww_pasta 150 g ~pasta; about 1¾ cups", "olive_oil 1 tbsp", "garlic 4 clove", "red_pepper 1 each", "tomato 1 each", "salt 1.5 tsp",
+    "black_pepper 1 tsp", "italian_seasoning 1 tbsp", "red_pepper_flakes 1 tsp", "light_cream_cheese 22 g", "paprika 1 tsp", "parmesan 10 g"],
+  ["Boil the pasta, saving ½ cup of the water.", "Fry the garlic golden, add the pepper, tomato and seasoning until soft, then blend with the pasta water and cream cheese.",
+   "Brown the beef 5 minutes with the same seasoning and paprika, then add the pasta and sauce and top with Parmesan."],
+  servings=2, cook=25, cuisine="Italian-inspired")
+
+J(JC, 87, "jc-mongolian-beef", "Mongolian Beef", 573, [
+    "lean_steak 400 g; thin strips", "olive_oil 1 tsp", "soy_sauce 1 tbsp", "rice_vinegar 1 tbsp", "baking_soda 0.5 tsp", "cornstarch 12 g",
+    "white_pepper 1 tsp", "soy_sauce 2 tbsp", "oyster_sauce 1 tbsp", "rice_vinegar 1 tsp", "water 120 g", "cornstarch 1 tbsp", "olive_oil 1 tsp",
+    "garlic 4 clove; chopped", "ginger 1 tbsp; chopped", "jalapeno 1 each; red chile", "scallion 4 each", "white_rice_cooked 260 g; jasmine"],
+  ["Marinate the beef in the oil, soy sauce, vinegar, baking soda, cornstarch and pepper.", "Mix the sauce.",
+   "Sear the beef over high heat 1 to 2 minutes a side, then cook the garlic, ginger, chile and green onion 2 to 3 minutes.",
+   "Add the sauce until thick, return the beef and serve with rice."],
+  servings=2, cook=15, cuisine="Chinese-inspired")
+
+J(JC, 88, "jc-steak-stir-fry", "Steak & Cashew Stir Fry", 290, [
+    "lean_steak 200 g; thin strips", "carrot 1 each; diced", "broccoli 100 g", "red_pepper 1 each", "cashews 15 g", "soy_sauce 2 tbsp",
+    "worcestershire 2 tbsp", "black_pepper 1 tsp", "garlic 1 tbsp; chopped", "ginger 1 tbsp; chopped", "olive_oil 1 tsp"],
+  ["Marinate the steak with half the soy and Worcestershire, the pepper, garlic and ginger.",
+   "Cook the veg and cashews with the rest of the sauces 5 minutes and set aside.",
+   "Sear the beef over high heat about 5 minutes, then toss the veg back in. Serve with rice."],
+  servings=2, cook=15, cuisine="Asian-inspired", notes="Rice isn't included in the calories.")
+
+J(JC, 89, "jc-double-smash-burger", "Double Smash Burger", 550, [
+    "beef_95 200 g", "salt 0.5 tsp", "black_pepper 0.5 tsp", "red_onion 20 g; 2 slices", "light_cheddar 20 g; 1 slice", "bun 1 each", "romaine 0.5 cup",
+    "tomato 0.25 each", "pickles 15 g", "mustard 1 tsp", "sriracha 1 tsp", "light_mayo 1 tsp", "butter 3 g"],
+  ["Roll the beef into 2 balls and season.", "Smash in a hot buttered pan with onion slices alongside, cook 2 minutes and flip.",
+   "Top one patty with cheese, stack, and toast the bun.", "Spread the mustard-sriracha-mayo sauce and build with lettuce, patties, tomato, onion and pickles."],
+  servings=1, cook=10, cuisine="American", fridge=2, freezes=False)
+
+J(JC, 90, "jc-high-protein-kebab", "High Protein Beef Kebab Wraps", 405, [
+    "beef_95 300 g", "garlic 3 clove; minced", "salt 1 tsp", "black_pepper 1 tsp", "cumin 2 tsp", "paprika 2 tsp; smoked", "cilantro 1 tbsp",
+    "greek_yogurt 100 g; low-fat", "garlic_powder 1 tsp", "lemon 0.75 each; juiced", "mint 1 g", "pita 2 each; whole wheat",
+    "iceberg 1 cup; shredded", "red_onion 0.25 each", "tomato 1 each; sliced", "sriracha 0; to taste"],
+  ["Mix the beef with the garlic, spices and cilantro and chill 10 minutes.", "Shape onto 6 skewers and bake at 450°F for 10 minutes.",
+   "Stir the yogurt, salt, pepper, garlic, lemon and herbs into a white sauce.",
+   "Fill each flatbread with sauce, lettuce, tomato, onion and 3 kebabs."],
+  servings=2, cook=10, cuisine="Middle Eastern", fridge=3, freezes=True, tip="Freeze the cooked kebabs; build the wraps fresh.")
+
+J(JC, 91, "jc-loaded-fries", "Loaded Beef Fries", 520, [
+    "potato 200 g; fries", "olive_oil 1 tsp", "salt 1 tsp", "paprika 1 tsp", "beef_95 200 g", "onion 0.5 each", "red_pepper 0.5 each",
+    "salt 1 tsp", "cumin 1 tsp", "garlic_powder 1 tsp", "paprika 1 tsp", "oregano 1 tsp", "worcestershire 1 tbsp", "mozz_shredded 25 g",
+    "light_mayo 20 g", "sriracha 10 g", "lemon 0.33 each; juiced", "jalapeno 0; optional"],
+  ["Toss the fries with oil, salt and paprika and bake at 430°F for 15 to 20 minutes.",
+   "Brown the beef with the onion, pepper, spices and Worcestershire, then melt the cheese on top.",
+   "Pile the beef on the fries with jalapeños and the sriracha mayo."],
+  servings=1, cook=25, cuisine="Tex-Mex", fridge=2, tip=FRIES_TIP)
+
+J(JC, 92, "jc-crispy-salmon-fried-rice", "Crispy Salmon Fried Rice", 531, [
+    "salmon 700 g; skinless, cubed", "garlic_powder 1 tsp", "onion_powder 1 tsp", "paprika 1 tsp", "black_pepper 1 tsp", "soy_sauce 18 ml",
+    "cornstarch 20 g", "olive_oil 1 tsp", "mixed_veg 150 g", "egg 2 each", "white_rice_cooked 480 g", "soy_sauce 20 ml", "oyster_sauce 20 g",
+    "light_mayo 30 g", "sriracha 15 g", "lemon 0; a squeeze", "scallion 0; to garnish", "sesame_seeds 0; to garnish"],
+  ["Toss the salmon with the spices, soy sauce and cornstarch and pan-fry in batches 2 to 3 minutes until crisp.",
+   "Cook the veg 2 minutes, scramble in the eggs, then add the rice, soy sauce and oyster sauce.",
+   "Top with the salmon and a drizzle of spicy lemon mayo, and divide into 4."],
+  cook=25, cuisine="Asian-inspired", fridge=3, freezes=False)

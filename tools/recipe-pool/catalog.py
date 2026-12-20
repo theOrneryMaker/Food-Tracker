@@ -275,6 +275,7 @@ CAT = {
  "pita": ("18041", "pita or flatbread", B, {"gluten"}, {"each": 60}),
  "chicken_wings": ("05100", "chicken wings", M, set(), {"each": 55}),
  "allspice": ("02001", "ground allspice", SP, set(), {"tsp": 1.9}),
+ "rice_cakes": ("19051", "plain rice cakes", SN, set(), {"each": 9}),
  "mango_juice": ("09436", "mango juice or nectar", P, set(), {"cup": 251}),
  "self_rising_flour": ("20082", "self-rising flour", BK, {"gluten"}, {"cup": 125, "tbsp": 7.8}),
  "cornflakes": ("08020", "corn flakes cereal", G, set(), {"cup": 28}),
