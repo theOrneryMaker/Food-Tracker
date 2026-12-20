@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Macros, Recipe } from '../types'
 import { NUTRITION_SOURCE, isFamilyRecipe, profileLabel, starterRecipe } from '../lib/recipes'
 import { formatAmount, round, storageText } from '../lib/format'
@@ -6,7 +6,8 @@ import { useFavorites } from '../lib/favorites'
 import { AddToPlan, type PlanAccess } from './AddToPlan'
 import { Icon } from './Icon'
 import { recipeText } from '../lib/share'
-import { shareText } from '../lib/native'
+import { shareFile, shareText } from '../lib/native'
+import { PrintOneRecipe } from './PrintSheets'
 
 const ALLERGEN_LABELS: Record<string, string> = {
   tree_nut: 'tree nuts',
@@ -57,8 +58,13 @@ export function RecipeDetail({
   const per100 = recipe.nutrition.per100g
   const time = recipe.prepMinutes + recipe.cookMinutes
   const { isDisliked } = useFavorites()
+  // Share asks each time: the recipe as text, or its card as a PDF.
+  const [choosing, setChoosing] = useState(false)
+  const [makingPdf, setMakingPdf] = useState(false)
   const [shareNote, setShareNote] = useState('')
-  const share = async () => {
+  const pdfBox = useRef<HTMLDivElement>(null)
+  const shareAsText = async () => {
+    setChoosing(false)
     setShareNote('')
     try {
       const how = await shareText(recipe.name, recipeText(recipe, servings))
@@ -67,6 +73,35 @@ export function RecipeDetail({
       setShareNote('Couldn’t share this recipe. Try again.')
     }
   }
+  const shareAsPdf = () => {
+    setChoosing(false)
+    setShareNote('Making the PDF…')
+    setMakingPdf(true)
+  }
+  // Once the card is drawn off screen, turn it into a PDF and share it.
+  useEffect(() => {
+    if (!makingPdf) return
+    let cancelled = false
+    void (async () => {
+      try {
+        const card = pdfBox.current?.querySelector<HTMLElement>('.print-recipe')
+        if (!card) throw new Error('no card')
+        const { cardToPdf } = await import('../lib/recipePdf')
+        const blob = await cardToPdf(card)
+        if (cancelled) return
+        const name = `${recipe.name.replace(/[\\/:*?"<>|]+/g, '').trim() || 'Recipe'}.pdf`
+        const how = await shareFile(recipe.name, new File([blob], name, { type: 'application/pdf' }))
+        setShareNote(how === 'downloaded' ? 'PDF saved to your downloads.' : '')
+      } catch {
+        if (!cancelled) setShareNote('Couldn’t make the PDF. Try again.')
+      } finally {
+        if (!cancelled) setMakingPdf(false)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [makingPdf, recipe, servings])
   return (
     <article className="recipe-detail">
       {isDisliked(recipe.id) && (
@@ -205,7 +240,7 @@ export function RecipeDetail({
             Print
           </button>
         )}
-        <button type="button" className="chip" onClick={() => void share()}>
+        <button type="button" className={`chip${choosing ? ' on' : ''}`} aria-expanded={choosing} disabled={makingPdf} onClick={() => setChoosing((c) => !c)}>
           <Icon name="share" size={16} />
           Share
         </button>
@@ -215,7 +250,23 @@ export function RecipeDetail({
           </button>
         )}
       </div>
+      {choosing && (
+        <div className="share-choice no-print" role="group" aria-label="Share as">
+          <span className="muted">Share as</span>
+          <button type="button" className="chip" onClick={() => void shareAsText()}>
+            Text
+          </button>
+          <button type="button" className="chip" onClick={shareAsPdf}>
+            PDF
+          </button>
+        </div>
+      )}
       {shareNote && <p className="muted share-note" role="status">{shareNote}</p>}
+      {makingPdf && (
+        <div className="pdf-capture" ref={pdfBox} aria-hidden="true">
+          <PrintOneRecipe recipe={recipe} servings={servings} />
+        </div>
+      )}
     </article>
   )
 }

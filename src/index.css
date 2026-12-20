@@ -553,6 +553,10 @@ button.primary.big.sticky-go { position: sticky; bottom: calc(76px + env(safe-ar
 .recipe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .recipe-actions .chip { display: inline-flex; align-items: center; gap: 6px; }
 .share-note { margin: 8px 0 0; }
+.share-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+/* The recipe card drawn off screen while a PDF of it is made. */
+.pdf-capture { position: fixed; left: -10000px; top: 0; }
+.pdf-capture .print-sheet { position: static; visibility: visible; background: #fff; }
 
 /* Print options on the plan screen: ink, and which recipe cards */
 .ink-switch { display: inline-grid; grid-auto-flow: column; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
