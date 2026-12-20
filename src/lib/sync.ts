@@ -12,6 +12,7 @@ import {
   connectFirestoreEmulator,
   doc,
   getDoc,
+  getDocFromServer,
   initializeFirestore,
   memoryLocalCache,
   onSnapshot,
@@ -32,7 +33,9 @@ import { setSyncState } from './syncStatus'
  * - Sign-in is email and password. Accounts are made in the Firebase console (Authentication >
  *   Users); the app can't create them, and the database only answers signed-in people.
  * - Each shared storage key is one document, households/family/data/<key>, holding the
- *   key's saved JSON as text. The last change wins.
+ *   key's saved JSON as text. The last change wins. A value too big for one document (the
+ *   family recipes, once the cookbooks are in) is split across <key>~part0, <key>~part1, …;
+ *   the key's own document then holds only how many parts there are and an id that ties them together.
  * - Shared data wins: a phone that signs in takes whatever is already shared, and shares
  *   only what the family doesn't have yet (so the first phone to sign in shares everything).
  *
@@ -50,6 +53,7 @@ const firebaseConfig = {
 
 const HOUSEHOLD = 'family'
 const MAX_CHARS = 900_000 // a database document holds at most 1 MiB
+const MAX_PARTS = 8 // a shared value can be up to about 7 MB, well inside the phone's storage
 
 // For testing on a computer: `VITE_FIREBASE_EMULATOR=1` talks to local Firebase emulators instead.
 const emulator = import.meta.env.VITE_FIREBASE_EMULATOR === '1'
@@ -66,7 +70,43 @@ try {
 if (emulator) connectFirestoreEmulator(db, '127.0.0.1', 8080)
 
 const keyDoc = (key: string) => doc(db, 'households', HOUSEHOLD, 'data', key)
+const partDoc = (key: string, i: number) => doc(db, 'households', HOUSEHOLD, 'data', `${key}~part${i}`)
 const householdDoc = () => doc(db, 'households', HOUSEHOLD)
+
+/** Cut a value into pieces that each fit in one document. */
+function splitValue(raw: string, size = MAX_CHARS): string[] {
+  const parts: string[] = []
+  for (let i = 0; i < raw.length; i += size) parts.push(raw.slice(i, i + size))
+  return parts.length ? parts : ['']
+}
+
+/** Write one key's value: one document, or its parts and then the document that lists them, all at once. */
+function writeValue(batch: ReturnType<typeof writeBatch>, key: string, raw: string, who: string): boolean {
+  if (raw.length <= MAX_CHARS) {
+    batch.set(keyDoc(key), { value: raw, updatedAt: serverTimestamp(), by: who })
+    return true
+  }
+  const parts = splitValue(raw)
+  if (parts.length > MAX_PARTS) return false
+  const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+  parts.forEach((p, i) => batch.set(partDoc(key, i), { value: p, id }))
+  batch.set(keyDoc(key), { parts: parts.length, id, updatedAt: serverTimestamp(), by: who })
+  return true
+}
+
+/** Put a split value back together. Returns null if the parts don't all belong to the same save yet. */
+async function readParts(key: string, count: number, id: string): Promise<string | null> {
+  const get = async (i: number) => {
+    try {
+      return await getDocFromServer(partDoc(key, i))
+    } catch {
+      return getDoc(partDoc(key, i)) // offline: the copy kept on the phone
+    }
+  }
+  const snaps = await Promise.all(Array.from({ length: count }, (_, i) => get(i)))
+  if (snaps.some((s) => s.get('id') !== id || typeof s.get('value') !== 'string')) return null
+  return snaps.map((s) => s.get('value') as string).join('')
+}
 
 let unsubs: Unsubscribe[] = []
 let lastSync: string | null = null
@@ -78,8 +118,21 @@ function stop() {
 }
 
 function push(key: string, raw: string, who: string) {
-  if (raw.length > MAX_CHARS) return
-  void setDoc(keyDoc(key), { value: raw, updatedAt: serverTimestamp(), by: who }).catch(() => {})
+  if (raw.length <= MAX_CHARS) {
+    void setDoc(keyDoc(key), { value: raw, updatedAt: serverTimestamp(), by: who }).catch(() => {})
+    return
+  }
+  const batch = writeBatch(db)
+  if (writeValue(batch, key, raw, who)) void batch.commit().catch(() => {})
+}
+
+/** Apply a split value once all its parts have arrived (a few tries, as the parts can lag a moment). */
+async function applyParts(key: string, count: number, id: string, tries = 4) {
+  for (let t = 0; t < tries; t++) {
+    const raw = await readParts(key, count, id).catch(() => null)
+    if (raw != null) return applyRemote(key, raw)
+    await new Promise((r) => setTimeout(r, 1500))
+  }
 }
 
 async function start(user: User) {
@@ -95,7 +148,7 @@ async function start(user: User) {
       const batch = writeBatch(db)
       for (const key of SHARED_KEYS) {
         const raw = readRaw(key)
-        if (raw != null && raw.length <= MAX_CHARS) batch.set(keyDoc(key), { value: raw, updatedAt: serverTimestamp(), by: who })
+        if (raw != null) writeValue(batch, key, raw, who)
       }
       batch.set(householdDoc(), { createdAt: serverTimestamp(), createdBy: who })
       await batch.commit()
@@ -115,8 +168,11 @@ async function start(user: User) {
         { includeMetadataChanges: true },
         (snap) => {
           const raw = snap.get('value')
+          const parts = snap.get('parts')
           if (typeof raw === 'string') applyRemote(key, raw)
-          else if (!snap.exists() && !snap.metadata.fromCache) {
+          else if (typeof parts === 'number' && typeof snap.get('id') === 'string') {
+            if (!snap.metadata.hasPendingWrites) void applyParts(key, parts, snap.get('id'))
+          } else if (!snap.exists() && !snap.metadata.fromCache) {
             // Nothing shared for this yet: fill the gap with what this phone has.
             const local = readRaw(key)
             if (local != null) push(key, local, who)

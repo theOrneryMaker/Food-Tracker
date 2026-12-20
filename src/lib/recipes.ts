@@ -102,6 +102,26 @@ export function saveFamilyRecipe(r: Recipe) {
   saveValue(FAMILY_KEY, i >= 0 ? family.map((x) => (x.id === r.id ? r : x)) : [...family, r])
 }
 
+/**
+ * Add a whole recipe file (a JSON list of recipes, like the cookbook file) to the family recipes.
+ * A recipe with the same id as one already there replaces it. Returns how many were added, or an error.
+ */
+export function addRecipeFile(text: string): { added: number; replaced: number } | { error: string } {
+  let list: unknown
+  try {
+    list = JSON.parse(text)
+  } catch {
+    return { error: "That file isn't a recipe file." }
+  }
+  if (!Array.isArray(list)) return { error: "That file isn't a recipe file." }
+  const good = list.filter((r): r is Recipe => typeof r?.id === 'string' && typeof r?.name === 'string' && Array.isArray(r.ingredients) && !!r.nutrition)
+  if (good.length === 0) return { error: 'No recipes found in that file.' }
+  const incoming = new Map(good.map((r) => [r.id, r]))
+  const replaced = family.filter((r) => incoming.has(r.id)).length
+  saveValue(FAMILY_KEY, [...family.filter((r) => !incoming.has(r.id)), ...incoming.values()])
+  return { added: incoming.size - replaced, replaced }
+}
+
 /** True when the family added this recipe or changed it. */
 export function isFamilyRecipe(id: string): boolean {
   return family.some((r) => r.id === id)

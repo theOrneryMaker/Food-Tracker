@@ -8,6 +8,22 @@ from catalog import CAT, CUSTOM, NOTES
 from recipes import RECIPES
 from storage import STORAGE
 
+# Recipes for the family database instead of the app's built-in list (e.g. Josh's cookbooks, which
+# stay private and are not in this repo): RECIPE_EXTRA=/path/to/file.py (defining COOKBOOK and
+# STORAGE) RECIPE_OUT=/path/to/out.json python3 build.py. The output is a plain list of recipes
+# that the app's "Load a recipe file" button adds to the family recipes.
+EXTRA = os.environ.get("RECIPE_EXTRA")
+if EXTRA:
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location("extra_recipes", EXTRA)
+    _mod = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+    _pool = {r["id"] for r in RECIPES}
+    _clash = [r["id"] for r in _mod.COOKBOOK if r["id"] in _pool]
+    if _clash: sys.exit(f"these ids are already in the built-in list: {_clash}")
+    RECIPES = _mod.COOKBOOK
+    STORAGE = {**STORAGE, **_mod.STORAGE}
+    OUT = os.environ["RECIPE_OUT"]
+
 UNIVERSAL = {"g": 1, "oz": 28.3495, "lb": 453.592}
 NUT_KEYS = ["kcal", "protein", "carb", "fat", "fiber"]
 
@@ -114,7 +130,7 @@ for r in RECIPES:
     rd = lambda d, n=0: {("carbs" if k == "carb" else k): round(v, n) for k, v in d.items()}
     out_recipes.append(dict(
         id=r["id"], name=r["name"], description=r["description"],
-        origin="josh-drive" if r["source"].startswith("Josh") else "starter-pool",
+        origin="family" if EXTRA else "josh-drive" if r["source"].startswith("Josh") else "starter-pool",
         source=r["source"], mealTypes=r["mealTypes"], profiles=profiles, allergens=allergens,
         containsOats="oats" in flags, cuisine=r["cuisine"],
         prepMinutes=r["prepMinutes"], cookMinutes=r["cookMinutes"],
@@ -146,7 +162,10 @@ data = dict(
     mealTypes=MEALS, profiles=[dict(id=a, label=b, rule=c) for a, b, c in PROFILES],
     ingredients=ingredients, recipes=out_recipes)
 with open(OUT, 'w') as fh:
-    json.dump(data, fh, ensure_ascii=False, indent=2)
+    if EXTRA:
+        json.dump(out_recipes, fh, ensure_ascii=False, separators=(",", ":"))
+    else:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
 print('wrote', os.path.normpath(OUT))
 print("problems:", problems)
 for r in out_recipes:

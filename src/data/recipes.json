@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-06",
-  "updated": "2026-12-06T20:31:02Z",
-  "version": "6674b8360857",
+  "generated": "2026-12-20",
+  "updated": "2026-12-20T04:00:08Z",
+  "version": "9cc8b73efc8c",
   "nutritionSource": {
     "name": "USDA National Nutrient Database for Standard Reference, Release 28 (SR28)",
     "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
@@ -74,7 +74,9 @@
         "fiber": 12.5
       },
       "unitGrams": {
-        "cup": 143
+        "cup": 143,
+        "tbsp": 8.94,
+        "tsp": 2.98
       },
       "flags": [
         "tree_nut"
@@ -96,7 +98,8 @@
       },
       "unitGrams": {
         "cup": 125,
-        "tbsp": 7.8
+        "tbsp": 7.8,
+        "tsp": 2.6
       },
       "flags": [
         "gluten"
@@ -195,7 +198,9 @@
         "fiber": 2.9
       },
       "unitGrams": {
-        "cup": 128
+        "cup": 128,
+        "tbsp": 8.0,
+        "tsp": 2.67
       },
       "flags": [],
       "note": ""
@@ -258,7 +263,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tbsp": 13
+        "tbsp": 13,
+        "tsp": 4.33
       },
       "flags": [
         "meat",
@@ -280,7 +286,8 @@
         "fiber": 0.2
       },
       "unitGrams": {
-        "tsp": 4.6
+        "tsp": 4.6,
+        "tbsp": 13.8
       },
       "flags": [],
       "note": ""
@@ -299,7 +306,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tsp": 4.6
+        "tsp": 4.6,
+        "tbsp": 13.8
       },
       "flags": [],
       "note": ""
@@ -318,7 +326,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tbsp": 16
+        "tbsp": 16,
+        "tsp": 5.33,
+        "ml": 1.067
       },
       "flags": [],
       "note": ""
@@ -337,7 +347,9 @@
         "fiber": 1.4
       },
       "unitGrams": {
-        "cup": 131
+        "cup": 131,
+        "tbsp": 8.19,
+        "tsp": 2.73
       },
       "flags": [],
       "note": ""
@@ -357,7 +369,9 @@
       },
       "unitGrams": {
         "each": 118,
-        "cup": 150
+        "cup": 150,
+        "tbsp": 9.38,
+        "tsp": 3.13
       },
       "flags": [],
       "note": ""
@@ -376,7 +390,9 @@
         "fiber": 15.6
       },
       "unitGrams": {
-        "cup": 200
+        "cup": 200,
+        "tbsp": 12.5,
+        "tsp": 4.17
       },
       "flags": [
         "gluten"
@@ -397,7 +413,9 @@
         "fiber": 1.6
       },
       "unitGrams": {
-        "cup": 21
+        "cup": 21,
+        "tbsp": 1.31,
+        "tsp": 0.44
       },
       "flags": [],
       "note": ""
@@ -416,7 +434,8 @@
         "fiber": 37.7
       },
       "unitGrams": {
-        "tsp": 0.7
+        "tsp": 0.7,
+        "tbsp": 2.1
       },
       "flags": [],
       "note": ""
@@ -455,7 +474,9 @@
       },
       "unitGrams": {
         "cup": 292,
-        "tbsp": 16
+        "tbsp": 16,
+        "tsp": 5.33,
+        "ml": 1.217
       },
       "flags": [],
       "note": ""
@@ -474,7 +495,9 @@
         "fiber": 1.8
       },
       "unitGrams": {
-        "cup": 104
+        "cup": 104,
+        "tbsp": 6.5,
+        "tsp": 2.17
       },
       "flags": [],
       "note": ""
@@ -550,7 +573,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 240
+        "cup": 240,
+        "tbsp": 15.0,
+        "tsp": 5.0,
+        "ml": 1.0
       },
       "flags": [
         "meat"
@@ -572,7 +598,9 @@
       },
       "unitGrams": {
         "can": 255,
-        "cup": 172
+        "cup": 172,
+        "tbsp": 10.75,
+        "tsp": 3.58
       },
       "flags": [],
       "note": "USDA cooked black beans used for drained canned beans."
@@ -611,7 +639,9 @@
         "fiber": 2.4
       },
       "unitGrams": {
-        "cup": 148
+        "cup": 148,
+        "tbsp": 9.25,
+        "tsp": 3.08
       },
       "flags": [],
       "note": ""
@@ -650,7 +680,9 @@
         "fiber": 4.5
       },
       "unitGrams": {
-        "cup": 108
+        "cup": 108,
+        "tbsp": 6.75,
+        "tsp": 2.25
       },
       "flags": [
         "gluten"
@@ -671,7 +703,9 @@
         "fiber": 2.6
       },
       "unitGrams": {
-        "cup": 91
+        "cup": 91,
+        "tbsp": 5.69,
+        "tsp": 1.9
       },
       "flags": [],
       "note": ""
@@ -690,7 +724,9 @@
         "fiber": 3.6
       },
       "unitGrams": {
-        "cup": 185
+        "cup": 185,
+        "tbsp": 11.56,
+        "tsp": 3.85
       },
       "flags": [],
       "note": ""
@@ -709,7 +745,9 @@
         "fiber": 1.6
       },
       "unitGrams": {
-        "cup": 202
+        "cup": 202,
+        "tbsp": 12.62,
+        "tsp": 4.21
       },
       "flags": [],
       "note": ""
@@ -729,7 +767,8 @@
       },
       "unitGrams": {
         "tbsp": 13.8,
-        "cup": 220
+        "cup": 220,
+        "tsp": 4.6
       },
       "flags": [],
       "note": ""
@@ -749,7 +788,9 @@
       },
       "unitGrams": {
         "tbsp": 14.2,
-        "cup": 227
+        "cup": 227,
+        "tsp": 4.73,
+        "ml": 0.946
       },
       "flags": [
         "dairy"
@@ -790,7 +831,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 245
+        "cup": 245,
+        "tbsp": 15.31,
+        "tsp": 5.1,
+        "ml": 1.021
       },
       "flags": [
         "dairy"
@@ -812,7 +856,9 @@
       },
       "unitGrams": {
         "cup": 70,
-        "head": 908
+        "head": 908,
+        "tbsp": 4.38,
+        "tsp": 1.46
       },
       "flags": [],
       "note": ""
@@ -831,7 +877,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tbsp": 20
+        "tbsp": 20,
+        "tsp": 6.67,
+        "ml": 1.333
       },
       "flags": [],
       "note": "USDA maple syrup used as a stand-in."
@@ -852,7 +900,8 @@
       "unitGrams": {
         "tbsp": 14,
         "tsp": 4.7,
-        "cup": 218
+        "cup": 218,
+        "ml": 0.908
       },
       "flags": [],
       "note": ""
@@ -892,7 +941,9 @@
       },
       "unitGrams": {
         "each": 61,
-        "cup": 128
+        "cup": 128,
+        "tbsp": 8.0,
+        "tsp": 2.67
       },
       "flags": [],
       "note": ""
@@ -912,7 +963,9 @@
       },
       "unitGrams": {
         "cup": 107,
-        "head": 588
+        "head": 588,
+        "tbsp": 6.69,
+        "tsp": 2.23
       },
       "flags": [],
       "note": ""
@@ -948,7 +1001,8 @@
         "fiber": 27.2
       },
       "unitGrams": {
-        "tsp": 1.8
+        "tsp": 1.8,
+        "tbsp": 5.4
       },
       "flags": [],
       "note": ""
@@ -968,7 +1022,9 @@
       },
       "unitGrams": {
         "rib": 40,
-        "cup": 101
+        "cup": 101,
+        "tbsp": 6.31,
+        "tsp": 2.1
       },
       "flags": [],
       "note": ""
@@ -988,7 +1044,10 @@
       },
       "unitGrams": {
         "cup": 113,
-        "slice": 21
+        "slice": 21,
+        "tbsp": 7.06,
+        "tsp": 2.35,
+        "ml": 0.471
       },
       "flags": [
         "dairy"
@@ -1029,7 +1088,10 @@
       },
       "unitGrams": {
         "cup": 149,
-        "pint": 300
+        "pint": 300,
+        "each": 17,
+        "tbsp": 9.31,
+        "tsp": 3.1
       },
       "flags": [],
       "note": ""
@@ -1048,7 +1110,8 @@
         "fiber": 34.4
       },
       "unitGrams": {
-        "tbsp": 12
+        "tbsp": 12,
+        "tsp": 4.0
       },
       "flags": [],
       "note": ""
@@ -1087,7 +1150,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 240
+        "cup": 240,
+        "tbsp": 15.0,
+        "tsp": 5.0,
+        "ml": 1.0
       },
       "flags": [
         "meat",
@@ -1130,7 +1196,9 @@
       },
       "unitGrams": {
         "can": 254,
-        "cup": 152
+        "cup": 152,
+        "tbsp": 9.5,
+        "tsp": 3.17
       },
       "flags": [],
       "note": ""
@@ -1170,7 +1238,9 @@
       },
       "unitGrams": {
         "cup": 273,
-        "tbsp": 17
+        "tbsp": 17,
+        "tsp": 5.67,
+        "ml": 1.137
       },
       "flags": [],
       "note": ""
@@ -1190,7 +1260,8 @@
       },
       "unitGrams": {
         "each": 15,
-        "tbsp": 15
+        "tbsp": 15,
+        "tsp": 5.0
       },
       "flags": [],
       "note": "USDA canned red chili peppers used as a stand-in."
@@ -1209,7 +1280,8 @@
         "fiber": 2.5
       },
       "unitGrams": {
-        "tbsp": 3
+        "tbsp": 3,
+        "tsp": 1.0
       },
       "flags": [],
       "note": ""
@@ -1229,7 +1301,8 @@
       },
       "unitGrams": {
         "cup": 168,
-        "tbsp": 10.5
+        "tbsp": 10.5,
+        "tsp": 3.5
       },
       "flags": [
         "dairy"
@@ -1270,7 +1343,9 @@
       },
       "unitGrams": {
         "tbsp": 14.9,
-        "cup": 239
+        "cup": 239,
+        "tsp": 4.97,
+        "ml": 0.996
       },
       "flags": [],
       "note": ""
@@ -1290,7 +1365,8 @@
       },
       "unitGrams": {
         "cup": 16,
-        "tbsp": 1
+        "tbsp": 1,
+        "tsp": 0.33
       },
       "flags": [],
       "note": ""
@@ -1309,7 +1385,8 @@
         "fiber": 53.1
       },
       "unitGrams": {
-        "tsp": 2.6
+        "tsp": 2.6,
+        "tbsp": 7.8
       },
       "flags": [],
       "note": ""
@@ -1328,7 +1405,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 248
+        "cup": 248,
+        "tbsp": 15.5,
+        "tsp": 5.17
       },
       "flags": [],
       "note": ""
@@ -1369,7 +1448,10 @@
       },
       "unitGrams": {
         "can": 400,
-        "cup": 226
+        "cup": 226,
+        "tbsp": 14.12,
+        "tsp": 4.71,
+        "ml": 0.942
       },
       "flags": [],
       "note": ""
@@ -1389,7 +1471,8 @@
       },
       "unitGrams": {
         "tbsp": 13.6,
-        "tsp": 4.5
+        "tsp": 4.5,
+        "ml": 0.907
       },
       "flags": [],
       "note": ""
@@ -1427,7 +1510,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 113
+        "cup": 113,
+        "tbsp": 7.06,
+        "tsp": 2.35,
+        "ml": 0.471
       },
       "flags": [
         "dairy"
@@ -1449,7 +1535,9 @@
       },
       "unitGrams": {
         "cup": 70,
-        "bag": 397
+        "bag": 397,
+        "tbsp": 4.38,
+        "tsp": 1.46
       },
       "flags": [],
       "note": ""
@@ -1468,7 +1556,9 @@
         "fiber": 2.1
       },
       "unitGrams": {
-        "cup": 136
+        "cup": 136,
+        "tbsp": 8.5,
+        "tsp": 2.83
       },
       "flags": [],
       "note": ""
@@ -1506,7 +1596,9 @@
         "fiber": 3.9
       },
       "unitGrams": {
-        "cup": 157
+        "cup": 157,
+        "tbsp": 9.81,
+        "tsp": 3.27
       },
       "flags": [],
       "note": ""
@@ -1545,7 +1637,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 226
+        "cup": 226,
+        "tbsp": 14.12,
+        "tsp": 4.71,
+        "ml": 0.942
       },
       "flags": [
         "dairy"
@@ -1586,7 +1681,9 @@
       },
       "unitGrams": {
         "tbsp": 14.5,
-        "pkg": 227
+        "pkg": 227,
+        "tsp": 4.83,
+        "ml": 0.967
       },
       "flags": [
         "dairy"
@@ -1629,7 +1726,9 @@
         "fiber": 0.6
       },
       "unitGrams": {
-        "cup": 72
+        "cup": 72,
+        "tbsp": 4.5,
+        "tsp": 1.5
       },
       "flags": [],
       "note": ""
@@ -1648,7 +1747,8 @@
         "fiber": 34.9
       },
       "unitGrams": {
-        "tbsp": 6.8
+        "tbsp": 6.8,
+        "tsp": 2.27
       },
       "flags": [],
       "note": "USDA paprika used as a stand-in."
@@ -1668,7 +1768,9 @@
       },
       "unitGrams": {
         "can": 794,
-        "cup": 242
+        "cup": 242,
+        "tbsp": 15.12,
+        "tsp": 5.04
       },
       "flags": [],
       "note": ""
@@ -1688,7 +1790,9 @@
       },
       "unitGrams": {
         "each": 301,
-        "cup": 104
+        "cup": 104,
+        "tbsp": 6.5,
+        "tsp": 2.17
       },
       "flags": [],
       "note": ""
@@ -1770,7 +1874,9 @@
       },
       "unitGrams": {
         "can": 411,
-        "cup": 240
+        "cup": 240,
+        "tbsp": 15.0,
+        "tsp": 5.0
       },
       "flags": [],
       "note": ""
@@ -1790,7 +1896,8 @@
       },
       "unitGrams": {
         "cup": 9,
-        "tbsp": 0.6
+        "tbsp": 0.6,
+        "tsp": 0.2
       },
       "flags": [],
       "note": ""
@@ -1826,7 +1933,8 @@
         "fiber": 12.2
       },
       "unitGrams": {
-        "tsp": 2
+        "tsp": 2,
+        "tbsp": 6
       },
       "flags": [],
       "note": ""
@@ -1845,7 +1953,9 @@
         "fiber": 4.8
       },
       "unitGrams": {
-        "cup": 118
+        "cup": 118,
+        "tbsp": 7.38,
+        "tsp": 2.46
       },
       "flags": [
         "soy"
@@ -1887,7 +1997,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 150
+        "cup": 150,
+        "tbsp": 9.38,
+        "tsp": 3.13,
+        "ml": 0.625
       },
       "flags": [
         "dairy"
@@ -1909,7 +2022,8 @@
       },
       "unitGrams": {
         "tsp": 6,
-        "tbsp": 18
+        "tbsp": 18,
+        "ml": 1.2
       },
       "flags": [
         "fish"
@@ -1930,7 +2044,8 @@
         "fiber": 53.1
       },
       "unitGrams": {
-        "tsp": 2.6
+        "tsp": 2.6,
+        "tbsp": 7.8
       },
       "flags": [],
       "note": "No USDA entry; ground cinnamon used as a stand-in (a teaspoon is under 10 kcal either way)."
@@ -1968,7 +2083,8 @@
         "fiber": 27.3
       },
       "unitGrams": {
-        "tbsp": 7
+        "tbsp": 7,
+        "tsp": 2.33
       },
       "flags": [],
       "note": ""
@@ -2009,7 +2125,9 @@
         "fiber": 4.5
       },
       "unitGrams": {
-        "cup": 134
+        "cup": 134,
+        "tbsp": 8.38,
+        "tsp": 2.79
       },
       "flags": [],
       "note": ""
@@ -2089,7 +2207,8 @@
         "fiber": 14.1
       },
       "unitGrams": {
-        "tsp": 1.8
+        "tsp": 1.8,
+        "tbsp": 5.4
       },
       "flags": [],
       "note": ""
@@ -2108,7 +2227,9 @@
         "fiber": 8.9
       },
       "unitGrams": {
-        "cup": 122
+        "cup": 122,
+        "tbsp": 7.62,
+        "tsp": 2.54
       },
       "flags": [
         "gluten"
@@ -2129,7 +2250,10 @@
         "fiber": 0.2
       },
       "unitGrams": {
-        "cup": 253
+        "cup": 253,
+        "tbsp": 15.81,
+        "tsp": 5.27,
+        "ml": 1.054
       },
       "flags": [],
       "note": ""
@@ -2149,7 +2273,10 @@
       },
       "unitGrams": {
         "cup": 227,
-        "container": 170
+        "container": 170,
+        "tbsp": 14.19,
+        "tsp": 4.73,
+        "ml": 0.946
       },
       "flags": [
         "dairy"
@@ -2170,7 +2297,9 @@
         "fiber": 2.7
       },
       "unitGrams": {
-        "cup": 100
+        "cup": 100,
+        "tbsp": 6.25,
+        "tsp": 2.08
       },
       "flags": [],
       "note": ""
@@ -2209,7 +2338,9 @@
       },
       "unitGrams": {
         "each": 119,
-        "cup": 149
+        "cup": 149,
+        "tbsp": 9.31,
+        "tsp": 3.1
       },
       "flags": [],
       "note": ""
@@ -2249,7 +2380,9 @@
       },
       "unitGrams": {
         "cup": 242,
-        "tbsp": 15
+        "tbsp": 15,
+        "tsp": 5.0,
+        "ml": 1.008
       },
       "flags": [
         "dairy"
@@ -2270,7 +2403,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 140
+        "cup": 140,
+        "tbsp": 8.75,
+        "tsp": 2.92
       },
       "flags": [
         "meat",
@@ -2293,7 +2428,9 @@
       },
       "unitGrams": {
         "cup": 238,
-        "tbsp": 15
+        "tbsp": 15,
+        "tsp": 5.0,
+        "ml": 0.992
       },
       "flags": [
         "dairy"
@@ -2314,7 +2451,9 @@
         "fiber": 2.8
       },
       "unitGrams": {
-        "tbsp": 16
+        "tbsp": 16,
+        "tsp": 5.33,
+        "ml": 1.067
       },
       "flags": [
         "gluten",
@@ -2338,7 +2477,8 @@
       "unitGrams": {
         "tbsp": 21,
         "tsp": 7,
-        "cup": 339
+        "cup": 339,
+        "ml": 1.413
       },
       "flags": [
         "honey"
@@ -2360,7 +2500,9 @@
       },
       "unitGrams": {
         "tbsp": 15,
-        "cup": 246
+        "cup": 246,
+        "tsp": 5.0,
+        "ml": 1.025
       },
       "flags": [
         "sesame"
@@ -2381,7 +2523,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 113
+        "cup": 113,
+        "tbsp": 7.06,
+        "tsp": 2.35,
+        "ml": 0.471
       },
       "flags": [
         "dairy"
@@ -2422,7 +2567,8 @@
         "fiber": 42.5
       },
       "unitGrams": {
-        "tsp": 1
+        "tsp": 1,
+        "tbsp": 3
       },
       "flags": [],
       "note": "USDA dried oregano used as a stand-in."
@@ -2459,7 +2605,9 @@
       },
       "unitGrams": {
         "cup": 272,
-        "tbsp": 17
+        "tbsp": 17,
+        "tsp": 5.67,
+        "ml": 1.133
       },
       "flags": [],
       "note": ""
@@ -2540,7 +2688,8 @@
       "unitGrams": {
         "each": 48,
         "tbsp": 15.25,
-        "tsp": 5.1
+        "tsp": 5.1,
+        "ml": 1.017
       },
       "flags": [],
       "note": ""
@@ -2559,7 +2708,8 @@
         "fiber": 25.3
       },
       "unitGrams": {
-        "tsp": 2.3
+        "tsp": 2.3,
+        "tbsp": 6.9
       },
       "flags": [],
       "note": "USDA black pepper used as a stand-in."
@@ -2578,7 +2728,9 @@
         "fiber": 10.7
       },
       "unitGrams": {
-        "cup": 192
+        "cup": 192,
+        "tbsp": 12.0,
+        "tsp": 4.0
       },
       "flags": [],
       "note": ""
@@ -2598,7 +2750,9 @@
       },
       "unitGrams": {
         "each": 44,
-        "tbsp": 15.4
+        "tbsp": 15.4,
+        "tsp": 5.13,
+        "ml": 1.027
       },
       "flags": [],
       "note": ""
@@ -2639,7 +2793,9 @@
       },
       "unitGrams": {
         "tbsp": 20,
-        "cup": 315
+        "cup": 315,
+        "tsp": 6.67,
+        "ml": 1.312
       },
       "flags": [],
       "note": ""
@@ -2659,7 +2815,9 @@
       },
       "unitGrams": {
         "cup": 264,
-        "jar": 680
+        "jar": 680,
+        "tbsp": 16.5,
+        "tsp": 5.5
       },
       "flags": [],
       "note": ""
@@ -2679,7 +2837,9 @@
       },
       "unitGrams": {
         "tbsp": 13.8,
-        "cup": 220
+        "cup": 220,
+        "tsp": 4.6,
+        "ml": 0.917
       },
       "flags": [
         "egg"
@@ -2701,7 +2861,9 @@
       },
       "unitGrams": {
         "cup": 244,
-        "tbsp": 15.25
+        "tbsp": 15.25,
+        "tsp": 5.08,
+        "ml": 1.017
       },
       "flags": [
         "dairy"
@@ -2741,7 +2903,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tsp": 4
+        "tsp": 4,
+        "tbsp": 12
       },
       "flags": [],
       "note": "MSG has essentially no calories."
@@ -2760,7 +2923,9 @@
         "fiber": 1.0
       },
       "unitGrams": {
-        "cup": 70
+        "cup": 70,
+        "tbsp": 4.38,
+        "tsp": 1.46
       },
       "flags": [],
       "note": ""
@@ -2780,7 +2945,8 @@
       },
       "unitGrams": {
         "tsp": 5,
-        "tbsp": 15
+        "tbsp": 15,
+        "ml": 1.0
       },
       "flags": [],
       "note": ""
@@ -2799,7 +2965,8 @@
         "fiber": 12.2
       },
       "unitGrams": {
-        "tsp": 3.3
+        "tsp": 3.3,
+        "tbsp": 9.9
       },
       "flags": [],
       "note": "USDA ground mustard seed used."
@@ -2818,7 +2985,9 @@
         "fiber": 10.6
       },
       "unitGrams": {
-        "cup": 80
+        "cup": 80,
+        "tbsp": 5.0,
+        "tsp": 1.67
       },
       "flags": [
         "oats"
@@ -2839,7 +3008,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 113
+        "cup": 113,
+        "tbsp": 7.06,
+        "tsp": 2.35,
+        "ml": 0.471
       },
       "flags": [
         "dairy"
@@ -2860,7 +3032,8 @@
         "fiber": 34.9
       },
       "unitGrams": {
-        "tsp": 2.3
+        "tsp": 2.3,
+        "tbsp": 6.9
       },
       "flags": [],
       "note": "USDA paprika used as a stand-in (a pinch is a few calories either way)."
@@ -2881,7 +3054,8 @@
       "unitGrams": {
         "tbsp": 13.5,
         "tsp": 4.5,
-        "cup": 216
+        "cup": 216,
+        "ml": 0.9
       },
       "flags": [],
       "note": ""
@@ -2901,7 +3075,9 @@
       },
       "unitGrams": {
         "each": 4.4,
-        "cup": 134
+        "cup": 134,
+        "tbsp": 8.38,
+        "tsp": 2.79
       },
       "flags": [],
       "note": ""
@@ -2922,7 +3098,9 @@
       "unitGrams": {
         "each": 110,
         "large": 150,
-        "cup": 160
+        "cup": 160,
+        "tbsp": 10.0,
+        "tsp": 3.33
       },
       "flags": [],
       "note": ""
@@ -3003,7 +3181,9 @@
       },
       "unitGrams": {
         "tbsp": 5,
-        "cup": 100
+        "cup": 100,
+        "tsp": 1.67,
+        "ml": 0.417
       },
       "flags": [
         "dairy"
@@ -3025,7 +3205,8 @@
       },
       "unitGrams": {
         "cup": 60,
-        "tbsp": 3.8
+        "tbsp": 3.8,
+        "tsp": 1.27
       },
       "flags": [],
       "note": ""
@@ -3044,7 +3225,9 @@
         "fiber": 3.2
       },
       "unitGrams": {
-        "cup": 105
+        "cup": 105,
+        "tbsp": 6.56,
+        "tsp": 2.19
       },
       "flags": [
         "gluten"
@@ -3066,7 +3249,9 @@
       },
       "unitGrams": {
         "tbsp": 16,
-        "cup": 258
+        "cup": 258,
+        "tsp": 5.33,
+        "ml": 1.075
       },
       "flags": [
         "peanut"
@@ -3088,7 +3273,8 @@
       },
       "unitGrams": {
         "cup": 146,
-        "tbsp": 9
+        "tbsp": 9,
+        "tsp": 3.0
       },
       "flags": [
         "peanut"
@@ -3126,7 +3312,8 @@
         "fiber": 25.3
       },
       "unitGrams": {
-        "tsp": 4
+        "tsp": 4,
+        "tbsp": 12
       },
       "flags": [],
       "note": ""
@@ -3187,7 +3374,10 @@
         "fiber": 1.3
       },
       "unitGrams": {
-        "cup": 181
+        "cup": 181,
+        "tbsp": 11.31,
+        "tsp": 3.77,
+        "ml": 0.754
       },
       "flags": [],
       "note": ""
@@ -3289,7 +3479,9 @@
       },
       "unitGrams": {
         "each": 213,
-        "cup": 150
+        "cup": 150,
+        "tbsp": 9.38,
+        "tsp": 3.13
       },
       "flags": [],
       "note": ""
@@ -3329,7 +3521,9 @@
         "fiber": 7.0
       },
       "unitGrams": {
-        "cup": 170
+        "cup": 170,
+        "tbsp": 10.62,
+        "tsp": 3.54
       },
       "flags": [],
       "note": ""
@@ -3348,7 +3542,9 @@
         "fiber": 3.7
       },
       "unitGrams": {
-        "cup": 145
+        "cup": 145,
+        "tbsp": 9.06,
+        "tsp": 3.02
       },
       "flags": [],
       "note": ""
@@ -3409,7 +3605,9 @@
         "fiber": 2.1
       },
       "unitGrams": {
-        "cup": 70
+        "cup": 70,
+        "tbsp": 4.38,
+        "tsp": 1.46
       },
       "flags": [],
       "note": ""
@@ -3430,7 +3628,8 @@
       "unitGrams": {
         "each": 110,
         "cup": 160,
-        "tbsp": 10
+        "tbsp": 10,
+        "tsp": 3.33
       },
       "flags": [],
       "note": "USDA raw onion (no separate red onion entry)."
@@ -3451,7 +3650,9 @@
       "unitGrams": {
         "each": 119,
         "small": 74,
-        "cup": 149
+        "cup": 149,
+        "tbsp": 9.31,
+        "tsp": 3.1
       },
       "flags": [],
       "note": ""
@@ -3470,7 +3671,8 @@
         "fiber": 27.2
       },
       "unitGrams": {
-        "tsp": 1.8
+        "tsp": 1.8,
+        "tbsp": 5.4
       },
       "flags": [],
       "note": ""
@@ -3508,7 +3710,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tbsp": 15
+        "tbsp": 15,
+        "tsp": 5.0,
+        "ml": 1.0
       },
       "flags": [],
       "note": ""
@@ -3527,7 +3731,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tbsp": 14.9
+        "tbsp": 14.9,
+        "tsp": 4.97,
+        "ml": 0.993
       },
       "flags": [],
       "note": "USDA red wine vinegar used as a stand-in (both near zero calories)."
@@ -3546,7 +3752,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 248
+        "cup": 248,
+        "tbsp": 15.5,
+        "tsp": 5.17,
+        "ml": 1.033
       },
       "flags": [
         "dairy"
@@ -3568,7 +3777,9 @@
       },
       "unitGrams": {
         "cup": 47,
-        "head": 626
+        "head": 626,
+        "tbsp": 2.94,
+        "tsp": 0.98
       },
       "flags": [],
       "note": ""
@@ -3606,7 +3817,8 @@
         "fiber": 40.3
       },
       "unitGrams": {
-        "tsp": 0.7
+        "tsp": 0.7,
+        "tbsp": 2.1
       },
       "flags": [],
       "note": ""
@@ -3645,7 +3857,9 @@
       },
       "unitGrams": {
         "cup": 260,
-        "tbsp": 18
+        "tbsp": 18,
+        "tsp": 6.0,
+        "ml": 1.083
       },
       "flags": [],
       "note": ""
@@ -3684,7 +3898,9 @@
         "fiber": 2.8
       },
       "unitGrams": {
-        "cup": 85
+        "cup": 85,
+        "tbsp": 5.31,
+        "tsp": 1.77
       },
       "flags": [
         "gluten"
@@ -3705,7 +3921,9 @@
         "fiber": 2.9
       },
       "unitGrams": {
-        "cup": 142
+        "cup": 142,
+        "tbsp": 8.88,
+        "tsp": 2.96
       },
       "flags": [],
       "note": ""
@@ -3725,7 +3943,9 @@
       },
       "unitGrams": {
         "each": 15,
-        "cup": 100
+        "cup": 100,
+        "tbsp": 6.25,
+        "tsp": 2.08
       },
       "flags": [],
       "note": ""
@@ -3764,7 +3984,8 @@
       },
       "unitGrams": {
         "tsp": 4.5,
-        "tbsp": 13.6
+        "tbsp": 13.6,
+        "ml": 0.907
       },
       "flags": [
         "sesame"
@@ -3827,7 +4048,8 @@
       },
       "unitGrams": {
         "tsp": 5,
-        "tbsp": 15
+        "tbsp": 15,
+        "ml": 1.0
       },
       "flags": [
         "gluten"
@@ -3942,7 +4164,9 @@
         "fiber": 2.6
       },
       "unitGrams": {
-        "cup": 63
+        "cup": 63,
+        "tbsp": 3.94,
+        "tsp": 1.31
       },
       "flags": [],
       "note": ""
@@ -3962,7 +4186,9 @@
       },
       "unitGrams": {
         "tbsp": 12,
-        "cup": 230
+        "cup": 230,
+        "tsp": 4.0,
+        "ml": 0.958
       },
       "flags": [
         "dairy"
@@ -3984,7 +4210,8 @@
       },
       "unitGrams": {
         "tbsp": 14.2,
-        "tsp": 4.7
+        "tsp": 4.7,
+        "ml": 0.947
       },
       "flags": [
         "gluten",
@@ -4007,7 +4234,9 @@
       },
       "unitGrams": {
         "cup": 30,
-        "oz": 28.35
+        "oz": 28.35,
+        "tbsp": 1.88,
+        "tsp": 0.63
       },
       "flags": [],
       "note": ""
@@ -4027,7 +4256,8 @@
       },
       "unitGrams": {
         "tsp": 6.5,
-        "tbsp": 19.5
+        "tbsp": 19.5,
+        "ml": 1.3
       },
       "flags": [],
       "note": ""
@@ -4065,7 +4295,9 @@
         "fiber": 2.0
       },
       "unitGrams": {
-        "cup": 152
+        "cup": 152,
+        "tbsp": 9.5,
+        "tsp": 3.17
       },
       "flags": [],
       "note": ""
@@ -4124,7 +4356,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 108
+        "cup": 108,
+        "tbsp": 6.75,
+        "tsp": 2.25,
+        "ml": 0.45
       },
       "flags": [
         "dairy"
@@ -4165,7 +4400,9 @@
         "fiber": 4.7
       },
       "unitGrams": {
-        "tbsp": 15
+        "tbsp": 15,
+        "tsp": 5.0,
+        "ml": 1.0
       },
       "flags": [
         "sesame"
@@ -4186,7 +4423,8 @@
         "fiber": 37.0
       },
       "unitGrams": {
-        "tsp": 1
+        "tsp": 1,
+        "tbsp": 3
       },
       "flags": [],
       "note": ""
@@ -4227,7 +4465,9 @@
       },
       "unitGrams": {
         "each": 123,
-        "cup": 180
+        "cup": 180,
+        "tbsp": 11.25,
+        "tsp": 3.75
       },
       "flags": [],
       "note": ""
@@ -4246,7 +4486,8 @@
         "fiber": 4.1
       },
       "unitGrams": {
-        "tbsp": 16
+        "tbsp": 16,
+        "tsp": 5.33
       },
       "flags": [],
       "note": ""
@@ -4266,7 +4507,9 @@
       },
       "unitGrams": {
         "can": 794,
-        "cup": 250
+        "cup": 250,
+        "tbsp": 15.62,
+        "tsp": 5.21
       },
       "flags": [],
       "note": ""
@@ -4349,7 +4592,8 @@
         "fiber": 22.7
       },
       "unitGrams": {
-        "tsp": 3
+        "tsp": 3,
+        "tbsp": 9
       },
       "flags": [],
       "note": ""
@@ -4368,7 +4612,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tsp": 4.2
+        "tsp": 4.2,
+        "tbsp": 12.6
       },
       "flags": [],
       "note": ""
@@ -4387,7 +4632,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 240
+        "cup": 240,
+        "tbsp": 15.0,
+        "tsp": 5.0,
+        "ml": 1.0
       },
       "flags": [],
       "note": ""
@@ -4407,7 +4655,9 @@
       },
       "unitGrams": {
         "cup": 237,
-        "tbsp": 15
+        "tbsp": 15,
+        "tsp": 5.0,
+        "ml": 0.988
       },
       "flags": [],
       "note": ""
@@ -4426,7 +4676,8 @@
         "fiber": 26.2
       },
       "unitGrams": {
-        "tsp": 2.4
+        "tsp": 2.4,
+        "tbsp": 7.2
       },
       "flags": [],
       "note": ""
@@ -4445,7 +4696,9 @@
         "fiber": 1.3
       },
       "unitGrams": {
-        "cup": 185
+        "cup": 185,
+        "tbsp": 11.56,
+        "tsp": 3.85
       },
       "flags": [],
       "note": ""
@@ -4464,7 +4717,9 @@
         "fiber": 0.4
       },
       "unitGrams": {
-        "cup": 158
+        "cup": 158,
+        "tbsp": 9.88,
+        "tsp": 3.29
       },
       "flags": [],
       "note": ""
@@ -4483,7 +4738,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 238
+        "cup": 238,
+        "tbsp": 14.88,
+        "tsp": 4.96,
+        "ml": 0.992
       },
       "flags": [],
       "note": ""
@@ -4502,7 +4760,10 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 244
+        "cup": 244,
+        "tbsp": 15.25,
+        "tsp": 5.08,
+        "ml": 1.017
       },
       "flags": [
         "dairy"
@@ -4523,7 +4784,9 @@
         "fiber": 0
       },
       "unitGrams": {
-        "tbsp": 17
+        "tbsp": 17,
+        "tsp": 5.67,
+        "ml": 1.133
       },
       "flags": [
         "fish"
@@ -4565,7 +4828,9 @@
         "fiber": 10.7
       },
       "unitGrams": {
-        "cup": 120
+        "cup": 120,
+        "tbsp": 7.5,
+        "tsp": 2.5
       },
       "flags": [
         "gluten"
@@ -4626,7 +4891,9 @@
         "fiber": 3.0
       },
       "unitGrams": {
-        "tbsp": 16
+        "tbsp": 16,
+        "tsp": 5.33,
+        "ml": 1.067
       },
       "flags": [
         "fish"
@@ -4649,7 +4916,9 @@
       "unitGrams": {
         "each": 196,
         "small": 118,
-        "cup": 113
+        "cup": 113,
+        "tbsp": 7.06,
+        "tsp": 2.35
       },
       "flags": [],
       "note": ""
