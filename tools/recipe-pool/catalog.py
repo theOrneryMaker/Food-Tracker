@@ -274,6 +274,7 @@ CAT = {
  "bun": ("18350", "burger bun (light brioche)", B, {"gluten"}, {"each": 44}),
  "pita": ("18041", "pita or flatbread", B, {"gluten"}, {"each": 60}),
  "chicken_wings": ("05100", "chicken wings", M, set(), {"each": 55}),
+ "allspice": ("02001", "ground allspice", SP, set(), {"tsp": 1.9}),
  "mango_juice": ("09436", "mango juice or nectar", P, set(), {"cup": 251}),
  "self_rising_flour": ("20082", "self-rising flour", BK, {"gluten"}, {"cup": 125, "tbsp": 7.8}),
  "cornflakes": ("08020", "corn flakes cereal", G, set(), {"cup": 28}),
@@ -359,12 +360,14 @@ NOTES = {
 # Fill in tsp <-> tbsp for anything that has only one of them (1 tbsp = 3 tsp).
 for _v in CAT.values():
     _u = _v[4]
+    if "cup" in _u and "tbsp" not in _u and "tsp" not in _u:
+        _u["tbsp"] = round(_u["cup"] / 16, 2)
     if "tsp" in _u and "tbsp" not in _u:
         _u["tbsp"] = round(_u["tsp"] * 3, 2)
     elif "tbsp" in _u and "tsp" not in _u:
         _u["tsp"] = round(_u["tbsp"] / 3, 2)
     # Jalal's Cookbook gives liquids in ml: 1 cup is about 240 ml, 1 tbsp about 15 ml.
-    if "ml" not in _u and (_v[2] in (C, D, F) or _v[0] is None or "juice" in _v[1] or "broth" in _v[1] or "stock" in _v[1]):
+    if "ml" not in _u and (_v[2] in (C, D, F) or _v[0] is None or "juice" in _v[1] or "broth" in _v[1] or "milk" in _v[1] or "stock" in _v[1]):
         if "cup" in _u:
             _u["ml"] = round(_u["cup"] / 240, 3)
         elif "tbsp" in _u:
