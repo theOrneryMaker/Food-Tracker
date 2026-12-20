@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generated": "2026-12-20",
-  "updated": "2026-12-20T02:57:41Z",
-  "version": "5c01a39f4a95",
+  "updated": "2026-12-20T02:59:33Z",
+  "version": "a8657a2356ba",
   "nutritionSource": {
     "name": "USDA National Nutrient Database for Standard Reference, Release 28 (SR28)",
     "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
@@ -599,7 +599,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 240
+        "cup": 240,
+        "ml": 1.0
       },
       "flags": [
         "meat"
@@ -1190,7 +1191,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 240
+        "cup": 240,
+        "ml": 1.0
       },
       "flags": [
         "meat",
@@ -1217,6 +1219,25 @@
         "poultry"
       ],
       "note": ""
+    },
+    {
+      "id": "chicken_wings",
+      "name": "chicken wings",
+      "aisle": "Meat & Seafood",
+      "usdaNdb": "05100",
+      "usdaDescription": "CHICKEN,BROILERS OR FRYERS,WING,MEAT&SKN,RAW",
+      "per100g": {
+        "kcal": 191.0,
+        "protein": 17.52,
+        "carbs": 0,
+        "fat": 12.85,
+        "fiber": 0
+      },
+      "unitGrams": {
+        "each": 55
+      },
+      "flags": [],
+      "note": "Amounts are the edible meat and skin, about 55% of the raw bone-in weight."
     },
     {
       "id": "chickpeas",
@@ -3288,6 +3309,26 @@
       "note": ""
     },
     {
+      "id": "mango_juice",
+      "name": "mango juice or nectar",
+      "aisle": "Produce",
+      "usdaNdb": "09436",
+      "usdaDescription": "MANGO NECTAR,CND",
+      "per100g": {
+        "kcal": 51.0,
+        "protein": 0.11,
+        "carbs": 13.12,
+        "fat": 0.06,
+        "fiber": 0.3
+      },
+      "unitGrams": {
+        "cup": 251,
+        "ml": 1.046
+      },
+      "flags": [],
+      "note": ""
+    },
+    {
       "id": "maple",
       "name": "maple syrup",
       "aisle": "Condiments & Sauces",
@@ -4776,6 +4817,29 @@
       "note": "USDA frozen green peppers used as a stand-in for the onion, celery and pepper mix."
     },
     {
+      "id": "self_rising_flour",
+      "name": "self-rising flour",
+      "aisle": "Baking",
+      "usdaNdb": "20082",
+      "usdaDescription": "WHEAT FLR,WHITE,ALL-PURPOSE,SELF-RISING,ENR",
+      "per100g": {
+        "kcal": 354.0,
+        "protein": 9.89,
+        "carbs": 74.22,
+        "fat": 0.97,
+        "fiber": 2.7
+      },
+      "unitGrams": {
+        "cup": 125,
+        "tbsp": 7.8,
+        "tsp": 2.6
+      },
+      "flags": [
+        "gluten"
+      ],
+      "note": ""
+    },
+    {
       "id": "sesame_oil",
       "name": "toasted sesame oil",
       "aisle": "Pantry: Oils & Vinegars",
@@ -5577,7 +5641,8 @@
         "fiber": 0
       },
       "unitGrams": {
-        "cup": 240
+        "cup": 240,
+        "ml": 1.0
       },
       "flags": [],
       "note": ""
@@ -66077,6 +66142,5864 @@
         "Fill the wraps with lettuce, tomato, crispy chicken and sauce."
       ],
       "notes": "From Jalal's Cookbook by Jalal Sameja, page 24. The book lists 415 kcal a serving."
+    },
+    {
+      "id": "jc-lemon-garlic-kebabs",
+      "name": "Lemon Garlic Chicken Kebabs & Golden Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 25",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "gluten-free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": false,
+      "cuisine": "Middle Eastern",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "servings": 4,
+      "servingNote": "",
+      "totalWeightG": 1950,
+      "servingWeightG": 488,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 2016.0,
+          "protein": 195.0,
+          "carbs": 228.0,
+          "fat": 32.0,
+          "fiber": 14.0
+        },
+        "perServing": {
+          "kcal": 504.0,
+          "protein": 48.7,
+          "carbs": 57.0,
+          "fat": 8.0,
+          "fiber": 3.4
+        },
+        "per100g": {
+          "kcal": 103.4,
+          "protein": 10.0,
+          "carbs": 11.7,
+          "fat": 1.6,
+          "fiber": 0.7
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Keep the sauce in its own container and add it after reheating."
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 700.0,
+          "unit": "g",
+          "displayQuantity": "700",
+          "note": "cubed",
+          "grams": 700.0,
+          "optional": false,
+          "kcal": 840,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 4.0,
+          "unit": "clove",
+          "displayQuantity": "4",
+          "note": "minced",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "parsley_dried",
+          "name": "dried parsley",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 1.6,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "turmeric",
+          "name": "ground turmeric",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juiced",
+          "grams": 48.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "ff_yogurt",
+          "name": "plain fat-free yogurt",
+          "quantity": 65.0,
+          "unit": "g",
+          "displayQuantity": "65",
+          "note": "",
+          "grams": 65.0,
+          "optional": false,
+          "kcal": 36,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 9.0,
+          "optional": false,
+          "kcal": 80,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "for the skewers",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "for the skewers",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "ff_yogurt",
+          "name": "plain fat-free yogurt",
+          "quantity": 200.0,
+          "unit": "g",
+          "displayQuantity": "200",
+          "note": "",
+          "grams": 200.0,
+          "optional": false,
+          "kcal": 112,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "mint",
+          "name": "fresh mint",
+          "quantity": 6.0,
+          "unit": "g",
+          "displayQuantity": "6",
+          "note": "a good handful",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 4.0,
+          "unit": "clove",
+          "displayQuantity": "4",
+          "note": "",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.25,
+          "unit": "each",
+          "displayQuantity": "¼",
+          "note": "juiced",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "white_rice",
+          "name": "long-grain white rice (dry)",
+          "quantity": 208.0,
+          "unit": "g",
+          "displayQuantity": "208",
+          "note": "basmati",
+          "grams": 208.0,
+          "optional": false,
+          "kcal": 759,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "turmeric",
+          "name": "ground turmeric",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cumin",
+          "name": "ground cumin",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.1,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "green_pepper",
+          "name": "green bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Marinate the chicken with the garlic, spices, lemon juice and yogurt for at least 30 minutes, then thread onto 8 skewers with onion and pepper.",
+        "Blend the yogurt, mint, garlic, salt, pepper and lemon into a mint sauce.",
+        "Cook the skewers in a little oil over medium-high heat, 5 minutes a side.",
+        "In the same pan soften the onion and pepper, toast the rice with the spices 2 to 3 minutes, add 416 ml water and simmer covered 8 minutes. Divide into 4."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 25. The book lists 478 kcal a serving."
+    },
+    {
+      "id": "jc-peri-peri-chicken-spicy-rice",
+      "name": "Peri Peri Chicken & Spicy Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 26",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "gluten-free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": false,
+      "cuisine": "Portuguese-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 1440,
+      "servingWeightG": 720,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1261.0,
+          "protein": 99.0,
+          "carbs": 140.0,
+          "fat": 33.0,
+          "fiber": 13.0
+        },
+        "perServing": {
+          "kcal": 630.5,
+          "protein": 49.3,
+          "carbs": 70.1,
+          "fat": 16.5,
+          "fiber": 6.4
+        },
+        "per100g": {
+          "kcal": 87.5,
+          "protein": 6.9,
+          "carbs": 9.7,
+          "fat": 2.3,
+          "fiber": 0.9
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_thigh",
+          "name": "boneless skinless chicken thighs",
+          "quantity": 400.0,
+          "unit": "g",
+          "displayQuantity": "400",
+          "note": "",
+          "grams": 400.0,
+          "optional": false,
+          "kcal": 484,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "peri_peri_sauce",
+          "name": "peri-peri sauce (Nando's or similar)",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "marinade",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 48,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "displayQuantity": "1½",
+          "note": "smoked",
+          "grams": 3.4,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "juiced",
+          "grams": 24.0,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "light_butter",
+          "name": "light butter",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 100,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "white_rice",
+          "name": "long-grain white rice (dry)",
+          "quantity": 120.0,
+          "unit": "g",
+          "displayQuantity": "120",
+          "note": "basmati",
+          "grams": 120.0,
+          "optional": false,
+          "kcal": 438,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "diced",
+          "grams": 110.0,
+          "optional": false,
+          "kcal": 44,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "diced",
+          "grams": 119.0,
+          "optional": false,
+          "kcal": 37,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "cumin",
+          "name": "ground cumin",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.1,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "chili_powder",
+          "name": "chili powder",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.4,
+          "optional": false,
+          "kcal": 4,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "turmeric",
+          "name": "ground turmeric",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.5,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "tomato_paste",
+          "name": "tomato paste",
+          "quantity": 50.0,
+          "unit": "g",
+          "displayQuantity": "50",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 41,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "chicken_broth",
+          "name": "low-sodium chicken broth",
+          "quantity": 250.0,
+          "unit": "ml",
+          "displayQuantity": "250",
+          "note": "",
+          "grams": 250.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "cilantro",
+          "name": "fresh cilantro",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Marinate the chicken with the peri peri marinade and seasoning for 20 minutes or overnight.",
+        "Cook in the butter over medium-high heat, 4 minutes a side, and set aside.",
+        "In the same pan soften the onion and pepper, add the spices and tomato paste for 2 to 3 minutes, then the rice and stock.",
+        "Simmer covered 8 to 10 minutes and serve with the sliced chicken on top."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 26. The book lists 452 kcal a serving."
+    },
+    {
+      "id": "jc-creamy-mozzarella-pasta",
+      "name": "Creamy Mozzarella Chicken Pasta",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 27",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "Italian-American",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 4,
+      "servingNote": "",
+      "totalWeightG": 1489,
+      "servingWeightG": 372,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1969.0,
+          "protein": 190.0,
+          "carbs": 189.0,
+          "fat": 46.0,
+          "fiber": 12.0
+        },
+        "perServing": {
+          "kcal": 492.1,
+          "protein": 47.5,
+          "carbs": 47.2,
+          "fat": 11.6,
+          "fiber": 2.9
+        },
+        "per100g": {
+          "kcal": 132.2,
+          "protein": 12.8,
+          "carbs": 12.7,
+          "fat": 3.1,
+          "fiber": 0.8
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 600.0,
+          "unit": "g",
+          "displayQuantity": "600",
+          "note": "cubed",
+          "grams": 600.0,
+          "optional": false,
+          "kcal": 720,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 9.7,
+          "optional": false,
+          "kcal": 32,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "parsley_dried",
+          "name": "dried parsley",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 1.6,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "red_pepper_flakes",
+          "name": "red pepper flakes",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 1.8,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "pasta",
+          "name": "dry pasta",
+          "quantity": 198.0,
+          "unit": "g",
+          "displayQuantity": "198",
+          "note": "penne",
+          "grams": 198.0,
+          "optional": false,
+          "kcal": 735,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 4.0,
+          "unit": "clove",
+          "displayQuantity": "4",
+          "note": "chopped",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "skim_milk",
+          "name": "skim milk",
+          "quantity": 200.0,
+          "unit": "ml",
+          "displayQuantity": "200",
+          "note": "",
+          "grams": 206.0,
+          "optional": false,
+          "kcal": 70,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_cream_cheese",
+          "name": "light cream cheese",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 201,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "mozz_shredded",
+          "name": "shredded part-skim mozzarella",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 102,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "parsley",
+          "name": "fresh parsley",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Season the chicken and cook 3 to 4 minutes a side. Boil the penne, saving 100 ml of the water.",
+        "Soften the garlic and onion 2 minutes, then on low heat stir in the milk, cream cheese, pasta water and mozzarella until thick.",
+        "Fold in the pasta and chicken and divide into 4."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 27. The book lists 401 kcal a serving."
+    },
+    {
+      "id": "jc-honey-lemon-chicken",
+      "name": "Honey Lemon Chicken & Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 28",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "dairy-free"
+      ],
+      "allergens": [
+        "gluten",
+        "soy"
+      ],
+      "containsOats": false,
+      "cuisine": "Asian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 4,
+      "servingNote": "",
+      "totalWeightG": 1551,
+      "servingWeightG": 388,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1743.0,
+          "protein": 177.0,
+          "carbs": 181.0,
+          "fat": 30.0,
+          "fiber": 8.0
+        },
+        "perServing": {
+          "kcal": 435.7,
+          "protein": 44.2,
+          "carbs": 45.3,
+          "fat": 7.4,
+          "fiber": 2.0
+        },
+        "per100g": {
+          "kcal": 112.4,
+          "protein": 11.4,
+          "carbs": 11.7,
+          "fat": 1.9,
+          "fiber": 0.5
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 700.0,
+          "unit": "g",
+          "displayQuantity": "700",
+          "note": "cubed",
+          "grams": 700.0,
+          "optional": false,
+          "kcal": 840,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 20.0,
+          "unit": "ml",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 18.9,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juiced",
+          "grams": 48.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 9.0,
+          "optional": false,
+          "kcal": 80,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 12.0,
+          "unit": "g",
+          "displayQuantity": "12",
+          "note": "",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 36,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 480.0,
+          "unit": "g",
+          "displayQuantity": "480",
+          "note": "",
+          "grams": 480.0,
+          "optional": false,
+          "kcal": 624,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "sliced",
+          "grams": 110.0,
+          "optional": false,
+          "kcal": 44,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "chopped",
+          "grams": 119.0,
+          "optional": false,
+          "kcal": 37,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 15.0,
+          "unit": "ml",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 10.0,
+          "unit": "g",
+          "displayQuantity": "10",
+          "note": "",
+          "grams": 10.0,
+          "optional": false,
+          "kcal": 30,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "juiced",
+          "grams": 24.0,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "scallion",
+          "name": "green onions",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Toss the chicken with the soy sauce, paprika, garlic powder and lemon juice.",
+        "Cook in the oil 3 to 4 minutes a side, turn off the heat and drizzle with honey.",
+        "Soften the onion and pepper 4 minutes, then fry the rice with the soy sauce, honey and lemon.",
+        "Return the chicken and divide into 4 with green onion."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 28. The book lists 415 kcal a serving."
+    },
+    {
+      "id": "jc-fried-rice-burritos",
+      "name": "Chicken Fried Rice Burritos",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 29",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "dairy-free"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "soy",
+        "shellfish",
+        "sesame"
+      ],
+      "containsOats": false,
+      "cuisine": "Asian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 3,
+      "servingNote": "",
+      "totalWeightG": 914,
+      "servingWeightG": 305,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1186.0,
+          "protein": 109.0,
+          "carbs": 124.0,
+          "fat": 39.0,
+          "fiber": 39.0
+        },
+        "perServing": {
+          "kcal": 395.3,
+          "protein": 36.4,
+          "carbs": 41.2,
+          "fat": 12.8,
+          "fiber": 12.9
+        },
+        "per100g": {
+          "kcal": 129.7,
+          "protein": 11.9,
+          "carbs": 13.5,
+          "fat": 4.2,
+          "fiber": 4.2
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "cubed",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "displayQuantity": "1½",
+          "note": "",
+          "grams": 21.3,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "mixed_veg",
+          "name": "frozen mixed vegetables",
+          "quantity": 130.0,
+          "unit": "g",
+          "displayQuantity": "130",
+          "note": "",
+          "grams": 130.0,
+          "optional": false,
+          "kcal": 94,
+          "aisle": "Frozen"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 143,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 170.0,
+          "unit": "g",
+          "displayQuantity": "170",
+          "note": "",
+          "grams": 170.0,
+          "optional": false,
+          "kcal": 221,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "oyster_sauce",
+          "name": "oyster sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 18.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "sesame_oil",
+          "name": "toasted sesame oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "light_mayo",
+          "name": "light mayonnaise",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 48,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "sriracha",
+          "name": "sriracha",
+          "quantity": 10.0,
+          "unit": "g",
+          "displayQuantity": "10",
+          "note": "",
+          "grams": 10.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "a squeeze",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "low_carb_tortilla",
+          "name": "small low-carb tortillas",
+          "quantity": 3.0,
+          "unit": "each",
+          "displayQuantity": "3",
+          "note": "",
+          "grams": 84.0,
+          "optional": false,
+          "kcal": 168,
+          "aisle": "Bakery & Bread"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "pickled",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "scallion",
+          "name": "green onions",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Season the chicken and cook 3 to 4 minutes a side.",
+        "Cook the veg 1 to 2 minutes, scramble in the eggs, then add the rice, sauces and chicken.",
+        "Mix the mayo, sriracha and lemon.",
+        "Fill the tortillas with the fried rice, pickled onion, sauce and green onion and roll up tightly."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 29. The book lists 470 kcal a serving."
+    },
+    {
+      "id": "jc-peri-peri-burgers",
+      "name": "Peri Peri Chicken Burgers",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 30",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "quick"
+      ],
+      "allergens": [
+        "dairy",
+        "egg",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "Portuguese-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 886,
+      "servingWeightG": 443,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1124.0,
+          "protein": 102.0,
+          "carbs": 74.0,
+          "fat": 45.0,
+          "fiber": 8.0
+        },
+        "perServing": {
+          "kcal": 561.8,
+          "protein": 51.0,
+          "carbs": 37.2,
+          "fat": 22.7,
+          "fiber": 4.0
+        },
+        "per100g": {
+          "kcal": 126.9,
+          "protein": 11.5,
+          "carbs": 8.4,
+          "fat": 5.1,
+          "fiber": 0.9
+        }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_thigh",
+          "name": "boneless skinless chicken thighs",
+          "quantity": 400.0,
+          "unit": "g",
+          "displayQuantity": "400",
+          "note": "",
+          "grams": 400.0,
+          "optional": false,
+          "kcal": 484,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "smoked",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cumin",
+          "name": "ground cumin",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.1,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "peri_peri_sauce",
+          "name": "peri-peri sauce (Nando's or similar)",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "marinade",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 48,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "juiced",
+          "grams": 24.0,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "light_butter",
+          "name": "light butter",
+          "quantity": 10.0,
+          "unit": "g",
+          "displayQuantity": "10",
+          "note": "",
+          "grams": 10.0,
+          "optional": false,
+          "kcal": 50,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_mayo",
+          "name": "light mayonnaise",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 95,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "sriracha",
+          "name": "sriracha",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 14,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "bun",
+          "name": "burger bun (light brioche)",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 88.0,
+          "optional": false,
+          "kcal": 246,
+          "aisle": "Bakery & Bread"
+        },
+        {
+          "ingredientId": "romaine",
+          "name": "romaine lettuce",
+          "quantity": 2.0,
+          "unit": "cup",
+          "displayQuantity": "2",
+          "note": "leaves",
+          "grams": 94.0,
+          "optional": false,
+          "kcal": 16,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "tomato",
+          "name": "tomatoes",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "sliced",
+          "grams": 61.5,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "light_cheddar",
+          "name": "reduced-fat cheddar",
+          "quantity": 35.0,
+          "unit": "g",
+          "displayQuantity": "35",
+          "note": "2 slices",
+          "grams": 35.0,
+          "optional": false,
+          "kcal": 108,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "pickled",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Season the chicken with the spices, peri peri marinade and lemon juice.",
+        "Cook in the butter 5 to 7 minutes a side until crusted.",
+        "Mix the mayo and sriracha with a pinch of each spice.",
+        "Build each toasted bun with sauce, lettuce, tomato, chicken, cheese, more chicken and pickled onion."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 30. The book lists 441 kcal a serving."
+    },
+    {
+      "id": "jc-cheesy-chicken-pizza-dilla",
+      "name": "Cheesy Chicken Pizza-Dilla",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 31",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "Italian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 1,
+      "servingNote": "",
+      "totalWeightG": 443,
+      "servingWeightG": 443,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 715.0,
+          "protein": 61.0,
+          "carbs": 63.0,
+          "fat": 24.0,
+          "fiber": 7.0
+        },
+        "perServing": {
+          "kcal": 715.2,
+          "protein": 61.0,
+          "carbs": 62.6,
+          "fat": 23.9,
+          "fiber": 6.9
+        },
+        "per100g": {
+          "kcal": 161.3,
+          "protein": 13.8,
+          "carbs": 14.1,
+          "fat": 5.4,
+          "fiber": 1.5
+        }
+      },
+      "storage": {
+        "fridgeDays": 2,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 180.0,
+          "unit": "g",
+          "displayQuantity": "180",
+          "note": "butterflied",
+          "grams": 180.0,
+          "optional": false,
+          "kcal": 216,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.1,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.1,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "oregano",
+          "name": "dried oregano",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 0.5,
+          "optional": false,
+          "kcal": 1,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.6,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "flour_tortilla",
+          "name": "flour tortillas",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "low-calorie",
+          "grams": 98.0,
+          "optional": false,
+          "kcal": 300,
+          "aisle": "Bakery & Bread"
+        },
+        {
+          "ingredientId": "tomato_paste",
+          "name": "tomato paste",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 32.0,
+          "optional": false,
+          "kcal": 26,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "finely chopped",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "tomato",
+          "name": "tomatoes",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 61.5,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "mozz_shredded",
+          "name": "shredded part-skim mozzarella",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 102,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "parsley",
+          "name": "fresh parsley",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Season the chicken, cook 4 minutes a side and shred.",
+        "In the pan, top a tortilla with tomato paste, chicken, onion, tomato and cheese, then the second tortilla.",
+        "Bake at 350°F for 5 to 8 minutes until the cheese melts."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 31. The book lists 594 kcal a serving."
+    },
+    {
+      "id": "jc-sweet-sour-chicken-fried-rice",
+      "name": "Sweet n Sour Chicken Fried Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 32",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "dairy-free"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "soy",
+        "shellfish",
+        "sesame"
+      ],
+      "containsOats": false,
+      "cuisine": "Chinese-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "servings": 4,
+      "servingNote": "",
+      "totalWeightG": 1811,
+      "servingWeightG": 453,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 2129.0,
+          "protein": 174.0,
+          "carbs": 249.0,
+          "fat": 45.0,
+          "fiber": 13.0
+        },
+        "perServing": {
+          "kcal": 532.2,
+          "protein": 43.5,
+          "carbs": 62.3,
+          "fat": 11.2,
+          "fiber": 3.4
+        },
+        "per100g": {
+          "kcal": 117.5,
+          "protein": 9.6,
+          "carbs": 13.8,
+          "fat": 2.5,
+          "fiber": 0.7
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 600.0,
+          "unit": "g",
+          "displayQuantity": "600",
+          "note": "cubed",
+          "grams": 600.0,
+          "optional": false,
+          "kcal": 720,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cornstarch",
+          "name": "cornstarch",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 114,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "baking_powder",
+          "name": "baking powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.6,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "mixed_veg",
+          "name": "frozen mixed vegetables",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Frozen"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 2.5,
+          "unit": "each",
+          "displayQuantity": "2½",
+          "note": "",
+          "grams": 125.0,
+          "optional": false,
+          "kcal": 179,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 440.0,
+          "unit": "g",
+          "displayQuantity": "440",
+          "note": "",
+          "grams": 440.0,
+          "optional": false,
+          "kcal": 572,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 15.0,
+          "unit": "ml",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "oyster_sauce",
+          "name": "oyster sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 18.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "sesame_oil",
+          "name": "toasted sesame oil",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 13.6,
+          "optional": false,
+          "kcal": 120,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "displayQuantity": "1½",
+          "note": "",
+          "grams": 4.2,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "ginger",
+          "name": "fresh ginger",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "displayQuantity": "1½",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "pineapple_juice",
+          "name": "pineapple juice",
+          "quantity": 170.0,
+          "unit": "ml",
+          "displayQuantity": "170",
+          "note": "",
+          "grams": 176.8,
+          "optional": false,
+          "kcal": 94,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 20.0,
+          "unit": "ml",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 18.9,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 46,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "ketchup",
+          "name": "ketchup",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 30,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "cornstarch",
+          "name": "cornstarch",
+          "quantity": 5.0,
+          "unit": "g",
+          "displayQuantity": "5",
+          "note": "",
+          "grams": 5.0,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chunks",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chunks",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "pineapple",
+          "name": "pineapple chunks (canned in juice, drained)",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 48,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "sesame_seeds",
+          "name": "sesame seeds",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        }
+      ],
+      "steps": [
+        "Coat the chicken in the seasoning, cornstarch and baking powder.",
+        "Cook the veg, scramble in the eggs, then fry the rice with the soy, oyster sauce and sesame oil. Set aside.",
+        "Cook the chicken 4 to 5 minutes a side until crisp.",
+        "Soften the garlic and ginger, add the pineapple juice, soy, honey, ketchup and cornstarch slurry and thicken, then toss in the chicken, onion, pepper and pineapple. Divide into 4."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 32. The book lists 457 kcal a serving."
+    },
+    {
+      "id": "jc-mac-cheese-burritos",
+      "name": "High Protein Mac & Cheese Burritos",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 33",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 4,
+      "servingNote": "",
+      "totalWeightG": 1199,
+      "servingWeightG": 300,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1944.0,
+          "protein": 164.0,
+          "carbs": 184.0,
+          "fat": 75.0,
+          "fiber": 47.0
+        },
+        "perServing": {
+          "kcal": 486.0,
+          "protein": 41.1,
+          "carbs": 46.0,
+          "fat": 18.8,
+          "fiber": 11.7
+        },
+        "per100g": {
+          "kcal": 162.1,
+          "protein": 13.7,
+          "carbs": 15.4,
+          "fat": 6.3,
+          "fiber": 3.9
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 400.0,
+          "unit": "g",
+          "displayQuantity": "400",
+          "note": "thin fillets",
+          "grams": 400.0,
+          "optional": false,
+          "kcal": 480,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.1,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "light_cream_cheese",
+          "name": "light cream cheese",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 603,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_cheddar",
+          "name": "reduced-fat cheddar",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 124,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "milk_1pct",
+          "name": "milk, 1% or skim",
+          "quantity": 55.0,
+          "unit": "ml",
+          "displayQuantity": "55",
+          "note": "",
+          "grams": 56.6,
+          "optional": false,
+          "kcal": 24,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "pasta",
+          "name": "dry pasta",
+          "quantity": 120.0,
+          "unit": "g",
+          "displayQuantity": "120",
+          "note": "macaroni",
+          "grams": 120.0,
+          "optional": false,
+          "kcal": 445,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "low_carb_tortilla",
+          "name": "small low-carb tortillas",
+          "quantity": 4.0,
+          "unit": "each",
+          "displayQuantity": "4",
+          "note": "",
+          "grams": 112.0,
+          "optional": false,
+          "kcal": 224,
+          "aisle": "Bakery & Bread"
+        }
+      ],
+      "steps": [
+        "Season the chicken, cook 5 minutes a side and shred.",
+        "Blend the cream cheese, cheddar, milk and spices into a cheese sauce.",
+        "Boil the macaroni, then mix it on low heat with the sauce and chicken.",
+        "Roll the filling up tightly in the tortillas and toast in a pan."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 33. The book lists 427 kcal a serving."
+    },
+    {
+      "id": "jc-mango-habanero-chicken",
+      "name": "Mango Habanero Chicken",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 34",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "gluten-free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": false,
+      "cuisine": "Caribbean-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 4,
+      "servingNote": "",
+      "totalWeightG": 1592,
+      "servingWeightG": 398,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1796.0,
+          "protein": 154.0,
+          "carbs": 222.0,
+          "fat": 31.0,
+          "fiber": 9.0
+        },
+        "perServing": {
+          "kcal": 449.1,
+          "protein": 38.5,
+          "carbs": 55.6,
+          "fat": 7.7,
+          "fiber": 2.3
+        },
+        "per100g": {
+          "kcal": 112.9,
+          "protein": 9.7,
+          "carbs": 14.0,
+          "fat": 1.9,
+          "fiber": 0.6
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 600.0,
+          "unit": "g",
+          "displayQuantity": "600",
+          "note": "cubed",
+          "grams": 600.0,
+          "optional": false,
+          "kcal": 720,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 6.2,
+          "optional": false,
+          "kcal": 21,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 4.8,
+          "optional": false,
+          "kcal": 16,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "oregano",
+          "name": "dried oregano",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 2.0,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 4.6,
+          "optional": false,
+          "kcal": 13,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cumin",
+          "name": "ground cumin",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 4.2,
+          "optional": false,
+          "kcal": 16,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "red_pepper_flakes",
+          "name": "red pepper flakes",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 1.8,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.5,
+          "unit": "tsp",
+          "displayQuantity": "1½",
+          "note": "",
+          "grams": 9.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juiced",
+          "grams": 44.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "light_butter",
+          "name": "light butter",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 100,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 5.0,
+          "unit": "clove",
+          "displayQuantity": "5",
+          "note": "crushed",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "mango_juice",
+          "name": "mango juice or nectar",
+          "quantity": 300.0,
+          "unit": "ml",
+          "displayQuantity": "300",
+          "note": "",
+          "grams": 313.8,
+          "optional": false,
+          "kcal": 160,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 61,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "hot_sauce",
+          "name": "hot sauce (Frank's or similar)",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "habanero",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 4,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juiced",
+          "grams": 44.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 480.0,
+          "unit": "g",
+          "displayQuantity": "480",
+          "note": "",
+          "grams": 480.0,
+          "optional": false,
+          "kcal": 624,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "mango",
+          "name": "mango",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "cilantro",
+          "name": "fresh cilantro",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Marinate the chicken with the spices and lime juice.",
+        "Cook 3 to 4 minutes a side and set aside.",
+        "Cook the garlic in the butter 1 minute, add the mango juice, honey, hot sauce, paprika and lime, and simmer 3 to 4 minutes until slightly thick.",
+        "Toss in the chicken for 2 minutes and divide into 4 with the rice."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 34. The book lists 442 kcal a serving."
+    },
+    {
+      "id": "jc-butter-chicken-garlic-naan",
+      "name": "Creamy Butter Chicken & Garlic Naan",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 35",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten",
+        "peanut"
+      ],
+      "containsOats": false,
+      "cuisine": "Indian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 1098,
+      "servingWeightG": 549,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1195.0,
+          "protein": 114.0,
+          "carbs": 102.0,
+          "fat": 38.0,
+          "fiber": 13.0
+        },
+        "perServing": {
+          "kcal": 597.5,
+          "protein": 57.1,
+          "carbs": 51.0,
+          "fat": 19.1,
+          "fiber": 6.6
+        },
+        "per100g": {
+          "kcal": 108.9,
+          "protein": 10.4,
+          "carbs": 9.3,
+          "fat": 3.5,
+          "fiber": 1.2
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Freeze the curry; the naan is best fresh."
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "cubed",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "crushed",
+          "grams": 8.4,
+          "optional": false,
+          "kcal": 13,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "ginger",
+          "name": "fresh ginger",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "crushed",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garam_masala",
+          "name": "garam masala",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.0,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "turmeric",
+          "name": "ground turmeric",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "chili_powder",
+          "name": "chili powder",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 1.4,
+          "optional": false,
+          "kcal": 4,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "juiced",
+          "grams": 24.0,
+          "optional": false,
+          "kcal": 5,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "nonfat",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 59,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_butter",
+          "name": "light butter",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 100,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "sliced",
+          "grams": 110.0,
+          "optional": false,
+          "kcal": 44,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "pb",
+          "name": "peanut butter",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "natural",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 179,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "tomato",
+          "name": "tomatoes",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "chopped",
+          "grams": 246.0,
+          "optional": false,
+          "kcal": 44,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "nonfat",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 47,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "self_rising_flour",
+          "name": "self-rising flour",
+          "quantity": 70.0,
+          "unit": "g",
+          "displayQuantity": "70",
+          "note": "",
+          "grams": 70.0,
+          "optional": false,
+          "kcal": 248,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "nonfat, for the naan",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 47,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "baking_powder",
+          "name": "baking powder",
+          "quantity": 0.25,
+          "unit": "tsp",
+          "displayQuantity": "¼",
+          "note": "",
+          "grams": 1.1,
+          "optional": false,
+          "kcal": 1,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "minced",
+          "grams": 2.8,
+          "optional": false,
+          "kcal": 4,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "cilantro",
+          "name": "fresh cilantro",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Marinate the chicken with the garlic, ginger, spices, lemon and yogurt.",
+        "Soften the onion in the butter with a little of the same spices, add the tomatoes, peanut butter and yogurt, cool 5 minutes and blend smooth.",
+        "Cook the chicken 4 minutes over high heat, lower the heat, add the sauce and simmer 2 to 3 minutes.",
+        "Knead the flour, yogurt, baking powder, garlic and a pinch of salt into a dough, roll thin and cook 2 to 3 minutes a side."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 35. The book lists 574 kcal a serving."
+    },
+    {
+      "id": "jc-high-protein-pesto-pasta",
+      "name": "High Protein Pesto Pasta",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 36",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten",
+        "tree_nut"
+      ],
+      "containsOats": false,
+      "cuisine": "Italian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 784,
+      "servingWeightG": 392,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1206.0,
+          "protein": 100.0,
+          "carbs": 110.0,
+          "fat": 40.0,
+          "fiber": 7.0
+        },
+        "perServing": {
+          "kcal": 603.0,
+          "protein": 50.2,
+          "carbs": 55.1,
+          "fat": 19.9,
+          "fiber": 3.6
+        },
+        "per100g": {
+          "kcal": 153.8,
+          "protein": 12.8,
+          "carbs": 14.1,
+          "fat": 5.1,
+          "fiber": 0.9
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "spinach",
+          "name": "baby spinach",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 7,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "basil",
+          "name": "fresh basil",
+          "quantity": 0.5,
+          "unit": "cup",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 10.5,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 4.0,
+          "unit": "clove",
+          "displayQuantity": "4",
+          "note": "",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "parmesan",
+          "name": "grated Parmesan",
+          "quantity": 22.0,
+          "unit": "g",
+          "displayQuantity": "22",
+          "note": "",
+          "grams": 22.0,
+          "optional": false,
+          "kcal": 92,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_cream_cheese",
+          "name": "light cream cheese",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 161,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "cashews",
+          "name": "raw cashews",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 83,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juiced",
+          "grams": 48.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "2 thin fillets",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "basil_dried",
+          "name": "dried basil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 0.7,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "pasta",
+          "name": "dry pasta",
+          "quantity": 110.0,
+          "unit": "g",
+          "displayQuantity": "110",
+          "note": "spaghetti",
+          "grams": 110.0,
+          "optional": false,
+          "kcal": 408,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "parmesan",
+          "name": "grated Parmesan",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Dairy & Eggs"
+        }
+      ],
+      "steps": [
+        "Boil the spaghetti 8 minutes, saving ½ cup of the water.",
+        "Season the chicken on both sides and cook 5 minutes a side.",
+        "Blend the spinach, basil, oil, garlic, cream cheese, Parmesan, cashews, salt, pepper, lemon and pasta water into a pesto.",
+        "Toss the pesto and spaghetti in the pan on low and top with the chicken."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 36. The book lists 548 kcal a serving."
+    },
+    {
+      "id": "jc-crispy-chicken-burgers",
+      "name": "Crispy Chicken Burgers",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 37",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "egg",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 625,
+      "servingWeightG": 312,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1003.0,
+          "protein": 77.0,
+          "carbs": 109.0,
+          "fat": 29.0,
+          "fiber": 9.0
+        },
+        "perServing": {
+          "kcal": 501.5,
+          "protein": 38.6,
+          "carbs": 54.6,
+          "fat": 14.4,
+          "fiber": 4.3
+        },
+        "per100g": {
+          "kcal": 160.6,
+          "protein": 12.4,
+          "carbs": 17.5,
+          "fat": 4.6,
+          "fiber": 1.4
+        }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": false,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 200.0,
+          "unit": "g",
+          "displayQuantity": "200",
+          "note": "2 thin fillets",
+          "grams": 200.0,
+          "optional": false,
+          "kcal": 240,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "smoked",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cornflakes",
+          "name": "corn flakes cereal",
+          "quantity": 50.0,
+          "unit": "g",
+          "displayQuantity": "50",
+          "note": "crushed",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 178,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "smoked",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_mayo",
+          "name": "light mayonnaise",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 71,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "sriracha",
+          "name": "sriracha",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 14,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "mustard",
+          "name": "yellow or Dijon mustard",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 2.5,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "bun",
+          "name": "burger bun (light brioche)",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 88.0,
+          "optional": false,
+          "kcal": 246,
+          "aisle": "Bakery & Bread"
+        },
+        {
+          "ingredientId": "romaine",
+          "name": "romaine lettuce",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "leaves",
+          "grams": 47.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "tomato",
+          "name": "tomatoes",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "sliced",
+          "grams": 61.5,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "light_cheddar",
+          "name": "reduced-fat cheddar",
+          "quantity": 35.0,
+          "unit": "g",
+          "displayQuantity": "35",
+          "note": "2 slices",
+          "grams": 35.0,
+          "optional": false,
+          "kcal": 108,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "pickles",
+          "name": "dill pickles",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 4,
+          "aisle": "Pantry: Canned & Jarred"
+        }
+      ],
+      "steps": [
+        "Butterfly the chicken into thin fillets and season both sides.",
+        "Dip in beaten egg, coat in seasoned cornflakes, and bake at 390°F for 18 to 20 minutes or air fry at 360°F for 18.",
+        "Mix the mayo, sriracha, mustard and garlic powder into a special sauce.",
+        "Build each toasted bun with sauce, lettuce, tomato, chicken, cheese and pickles."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 37. The book lists 441 kcal a serving."
+    },
+    {
+      "id": "jc-buffalo-chicken-mac",
+      "name": "Buffalo Chicken Mac & Cheese",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 38",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 1108,
+      "servingWeightG": 554,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1521.0,
+          "protein": 132.0,
+          "carbs": 124.0,
+          "fat": 53.0,
+          "fiber": 6.0
+        },
+        "perServing": {
+          "kcal": 760.4,
+          "protein": 66.1,
+          "carbs": 62.1,
+          "fat": 26.4,
+          "fiber": 3.2
+        },
+        "per100g": {
+          "kcal": 137.3,
+          "protein": 11.9,
+          "carbs": 11.2,
+          "fat": 4.8,
+          "fiber": 0.6
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "ff_cottage",
+          "name": "fat-free cottage cheese",
+          "quantity": 150.0,
+          "unit": "g",
+          "displayQuantity": "150",
+          "note": "",
+          "grams": 150.0,
+          "optional": false,
+          "kcal": 108,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_cream_cheese",
+          "name": "light cream cheese",
+          "quantity": 200.0,
+          "unit": "g",
+          "displayQuantity": "200",
+          "note": "",
+          "grams": 200.0,
+          "optional": false,
+          "kcal": 402,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_cheddar",
+          "name": "reduced-fat cheddar",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 93,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "skim_milk",
+          "name": "skim milk",
+          "quantity": 50.0,
+          "unit": "ml",
+          "displayQuantity": "50",
+          "note": "",
+          "grams": 51.5,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "hot_sauce",
+          "name": "hot sauce (Frank's or similar)",
+          "quantity": 75.0,
+          "unit": "g",
+          "displayQuantity": "75",
+          "note": "buffalo",
+          "grams": 75.0,
+          "optional": false,
+          "kcal": 16,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 330.0,
+          "unit": "g",
+          "displayQuantity": "330",
+          "note": "2 thin fillets",
+          "grams": 330.0,
+          "optional": false,
+          "kcal": 396,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "pasta",
+          "name": "dry pasta",
+          "quantity": 110.0,
+          "unit": "g",
+          "displayQuantity": "110",
+          "note": "macaroni",
+          "grams": 110.0,
+          "optional": false,
+          "kcal": 408,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        }
+      ],
+      "steps": [
+        "Season the chicken, cook 4 to 5 minutes a side and shred.",
+        "Blend the cottage cheese, cream cheese, buffalo sauce, cheddar, milk, garlic and onion powder for 2 minutes until smooth.",
+        "Boil the macaroni 8 minutes and drain.",
+        "Mix the pasta, sauce and chicken over low heat."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 38. The book lists 532 kcal a serving."
+    },
+    {
+      "id": "jc-honey-garlic-chicken",
+      "name": "Honey Garlic Chicken & Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 39",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "dairy-free"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+      ],
+      "containsOats": false,
+      "cuisine": "Asian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 873,
+      "servingWeightG": 436,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 961.0,
+          "protein": 84.0,
+          "carbs": 130.0,
+          "fat": 10.0,
+          "fiber": 9.0
+        },
+        "perServing": {
+          "kcal": 480.6,
+          "protein": 42.0,
+          "carbs": 65.2,
+          "fat": 5.1,
+          "fiber": 4.4
+        },
+        "per100g": {
+          "kcal": 110.2,
+          "protein": 9.6,
+          "carbs": 15.0,
+          "fat": 1.2,
+          "fiber": 1.0
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "halved",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 9.7,
+          "optional": false,
+          "kcal": 32,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "light, with 3 to 4 tbsp water",
+          "grams": 28.4,
+          "optional": false,
+          "kcal": 16,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "honey",
+          "name": "honey",
+          "quantity": 25.0,
+          "unit": "g",
+          "displayQuantity": "25",
+          "note": "",
+          "grams": 25.0,
+          "optional": false,
+          "kcal": 76,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "rice_vinegar",
+          "name": "rice vinegar",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 29.8,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "red_pepper_flakes",
+          "name": "red pepper flakes",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 0.9,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 2.0,
+          "unit": "clove",
+          "displayQuantity": "2",
+          "note": "chopped",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "diced",
+          "grams": 110.0,
+          "optional": false,
+          "kcal": 44,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 280.0,
+          "unit": "g",
+          "displayQuantity": "280",
+          "note": "",
+          "grams": 280.0,
+          "optional": false,
+          "kcal": 364,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "scallion",
+          "name": "green onions",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "sesame_seeds",
+          "name": "sesame seeds",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        }
+      ],
+      "steps": [
+        "Season the chicken with the paprika, garlic powder, pepper and soy sauce.",
+        "Mix the sauce: soy sauce and water, honey, vinegar and pepper flakes.",
+        "Cook the chicken 4 to 5 minutes a side, lower the heat, add the garlic and half the sauce and let it caramelize 2 to 3 minutes.",
+        "Soften the onion and pepper 2 minutes, add the rice and the rest of the sauce, and serve the chicken over it."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 39. The book lists 434 kcal a serving."
+    },
+    {
+      "id": "jc-garlic-parmesan-wings",
+      "name": "Crispy Garlic Parmesan Wings",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 40",
+      "mealTypes": [
+        "snack",
+        "dinner"
+      ],
+      "profiles": [
+        "vegetarian",
+        "low-carb",
+        "gluten-free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "servings": 10,
+      "servingNote": "",
+      "totalWeightG": 360,
+      "servingWeightG": 36,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 721.0,
+          "protein": 58.0,
+          "carbs": 30.0,
+          "fat": 42.0,
+          "fiber": 7.0
+        },
+        "perServing": {
+          "kcal": 72.1,
+          "protein": 5.8,
+          "carbs": 3.0,
+          "fat": 4.2,
+          "fiber": 0.7
+        },
+        "per100g": {
+          "kcal": 200.3,
+          "protein": 16.2,
+          "carbs": 8.3,
+          "fat": 11.7,
+          "fiber": 1.8
+        }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_wings",
+          "name": "chicken wings",
+          "quantity": 275.0,
+          "unit": "g",
+          "displayQuantity": "275",
+          "note": "about 500 g raw bone-in wings",
+          "grams": 275.0,
+          "optional": false,
+          "kcal": 525,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 9.7,
+          "optional": false,
+          "kcal": 32,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.9,
+          "optional": false,
+          "kcal": 24,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "oregano",
+          "name": "dried oregano",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "baking_powder",
+          "name": "baking powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 13.8,
+          "optional": false,
+          "kcal": 7,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 3.0,
+          "unit": "clove",
+          "displayQuantity": "3",
+          "note": "finely chopped",
+          "grams": 9.0,
+          "optional": false,
+          "kcal": 13,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "parmesan",
+          "name": "grated Parmesan",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "grated",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 84,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "parsley",
+          "name": "fresh parsley",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "chopped",
+          "grams": 7.6,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Pat the wings very dry and toss with the spices and baking powder.",
+        "Spread on a rack, spray with oil and bake at 400°F for 30 minutes.",
+        "Toss the hot wings with the garlic, Parmesan and parsley."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 40. The book lists 89 kcal a serving. Each serving is one wing piece."
+    },
+    {
+      "id": "jc-sticky-sesame-wings",
+      "name": "Sticky Sesame Wings",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 41",
+      "mealTypes": [
+        "snack",
+        "dinner"
+      ],
+      "profiles": [
+        "vegetarian",
+        "vegan",
+        "low-carb",
+        "dairy-free"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+      ],
+      "containsOats": false,
+      "cuisine": "Asian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "servings": 16,
+      "servingNote": "",
+      "totalWeightG": 569,
+      "servingWeightG": 36,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1032.0,
+          "protein": 85.0,
+          "carbs": 33.0,
+          "fat": 63.0,
+          "fiber": 6.0
+        },
+        "perServing": {
+          "kcal": 64.5,
+          "protein": 5.3,
+          "carbs": 2.1,
+          "fat": 3.9,
+          "fiber": 0.4
+        },
+        "per100g": {
+          "kcal": 181.3,
+          "protein": 14.8,
+          "carbs": 5.9,
+          "fat": 11.0,
+          "fiber": 1.0
+        }
+      },
+      "storage": {
+        "fridgeDays": 3,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_wings",
+          "name": "chicken wings",
+          "quantity": 440.0,
+          "unit": "g",
+          "displayQuantity": "440",
+          "note": "16 wing pieces",
+          "grams": 440.0,
+          "optional": false,
+          "kcal": 840,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "oregano",
+          "name": "dried oregano",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "red_pepper_flakes",
+          "name": "red pepper flakes",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 1.8,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 4.0,
+          "unit": "clove",
+          "displayQuantity": "4",
+          "note": "chopped",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "juiced",
+          "grams": 44.0,
+          "optional": false,
+          "kcal": 11,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "brown_sugar",
+          "name": "brown sugar",
+          "quantity": 15.0,
+          "unit": "g",
+          "displayQuantity": "15",
+          "note": "",
+          "grams": 15.0,
+          "optional": false,
+          "kcal": 57,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "sesame_seeds",
+          "name": "sesame seeds",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 9.0,
+          "optional": false,
+          "kcal": 52,
+          "aisle": "Snacks, Nuts & Dried Fruit"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 40.0,
+          "unit": "ml",
+          "displayQuantity": "40",
+          "note": "light",
+          "grams": 37.9,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "parsley",
+          "name": "fresh parsley",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Pat the wings dry and toss with everything else; marinate overnight if you can.",
+        "Bake at 400°F for 30 minutes or air fry 15 to 18 minutes.",
+        "Garnish with parsley."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 41. The book lists 85 kcal a serving. Each serving is one wing piece."
+    },
+    {
+      "id": "jc-chicken-fajita-bowl",
+      "name": "Chicken Fajita Bowl with Cilantro Lime Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 42",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "gluten-free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "containsOats": false,
+      "cuisine": "Tex-Mex",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 1190,
+      "servingWeightG": 595,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1199.0,
+          "protein": 101.0,
+          "carbs": 144.0,
+          "fat": 27.0,
+          "fiber": 24.0
+        },
+        "perServing": {
+          "kcal": 599.4,
+          "protein": 50.4,
+          "carbs": 72.1,
+          "fat": 13.4,
+          "fiber": 12.2
+        },
+        "per100g": {
+          "kcal": 100.7,
+          "protein": 8.5,
+          "carbs": 12.1,
+          "fat": 2.3,
+          "fiber": 2.1
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": "Keep the sauce in its own container and add it after reheating."
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "cubed",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cumin",
+          "name": "ground cumin",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.1,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "chili_powder",
+          "name": "chili powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.7,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "juiced",
+          "grams": 22.0,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "avocado",
+          "name": "avocados",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 160,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "greek_yogurt",
+          "name": "plain nonfat Greek yogurt",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "low-fat",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 59,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "cilantro",
+          "name": "fresh cilantro",
+          "quantity": 0.5,
+          "unit": "cup",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 8.0,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "water",
+          "name": "water",
+          "quantity": 25.0,
+          "unit": "g",
+          "displayQuantity": "25",
+          "note": "",
+          "grams": 25.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": null
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 240.0,
+          "unit": "g",
+          "displayQuantity": "240",
+          "note": "",
+          "grams": 240.0,
+          "optional": false,
+          "kcal": 312,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "lime",
+          "name": "limes (juice)",
+          "quantity": 0.75,
+          "unit": "each",
+          "displayQuantity": "¾",
+          "note": "juiced",
+          "grams": 33.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "cilantro",
+          "name": "fresh cilantro",
+          "quantity": 2.0,
+          "unit": "tbsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 2.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_onion",
+          "name": "red onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "sliced",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "sliced",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "green_pepper",
+          "name": "green bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "sliced",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "black_beans",
+          "name": "black beans, canned",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 106,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "corn",
+          "name": "frozen corn",
+          "quantity": 80.0,
+          "unit": "g",
+          "displayQuantity": "80",
+          "note": "",
+          "grams": 80.0,
+          "optional": false,
+          "kcal": 70,
+          "aisle": "Frozen"
+        }
+      ],
+      "steps": [
+        "Toss the chicken with the spices and lime juice.",
+        "Blend the avocado, yogurt, cilantro, garlic, salt and water into a green sauce.",
+        "Stir chopped cilantro and lime juice through the cooked rice.",
+        "Cook the chicken 4 minutes a side, then the onion and peppers with a little seasoning for 5 minutes.",
+        "Serve the rice with the chicken, peppers, beans, corn and green sauce."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 42. The book lists 485 kcal a serving. The book cooks 180 g of rice and serves 120 g cooked per bowl, so only the served rice is counted."
+    },
+    {
+      "id": "jc-creamy-chicken-pasta",
+      "name": "Creamy Roasted Pepper Chicken Pasta",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 43",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "Italian-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 970,
+      "servingWeightG": 485,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1184.0,
+          "protein": 97.0,
+          "carbs": 126.0,
+          "fat": 31.0,
+          "fiber": 10.0
+        },
+        "perServing": {
+          "kcal": 591.9,
+          "protein": 48.3,
+          "carbs": 62.9,
+          "fat": 15.4,
+          "fiber": 5.1
+        },
+        "per100g": {
+          "kcal": 122.1,
+          "protein": 10.0,
+          "carbs": 13.0,
+          "fat": 3.2,
+          "fiber": 1.1
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "cubed",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "basil_dried",
+          "name": "dried basil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 0.7,
+          "optional": false,
+          "kcal": 2,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "red_pepper_flakes",
+          "name": "red pepper flakes",
+          "quantity": 0.75,
+          "unit": "tsp",
+          "displayQuantity": "¾",
+          "note": "",
+          "grams": 1.4,
+          "optional": false,
+          "kcal": 4,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 4.0,
+          "unit": "clove",
+          "displayQuantity": "4",
+          "note": "",
+          "grams": 12.0,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 119.0,
+          "optional": false,
+          "kcal": 37,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "tomato",
+          "name": "tomatoes",
+          "quantity": 1.0,
+          "unit": "each",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 123.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "light_cream_cheese",
+          "name": "light cream cheese",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 201,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "basil",
+          "name": "fresh basil",
+          "quantity": 0.25,
+          "unit": "cup",
+          "displayQuantity": "¼",
+          "note": "",
+          "grams": 5.2,
+          "optional": false,
+          "kcal": 1,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "pasta",
+          "name": "dry pasta",
+          "quantity": 130.0,
+          "unit": "g",
+          "displayQuantity": "130",
+          "note": "penne",
+          "grams": 130.0,
+          "optional": false,
+          "kcal": 482,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        }
+      ],
+      "steps": [
+        "Season the chicken. Boil the penne, saving ½ cup of the water.",
+        "Soften the garlic, pepper and tomato in the oil with seasoning for 5 minutes, then blend with the cream cheese, pasta water and basil.",
+        "Cook the chicken 8 minutes, then add the pasta and sauce and toss over low heat."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 43. The book lists 488 kcal a serving."
+    },
+    {
+      "id": "jc-zinger-rice-box",
+      "name": "Crispy Zinger Chicken Rice Box",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 44",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "gluten-free"
+      ],
+      "allergens": [
+        "dairy",
+        "egg"
+      ],
+      "containsOats": false,
+      "cuisine": "American",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 1210,
+      "servingWeightG": 605,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1404.0,
+          "protein": 100.0,
+          "carbs": 201.0,
+          "fat": 24.0,
+          "fiber": 16.0
+        },
+        "perServing": {
+          "kcal": 702.1,
+          "protein": 49.8,
+          "carbs": 100.3,
+          "fat": 11.9,
+          "fiber": 7.9
+        },
+        "per100g": {
+          "kcal": 116.0,
+          "protein": 8.2,
+          "carbs": 16.6,
+          "fat": 2.0,
+          "fiber": 1.3
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 320.0,
+          "unit": "g",
+          "displayQuantity": "320",
+          "note": "2 fillets",
+          "grams": 320.0,
+          "optional": false,
+          "kcal": 384,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "smoked",
+          "grams": 4.6,
+          "optional": false,
+          "kcal": 13,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 6.2,
+          "optional": false,
+          "kcal": 21,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 2.0,
+          "unit": "tsp",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 4.8,
+          "optional": false,
+          "kcal": 16,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "chili_powder",
+          "name": "chili powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.7,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cornflakes",
+          "name": "corn flakes cereal",
+          "quantity": 60.0,
+          "unit": "g",
+          "displayQuantity": "60",
+          "note": "crushed",
+          "grams": 60.0,
+          "optional": false,
+          "kcal": 214,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 25.0,
+          "optional": false,
+          "kcal": 36,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "ff_yogurt",
+          "name": "plain fat-free yogurt",
+          "quantity": 30.0,
+          "unit": "g",
+          "displayQuantity": "30",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 17,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_mayo",
+          "name": "light mayonnaise",
+          "quantity": 20.0,
+          "unit": "g",
+          "displayQuantity": "20",
+          "note": "",
+          "grams": 20.0,
+          "optional": false,
+          "kcal": 48,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "lemon",
+          "name": "lemons (juice)",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "a squeeze",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "white_rice",
+          "name": "long-grain white rice (dry)",
+          "quantity": 120.0,
+          "unit": "g",
+          "displayQuantity": "120",
+          "note": "basmati",
+          "grams": 120.0,
+          "optional": false,
+          "kcal": 438,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "red_pepper",
+          "name": "red bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 18,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "green_pepper",
+          "name": "green bell pepper",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "chopped",
+          "grams": 59.5,
+          "optional": false,
+          "kcal": 12,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "tomato_paste",
+          "name": "tomato paste",
+          "quantity": 50.0,
+          "unit": "g",
+          "displayQuantity": "50",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 41,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "cumin",
+          "name": "ground cumin",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.1,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "iceberg",
+          "name": "iceberg lettuce",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "shredded",
+          "grams": 72.0,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "corn",
+          "name": "frozen corn",
+          "quantity": 60.0,
+          "unit": "g",
+          "displayQuantity": "60",
+          "note": "",
+          "grams": 60.0,
+          "optional": false,
+          "kcal": 53,
+          "aisle": "Frozen"
+        }
+      ],
+      "steps": [
+        "Season the chicken, dip in egg and coat in seasoned cornflakes. Bake or air fry at 380°F for 19 minutes.",
+        "Soften the onion and peppers in the oil, add the tomato paste, rice and spices, then 240 ml water. Simmer covered until cooked.",
+        "Mix the yogurt, mayo, garlic and onion powder and lemon into a garlic mayo.",
+        "Serve the chicken on the rice with lettuce, corn and garlic mayo."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 44. The book lists 506 kcal a serving."
+    },
+    {
+      "id": "jc-creamy-tuscan-chicken-pasta",
+      "name": "Creamy Tuscan Chicken Pasta",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 45",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "containsOats": false,
+      "cuisine": "Italian-American",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 1533,
+      "servingWeightG": 767,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1994.0,
+          "protein": 193.0,
+          "carbs": 164.0,
+          "fat": 62.0,
+          "fiber": 17.0
+        },
+        "perServing": {
+          "kcal": 996.8,
+          "protein": 96.3,
+          "carbs": 82.2,
+          "fat": 31.1,
+          "fiber": 8.3
+        },
+        "per100g": {
+          "kcal": 130.0,
+          "protein": 12.6,
+          "carbs": 10.7,
+          "fat": 4.1,
+          "fiber": 1.1
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 640.0,
+          "unit": "g",
+          "displayQuantity": "640",
+          "note": "butterflied",
+          "grams": 640.0,
+          "optional": false,
+          "kcal": 768,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.8,
+          "optional": false,
+          "kcal": 19,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 9.7,
+          "optional": false,
+          "kcal": 32,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "oregano",
+          "name": "dried oregano",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.0,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "red_pepper_flakes",
+          "name": "red pepper flakes",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "displayQuantity": "½",
+          "note": "",
+          "grams": 0.9,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "salt",
+          "name": "salt",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 6.0,
+          "optional": false,
+          "kcal": 0,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "olive_oil",
+          "name": "olive oil",
+          "quantity": 3.0,
+          "unit": "tsp",
+          "displayQuantity": "3",
+          "note": "",
+          "grams": 13.5,
+          "optional": false,
+          "kcal": 119,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "pasta",
+          "name": "dry pasta",
+          "quantity": 130.0,
+          "unit": "g",
+          "displayQuantity": "130",
+          "note": "",
+          "grams": 130.0,
+          "optional": false,
+          "kcal": 482,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "skim_milk",
+          "name": "skim milk",
+          "quantity": 200.0,
+          "unit": "ml",
+          "displayQuantity": "200",
+          "note": "",
+          "grams": 206.0,
+          "optional": false,
+          "kcal": 70,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "light_cream_cheese",
+          "name": "light cream cheese",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 201,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "parmesan",
+          "name": "grated Parmesan",
+          "quantity": 25.0,
+          "unit": "g",
+          "displayQuantity": "25",
+          "note": "",
+          "grams": 25.0,
+          "optional": false,
+          "kcal": 105,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "italian_seasoning",
+          "name": "Italian seasoning",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 1.0,
+          "optional": false,
+          "kcal": 3,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "garlic",
+          "name": "garlic",
+          "quantity": 3.0,
+          "unit": "clove",
+          "displayQuantity": "3",
+          "note": "chopped",
+          "grams": 9.0,
+          "optional": false,
+          "kcal": 13,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "onion",
+          "name": "yellow onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "displayQuantity": "½",
+          "note": "finely diced",
+          "grams": 55.0,
+          "optional": false,
+          "kcal": 22,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "cherry_tomato",
+          "name": "cherry or grape tomatoes",
+          "quantity": 50.0,
+          "unit": "g",
+          "displayQuantity": "50",
+          "note": "",
+          "grams": 50.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "sundried_tomato",
+          "name": "sun-dried tomatoes in oil, drained",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 85,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "tomato_paste",
+          "name": "tomato paste",
+          "quantity": 40.0,
+          "unit": "g",
+          "displayQuantity": "40",
+          "note": "",
+          "grams": 40.0,
+          "optional": false,
+          "kcal": 33,
+          "aisle": "Pantry: Canned & Jarred"
+        },
+        {
+          "ingredientId": "spinach",
+          "name": "baby spinach",
+          "quantity": 1.0,
+          "unit": "cup",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 30.0,
+          "optional": false,
+          "kcal": 7,
+          "aisle": "Produce"
+        },
+        {
+          "ingredientId": "parsley",
+          "name": "fresh parsley",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Season the chicken. Boil the pasta 8 minutes, saving ½ cup of the water.",
+        "Blend the milk, cream cheese, Parmesan, herbs and pasta water.",
+        "Cook the chicken 3 to 4 minutes a side and set aside.",
+        "Soften the garlic and onion, add the tomato paste and both tomatoes for a minute, turn off the heat and stir in the sauce until thick. Wilt in the spinach.",
+        "Add the pasta and chicken and simmer on low 4 to 5 minutes."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 45. The book lists 572 kcal a serving. The book uses 2 chicken breasts for 2 servings, which is why the protein is so high."
+    },
+    {
+      "id": "jc-crispy-chicken-fried-rice",
+      "name": "Crispy Chicken Fried Rice",
+      "description": "",
+      "origin": "starter-pool",
+      "source": "Jalal's Cookbook by Jalal Sameja, page 46",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "profiles": [
+        "high-protein",
+        "dairy-free"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "soy",
+        "shellfish",
+        "sesame"
+      ],
+      "containsOats": false,
+      "cuisine": "Chinese-inspired",
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "servings": 2,
+      "servingNote": "",
+      "totalWeightG": 885,
+      "servingWeightG": 442,
+      "weightIsEstimate": true,
+      "nutrition": {
+        "total": {
+          "kcal": 1086.0,
+          "protein": 101.0,
+          "carbs": 109.0,
+          "fat": 24.0,
+          "fiber": 7.0
+        },
+        "perServing": {
+          "kcal": 542.9,
+          "protein": 50.6,
+          "carbs": 54.6,
+          "fat": 11.9,
+          "fiber": 3.7
+        },
+        "per100g": {
+          "kcal": 122.7,
+          "protein": 11.4,
+          "carbs": 12.3,
+          "fat": 2.7,
+          "fiber": 0.8
+        }
+      },
+      "storage": {
+        "fridgeDays": 4,
+        "freezes": true,
+        "tip": ""
+      },
+      "ingredients": [
+        {
+          "ingredientId": "chicken_breast",
+          "name": "boneless skinless chicken breast",
+          "quantity": 300.0,
+          "unit": "g",
+          "displayQuantity": "300",
+          "note": "cubed",
+          "grams": 300.0,
+          "optional": false,
+          "kcal": 360,
+          "aisle": "Meat & Seafood"
+        },
+        {
+          "ingredientId": "garlic_powder",
+          "name": "garlic powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 3.1,
+          "optional": false,
+          "kcal": 10,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "onion_powder",
+          "name": "onion powder",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.4,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "black_pepper",
+          "name": "black pepper",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "paprika",
+          "name": "paprika",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 2.3,
+          "optional": false,
+          "kcal": 6,
+          "aisle": "Spices & Seasonings"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "cornstarch",
+          "name": "cornstarch",
+          "quantity": 18.0,
+          "unit": "g",
+          "displayQuantity": "18",
+          "note": "",
+          "grams": 18.0,
+          "optional": false,
+          "kcal": 69,
+          "aisle": "Baking"
+        },
+        {
+          "ingredientId": "mixed_veg",
+          "name": "frozen mixed vegetables",
+          "quantity": 100.0,
+          "unit": "g",
+          "displayQuantity": "100",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 72,
+          "aisle": "Frozen"
+        },
+        {
+          "ingredientId": "egg",
+          "name": "eggs, large",
+          "quantity": 2.0,
+          "unit": "each",
+          "displayQuantity": "2",
+          "note": "",
+          "grams": 100.0,
+          "optional": false,
+          "kcal": 143,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "egg_white",
+          "name": "egg whites",
+          "quantity": 66.0,
+          "unit": "g",
+          "displayQuantity": "66",
+          "note": "2 whites",
+          "grams": 66.0,
+          "optional": false,
+          "kcal": 34,
+          "aisle": "Dairy & Eggs"
+        },
+        {
+          "ingredientId": "white_rice_cooked",
+          "name": "cooked long-grain or jasmine rice (day-old)",
+          "quantity": 240.0,
+          "unit": "g",
+          "displayQuantity": "240",
+          "note": "",
+          "grams": 240.0,
+          "optional": false,
+          "kcal": 312,
+          "aisle": "Pantry: Grains, Pasta & Beans"
+        },
+        {
+          "ingredientId": "soy_sauce",
+          "name": "low-sodium soy sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 14.2,
+          "optional": false,
+          "kcal": 8,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "oyster_sauce",
+          "name": "oyster sauce",
+          "quantity": 1.0,
+          "unit": "tbsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 18.0,
+          "optional": false,
+          "kcal": 9,
+          "aisle": "Condiments & Sauces"
+        },
+        {
+          "ingredientId": "sesame_oil",
+          "name": "toasted sesame oil",
+          "quantity": 1.0,
+          "unit": "tsp",
+          "displayQuantity": "1",
+          "note": "",
+          "grams": 4.5,
+          "optional": false,
+          "kcal": 40,
+          "aisle": "Pantry: Oils & Vinegars"
+        },
+        {
+          "ingredientId": "scallion",
+          "name": "green onions",
+          "quantity": 0.0,
+          "unit": "",
+          "displayQuantity": "",
+          "note": "to garnish",
+          "grams": 0.0,
+          "optional": true,
+          "kcal": 0,
+          "aisle": "Produce"
+        }
+      ],
+      "steps": [
+        "Toss the chicken with the spices, soy sauce and cornstarch and cook over high heat 2 to 3 minutes a side until crisp.",
+        "Cook the veg 2 minutes, scramble in the eggs, then add the rice, soy sauce, oyster sauce and sesame oil.",
+        "Toss with the chicken and green onion."
+      ],
+      "notes": "From Jalal's Cookbook by Jalal Sameja, page 46. The book lists 529 kcal a serving."
     }
   ]
 }

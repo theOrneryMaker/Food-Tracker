@@ -1773,3 +1773,216 @@ J(JC, 24, "jc-crispy-chicken-wraps", "Crispy Buffalo Chicken Wraps", 415, [
    "Stir the yogurt, buffalo sauce, parsley, garlic, salt and pepper into a sauce.",
    "Fill the wraps with lettuce, tomato, crispy chicken and sauce."],
   servings=4, cook=20, cuisine="American", tip=WRAP_TIP)
+
+GOLDEN_RICE = ["white_rice 208 g ~rice; basmati", "turmeric 1 tsp", "cumin 1 tsp", "paprika 1 tsp", "salt 1 tsp"]
+
+J(JC, 25, "jc-lemon-garlic-kebabs", "Lemon Garlic Chicken Kebabs & Golden Rice", 478, [
+    "chicken_breast 700 g; cubed", "garlic 4 clove; minced", "paprika 1 tbsp", "parsley_dried 1 tbsp", "turmeric 1 tsp", "salt 1 tsp", "black_pepper 1 tsp",
+    "lemon 1 each; juiced", "ff_yogurt 65 g", "olive_oil 2 tsp", "red_onion 0.5 each; for the skewers", "red_pepper 0.5 each; for the skewers",
+    "ff_yogurt 200 g", "mint 6 g; a good handful", "garlic 4 clove", "lemon 0.25 each; juiced",
+    GOLDEN_RICE, "onion 0.5 each; chopped", "green_pepper 0.5 each; chopped"],
+  ["Marinate the chicken with the garlic, spices, lemon juice and yogurt for at least 30 minutes, then thread onto 8 skewers with onion and pepper.",
+   "Blend the yogurt, mint, garlic, salt, pepper and lemon into a mint sauce.",
+   "Cook the skewers in a little oil over medium-high heat, 5 minutes a side.",
+   "In the same pan soften the onion and pepper, toast the rice with the spices 2 to 3 minutes, add 416 ml water and simmer covered 8 minutes. Divide into 4."],
+  cook=30, cuisine="Middle Eastern", tip=SAUCE_TIP)
+
+J(JC, 26, "jc-peri-peri-chicken-spicy-rice", "Peri Peri Chicken & Spicy Rice", 452, [
+    "chicken_thigh 400 g", "peri_peri_sauce 80 g; marinade", "paprika 1.5 tsp; smoked", "salt 1 tsp", "black_pepper 1 tsp", "onion_powder 1 tsp",
+    "lemon 0.5 each; juiced", "light_butter 20 g", "white_rice 120 g ~rice; basmati", "onion 1 each; diced", "red_pepper 1 each; diced",
+    "cumin 1 tsp", "paprika 1 tsp", "chili_powder 0.5 tsp", "turmeric 0.5 tsp", "salt 1 tsp", "tomato_paste 50 g", "chicken_broth 250 ml",
+    "cilantro 0; to garnish"],
+  ["Marinate the chicken with the peri peri marinade and seasoning for 20 minutes or overnight.",
+   "Cook in the butter over medium-high heat, 4 minutes a side, and set aside.",
+   "In the same pan soften the onion and pepper, add the spices and tomato paste for 2 to 3 minutes, then the rice and stock.",
+   "Simmer covered 8 to 10 minutes and serve with the sliced chicken on top."],
+  servings=2, cook=25, cuisine="Portuguese-inspired")
+
+J(JC, 27, "jc-creamy-mozzarella-pasta", "Creamy Mozzarella Chicken Pasta", 401, [
+    "chicken_breast 600 g; cubed", "garlic_powder 1 tbsp", "paprika 1 tbsp", "parsley_dried 1 tbsp", "red_pepper_flakes 1 tsp", "salt 1 tsp", "olive_oil 1 tsp",
+    "pasta 198 g ~pasta; penne", "onion 0.5 each; chopped", "garlic 4 clove; chopped", "skim_milk 200 ml", "light_cream_cheese 100 g",
+    "mozz_shredded 40 g", "parsley 0; to garnish"],
+  ["Season the chicken and cook 3 to 4 minutes a side. Boil the penne, saving 100 ml of the water.",
+   "Soften the garlic and onion 2 minutes, then on low heat stir in the milk, cream cheese, pasta water and mozzarella until thick.",
+   "Fold in the pasta and chicken and divide into 4."],
+  cook=25, cuisine="Italian-American")
+
+J(JC, 28, "jc-honey-lemon-chicken", "Honey Lemon Chicken & Rice", 415, [
+    "chicken_breast 700 g; cubed", "soy_sauce 20 ml", "paprika 1 tsp", "garlic_powder 1 tsp", "lemon 1 each; juiced", "olive_oil 2 tsp", "honey 12 g",
+    "white_rice_cooked 480 g", "red_onion 1 each; sliced", "red_pepper 1 each; chopped", "soy_sauce 15 ml", "honey 10 g", "lemon 0.5 each; juiced",
+    "scallion 0; to garnish"],
+  ["Toss the chicken with the soy sauce, paprika, garlic powder and lemon juice.",
+   "Cook in the oil 3 to 4 minutes a side, turn off the heat and drizzle with honey.",
+   "Soften the onion and pepper 4 minutes, then fry the rice with the soy sauce, honey and lemon.",
+   "Return the chicken and divide into 4 with green onion."],
+  cook=20, cuisine="Asian-inspired")
+
+J(JC, 29, "jc-fried-rice-burritos", "Chicken Fried Rice Burritos", 470, [
+    "chicken_breast 300 g; cubed", "paprika 1 tsp", "garlic_powder 1 tsp", "black_pepper 1 tsp", "soy_sauce 1.5 tbsp", "olive_oil 1 tsp",
+    "mixed_veg 130 g", "egg 2 each", "white_rice_cooked 170 g", "soy_sauce 1 tbsp", "oyster_sauce 1 tbsp", "sesame_oil 1 tsp",
+    "light_mayo 20 g", "sriracha 10 g", "lemon 0; a squeeze", "low_carb_tortilla 3 each", "red_onion 30 g; pickled", "scallion 0; to garnish"],
+  ["Season the chicken and cook 3 to 4 minutes a side.", "Cook the veg 1 to 2 minutes, scramble in the eggs, then add the rice, sauces and chicken.",
+   "Mix the mayo, sriracha and lemon.", "Fill the tortillas with the fried rice, pickled onion, sauce and green onion and roll up tightly."],
+  servings=3, cook=20, cuisine="Asian-inspired")
+
+J(JC, 30, "jc-peri-peri-burgers", "Peri Peri Chicken Burgers", 441, [
+    "chicken_thigh 400 g", "garlic_powder 1 tsp", "paprika 1 tsp; smoked", "cumin 1 tsp", "onion_powder 1 tsp", "salt 1 tsp", "black_pepper 1 tsp",
+    "peri_peri_sauce 80 g; marinade", "lemon 0.5 each; juiced", "light_butter 10 g", "light_mayo 40 g", "sriracha 15 g",
+    "bun 2 each", "romaine 2 cup; leaves", "tomato 0.5 each; sliced", "light_cheddar 35 g; 2 slices", "red_onion 20 g; pickled"],
+  ["Season the chicken with the spices, peri peri marinade and lemon juice.", "Cook in the butter 5 to 7 minutes a side until crusted.",
+   "Mix the mayo and sriracha with a pinch of each spice.",
+   "Build each toasted bun with sauce, lettuce, tomato, chicken, cheese, more chicken and pickled onion."],
+  servings=2, cook=15, cuisine="Portuguese-inspired", fridge=3, freezes=False)
+
+J(JC, 31, "jc-cheesy-chicken-pizza-dilla", "Cheesy Chicken Pizza-Dilla", 594, [
+    "chicken_breast 180 g; butterflied", "salt 0.5 tsp", "black_pepper 0.5 tsp", "paprika 0.5 tsp", "oregano 0.5 tsp", "garlic_powder 0.5 tsp",
+    "olive_oil 1 tsp", "flour_tortilla 2 each; low-calorie", "tomato_paste 2 tbsp", "red_onion 2 tbsp; finely chopped", "tomato 0.5 each; chopped",
+    "mozz_shredded 40 g", "parsley 0; to garnish"],
+  ["Season the chicken, cook 4 minutes a side and shred.",
+   "In the pan, top a tortilla with tomato paste, chicken, onion, tomato and cheese, then the second tortilla.",
+   "Bake at 350°F for 5 to 8 minutes until the cheese melts."],
+  meals=("lunch", "dinner"), servings=1, cook=20, cuisine="Italian-inspired", fridge=2, freezes=False)
+
+J(JC, 32, "jc-sweet-sour-chicken-fried-rice", "Sweet n Sour Chicken Fried Rice", 457, [
+    "chicken_breast 600 g; cubed", "salt 1 tsp", "black_pepper 1 tsp", "paprika 1 tbsp", "garlic_powder 1 tsp", "cornstarch 30 g", "baking_powder 1 tsp",
+    "mixed_veg 100 g", "egg 2.5 each", "white_rice_cooked 440 g", "soy_sauce 15 ml", "oyster_sauce 1 tbsp", "sesame_oil 1 tbsp",
+    "garlic 1.5 tsp", "ginger 1.5 tsp", "pineapple_juice 170 ml", "soy_sauce 20 ml", "honey 15 g", "ketchup 30 g", "cornstarch 5 g",
+    "onion 0.5 each; chunks", "red_pepper 0.5 each; chunks", "pineapple 80 g", "sesame_seeds 0; to garnish"],
+  ["Coat the chicken in the seasoning, cornstarch and baking powder.",
+   "Cook the veg, scramble in the eggs, then fry the rice with the soy, oyster sauce and sesame oil. Set aside.",
+   "Cook the chicken 4 to 5 minutes a side until crisp.",
+   "Soften the garlic and ginger, add the pineapple juice, soy, honey, ketchup and cornstarch slurry and thicken, then toss in the chicken, onion, pepper and pineapple. Divide into 4."],
+  cook=30, cuisine="Chinese-inspired")
+
+J(JC, 33, "jc-mac-cheese-burritos", "High Protein Mac & Cheese Burritos", 427, [
+    "chicken_breast 400 g; thin fillets", "paprika 1 tsp", "garlic_powder 1 tsp", "salt 1 tsp", "black_pepper 0.5 tsp",
+    "light_cream_cheese 300 g", "light_cheddar 40 g", "milk_1pct 55 ml", "garlic_powder 1 tsp", "onion_powder 1 tsp", "paprika 1 tsp",
+    "pasta 120 g ~pasta; macaroni", "low_carb_tortilla 4 each"],
+  ["Season the chicken, cook 5 minutes a side and shred.", "Blend the cream cheese, cheddar, milk and spices into a cheese sauce.",
+   "Boil the macaroni, then mix it on low heat with the sauce and chicken.",
+   "Roll the filling up tightly in the tortillas and toast in a pan."],
+  servings=4, cook=25, cuisine="American")
+
+J(JC, 34, "jc-mango-habanero-chicken", "Mango Habanero Chicken", 442, [
+    "chicken_breast 600 g; cubed", "garlic_powder 2 tsp", "onion_powder 2 tsp", "oregano 2 tsp", "paprika 2 tsp", "cumin 2 tsp", "red_pepper_flakes 1 tsp",
+    "salt 1.5 tsp", "lime 1 each; juiced", "light_butter 20 g", "garlic 5 clove; crushed", "mango_juice 300 ml", "honey 20 g",
+    "hot_sauce 20 g; habanero", "paprika 1 tsp", "lime 1 each; juiced", "white_rice_cooked 480 g", "mango 0; to garnish", "cilantro 0; to garnish"],
+  ["Marinate the chicken with the spices and lime juice.", "Cook 3 to 4 minutes a side and set aside.",
+   "Cook the garlic in the butter 1 minute, add the mango juice, honey, hot sauce, paprika and lime, and simmer 3 to 4 minutes until slightly thick.",
+   "Toss in the chicken for 2 minutes and divide into 4 with the rice."],
+  cook=20, cuisine="Caribbean-inspired")
+
+J(JC, 35, "jc-butter-chicken-garlic-naan", "Creamy Butter Chicken & Garlic Naan", 574, [
+    "chicken_breast 300 g; cubed", "garlic 1 tbsp; crushed", "ginger 1 tbsp; crushed", "paprika 1 tbsp", "garam_masala 1 tsp", "turmeric 1 tsp",
+    "chili_powder 0.5 tsp", "salt 1 tsp", "lemon 0.5 each; juiced", "greek_yogurt 100 g; nonfat", "light_butter 20 g", "onion 1 each; sliced",
+    "pb 30 g; natural", "tomato 2 each; chopped", "greek_yogurt 80 g; nonfat",
+    "self_rising_flour 70 g", "greek_yogurt 80 g; nonfat, for the naan", "baking_powder 0.25 tsp", "garlic 1 tsp; minced", "cilantro 0; to garnish"],
+  ["Marinate the chicken with the garlic, ginger, spices, lemon and yogurt.",
+   "Soften the onion in the butter with a little of the same spices, add the tomatoes, peanut butter and yogurt, cool 5 minutes and blend smooth.",
+   "Cook the chicken 4 minutes over high heat, lower the heat, add the sauce and simmer 2 to 3 minutes.",
+   "Knead the flour, yogurt, baking powder, garlic and a pinch of salt into a dough, roll thin and cook 2 to 3 minutes a side."],
+  servings=2, cook=25, cuisine="Indian-inspired", freezes=True, tip="Freeze the curry; the naan is best fresh.")
+
+J(JC, 36, "jc-high-protein-pesto-pasta", "High Protein Pesto Pasta", 548, [
+    "spinach 1 cup", "basil 0.5 cup", "olive_oil 1 tsp", "garlic 4 clove", "salt 1 tsp", "black_pepper 1 tsp", "parmesan 22 g", "light_cream_cheese 80 g",
+    "cashews 15 g", "lemon 1 each; juiced", "chicken_breast 300 g; 2 thin fillets", "garlic_powder 1 tsp", "paprika 1 tsp", "basil_dried 1 tsp",
+    "pasta 110 g ~pasta; spaghetti", "parmesan 0; to garnish"],
+  ["Boil the spaghetti 8 minutes, saving ½ cup of the water.", "Season the chicken on both sides and cook 5 minutes a side.",
+   "Blend the spinach, basil, oil, garlic, cream cheese, Parmesan, cashews, salt, pepper, lemon and pasta water into a pesto.",
+   "Toss the pesto and spaghetti in the pan on low and top with the chicken."],
+  servings=2, cook=20, cuisine="Italian-inspired")
+
+J(JC, 37, "jc-crispy-chicken-burgers", "Crispy Chicken Burgers", 441, [
+    "chicken_breast 200 g; 2 thin fillets", "paprika 1 tsp; smoked", "onion_powder 1 tsp", "garlic_powder 1 tsp", "cornflakes 50 g; crushed",
+    "paprika 1 tsp; smoked", "garlic_powder 1 tsp", "onion_powder 1 tsp", "egg 1 each", "light_mayo 30 g", "sriracha 15 g", "mustard 0.5 tsp",
+    "bun 2 each", "romaine 1 cup; leaves", "tomato 0.5 each; sliced", "light_cheddar 35 g; 2 slices", "pickles 30 g"],
+  ["Butterfly the chicken into thin fillets and season both sides.", "Dip in beaten egg, coat in seasoned cornflakes, and bake at 390°F for 18 to 20 minutes or air fry at 360°F for 18.",
+   "Mix the mayo, sriracha, mustard and garlic powder into a special sauce.",
+   "Build each toasted bun with sauce, lettuce, tomato, chicken, cheese and pickles."],
+  servings=2, cook=20, cuisine="American", fridge=3, freezes=False)
+
+J(JC, 38, "jc-buffalo-chicken-mac", "Buffalo Chicken Mac & Cheese", 532, [
+    "ff_cottage 150 g", "light_cream_cheese 200 g", "light_cheddar 30 g", "skim_milk 50 ml", "garlic_powder 1 tsp", "hot_sauce 75 g; buffalo",
+    "chicken_breast 330 g; 2 thin fillets", "paprika 1 tsp", "garlic_powder 1 tsp", "onion_powder 1 tsp", "salt 1 tsp", "black_pepper 1 tsp",
+    "olive_oil 1 tsp", "pasta 110 g ~pasta; macaroni"],
+  ["Season the chicken, cook 4 to 5 minutes a side and shred.",
+   "Blend the cottage cheese, cream cheese, buffalo sauce, cheddar, milk, garlic and onion powder for 2 minutes until smooth.",
+   "Boil the macaroni 8 minutes and drain.", "Mix the pasta, sauce and chicken over low heat."],
+  servings=2, cook=20, cuisine="American")
+
+J(JC, 39, "jc-honey-garlic-chicken", "Honey Garlic Chicken & Rice", 434, [
+    "chicken_breast 300 g; halved", "paprika 1 tbsp", "garlic_powder 1 tbsp", "black_pepper 1 tsp", "soy_sauce 1 tbsp",
+    "soy_sauce 2 tbsp; light, with 3 to 4 tbsp water", "honey 25 g", "rice_vinegar 2 tbsp", "red_pepper_flakes 0.5 tsp", "garlic 2 clove; chopped",
+    "red_onion 1 each; diced", "red_pepper 0.5 each; chopped", "white_rice_cooked 280 g", "scallion 0; to garnish", "sesame_seeds 0; to garnish"],
+  ["Season the chicken with the paprika, garlic powder, pepper and soy sauce.", "Mix the sauce: soy sauce and water, honey, vinegar and pepper flakes.",
+   "Cook the chicken 4 to 5 minutes a side, lower the heat, add the garlic and half the sauce and let it caramelize 2 to 3 minutes.",
+   "Soften the onion and pepper 2 minutes, add the rice and the rest of the sauce, and serve the chicken over it."],
+  servings=2, cook=20, cuisine="Asian-inspired")
+
+J(JC, 40, "jc-garlic-parmesan-wings", "Crispy Garlic Parmesan Wings", 89, [
+    "chicken_wings 275 g; about 500 g raw bone-in wings", "garlic_powder 1 tbsp", "onion_powder 1 tbsp", "oregano 1 tbsp", "paprika 1 tbsp",
+    "salt 1 tsp", "black_pepper 1 tsp", "baking_powder 1 tbsp", "garlic 3 clove; finely chopped", "parmesan 20 g; grated", "parsley 2 tbsp; chopped"],
+  ["Pat the wings very dry and toss with the spices and baking powder.",
+   "Spread on a rack, spray with oil and bake at 400°F for 30 minutes.",
+   "Toss the hot wings with the garlic, Parmesan and parsley."],
+  meals=("snack", "dinner"), servings=10, cook=30, cuisine="American", notes="Each serving is one wing piece.", fridge=3)
+
+J(JC, 41, "jc-sticky-sesame-wings", "Sticky Sesame Wings", 85, [
+    "chicken_wings 440 g; 16 wing pieces", "paprika 1 tbsp", "oregano 1 tbsp", "red_pepper_flakes 1 tsp", "garlic 4 clove; chopped",
+    "lime 1 each; juiced", "brown_sugar 15 g", "sesame_seeds 1 tbsp", "soy_sauce 40 ml; light", "parsley 0; to garnish"],
+  ["Pat the wings dry and toss with everything else; marinate overnight if you can.",
+   "Bake at 400°F for 30 minutes or air fry 15 to 18 minutes.", "Garnish with parsley."],
+  meals=("snack", "dinner"), servings=16, cook=30, cuisine="Asian-inspired", notes="Each serving is one wing piece.", fridge=3)
+
+J(JC, 42, "jc-chicken-fajita-bowl", "Chicken Fajita Bowl with Cilantro Lime Rice", 485, [
+    "chicken_breast 300 g; cubed", "onion_powder 1 tsp", "garlic_powder 1 tsp", "salt 1 tsp", "paprika 1 tbsp", "cumin 1 tsp", "chili_powder 1 tsp",
+    "lime 0.5 each; juiced", "avocado 100 g", "greek_yogurt 100 g; low-fat", "cilantro 0.5 cup", "garlic_powder 1 tsp", "water 25 g",
+    "white_rice_cooked 240 g", "lime 0.75 each; juiced", "cilantro 2 tbsp", "red_onion 0.5 each; sliced", "red_pepper 0.5 each; sliced",
+    "green_pepper 0.5 each; sliced", "black_beans 80 g", "corn 80 g"],
+  ["Toss the chicken with the spices and lime juice.", "Blend the avocado, yogurt, cilantro, garlic, salt and water into a green sauce.",
+   "Stir chopped cilantro and lime juice through the cooked rice.",
+   "Cook the chicken 4 minutes a side, then the onion and peppers with a little seasoning for 5 minutes.",
+   "Serve the rice with the chicken, peppers, beans, corn and green sauce."],
+  servings=2, cook=25, cuisine="Tex-Mex", tip=SAUCE_TIP,
+  notes="The book cooks 180 g of rice and serves 120 g cooked per bowl, so only the served rice is counted.")
+
+J(JC, 43, "jc-creamy-chicken-pasta", "Creamy Roasted Pepper Chicken Pasta", 488, [
+    "chicken_breast 300 g; cubed", "paprika 1 tsp", "garlic_powder 1 tsp", "basil_dried 1 tsp", "red_pepper_flakes 0.75 tsp", "salt 1 tsp",
+    "olive_oil 1 tsp", "garlic 4 clove", "red_pepper 1 each", "tomato 1 each", "light_cream_cheese 100 g", "basil 0.25 cup",
+    "pasta 130 g ~pasta; penne"],
+  ["Season the chicken. Boil the penne, saving ½ cup of the water.",
+   "Soften the garlic, pepper and tomato in the oil with seasoning for 5 minutes, then blend with the cream cheese, pasta water and basil.",
+   "Cook the chicken 8 minutes, then add the pasta and sauce and toss over low heat."],
+  servings=2, cook=25, cuisine="Italian-inspired")
+
+J(JC, 44, "jc-zinger-rice-box", "Crispy Zinger Chicken Rice Box", 506, [
+    "chicken_breast 320 g; 2 fillets", "paprika 2 tsp; smoked", "garlic_powder 2 tsp", "onion_powder 2 tsp", "salt 1 tsp", "chili_powder 1 tsp",
+    "cornflakes 60 g; crushed", "egg 0.5 each", "ff_yogurt 30 g", "light_mayo 20 g", "lemon 0; a squeeze",
+    "white_rice 120 g ~rice; basmati", "olive_oil 1 tsp", "onion 0.5 each; chopped", "red_pepper 0.5 each; chopped", "green_pepper 0.5 each; chopped",
+    "tomato_paste 50 g", "paprika 1 tsp", "cumin 1 tsp", "salt 1 tsp", "iceberg 1 cup; shredded", "corn 60 g"],
+  ["Season the chicken, dip in egg and coat in seasoned cornflakes. Bake or air fry at 380°F for 19 minutes.",
+   "Soften the onion and peppers in the oil, add the tomato paste, rice and spices, then 240 ml water. Simmer covered until cooked.",
+   "Mix the yogurt, mayo, garlic and onion powder and lemon into a garlic mayo.",
+   "Serve the chicken on the rice with lettuce, corn and garlic mayo."],
+  servings=2, cook=25, cuisine="American")
+
+J(JC, 45, "jc-creamy-tuscan-chicken-pasta", "Creamy Tuscan Chicken Pasta", 572, [
+    "chicken_breast 640 g; butterflied", "paprika 1 tbsp", "garlic_powder 1 tbsp", "onion_powder 1 tsp", "oregano 1 tbsp", "red_pepper_flakes 0.5 tsp",
+    "salt 1 tsp", "black_pepper 1 tsp", "olive_oil 3 tsp", "pasta 130 g ~pasta", "skim_milk 200 ml", "light_cream_cheese 100 g", "parmesan 25 g",
+    "italian_seasoning 1 tsp", "garlic 3 clove; chopped", "onion 0.5 each; finely diced", "cherry_tomato 50 g", "sundried_tomato 40 g",
+    "tomato_paste 40 g", "spinach 1 cup", "parsley 0; to garnish"],
+  ["Season the chicken. Boil the pasta 8 minutes, saving ½ cup of the water.",
+   "Blend the milk, cream cheese, Parmesan, herbs and pasta water.", "Cook the chicken 3 to 4 minutes a side and set aside.",
+   "Soften the garlic and onion, add the tomato paste and both tomatoes for a minute, turn off the heat and stir in the sauce until thick. Wilt in the spinach.",
+   "Add the pasta and chicken and simmer on low 4 to 5 minutes."],
+  servings=2, cook=25, cuisine="Italian-American",
+  notes="The book uses 2 chicken breasts for 2 servings, which is why the protein is so high.")
+
+J(JC, 46, "jc-crispy-chicken-fried-rice", "Crispy Chicken Fried Rice", 529, [
+    "chicken_breast 300 g; cubed", "garlic_powder 1 tsp", "onion_powder 1 tsp", "black_pepper 1 tsp", "paprika 1 tsp", "soy_sauce 1 tbsp",
+    "cornstarch 18 g", "mixed_veg 100 g", "egg 2 each", "egg_white 66 g; 2 whites", "white_rice_cooked 240 g", "soy_sauce 1 tbsp",
+    "oyster_sauce 1 tbsp", "sesame_oil 1 tsp", "scallion 0; to garnish"],
+  ["Toss the chicken with the spices, soy sauce and cornstarch and cook over high heat 2 to 3 minutes a side until crisp.",
+   "Cook the veg 2 minutes, scramble in the eggs, then add the rice, soy sauce, oyster sauce and sesame oil.",
+   "Toss with the chicken and green onion."],
+  servings=2, cook=20, cuisine="Chinese-inspired")

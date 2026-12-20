@@ -273,6 +273,9 @@ CAT = {
  "kimchi": ("11118", "kimchi", P, set(), {"cup": 150}),
  "bun": ("18350", "burger bun (light brioche)", B, {"gluten"}, {"each": 44}),
  "pita": ("18041", "pita or flatbread", B, {"gluten"}, {"each": 60}),
+ "chicken_wings": ("05100", "chicken wings", M, set(), {"each": 55}),
+ "mango_juice": ("09436", "mango juice or nectar", P, set(), {"cup": 251}),
+ "self_rising_flour": ("20082", "self-rising flour", BK, {"gluten"}, {"cup": 125, "tbsp": 7.8}),
  "cornflakes": ("08020", "corn flakes cereal", G, set(), {"cup": 28}),
  "tamarind": ("09322", "tamarind paste", C, set(), {"tbsp": 18}),
  "orange_juice": ("09206", "orange juice", P, set(), {"cup": 248, "tbsp": 15.5}),
@@ -349,6 +352,7 @@ NOTES = {
  "skirt": "USDA inside skirt steak.",
  "clams_can": "Counts the drained clams (about 85 g a can); the juice adds almost nothing.",
  "low_carb_tortilla": "Not in USDA SR28; typical label values used.",
+ "chicken_wings": "Amounts are the edible meat and skin, about 55% of the raw bone-in weight.",
  "crab": "USDA canned blue crab.",
 }
 
@@ -360,7 +364,7 @@ for _v in CAT.values():
     elif "tbsp" in _u and "tsp" not in _u:
         _u["tsp"] = round(_u["tbsp"] / 3, 2)
     # Jalal's Cookbook gives liquids in ml: 1 cup is about 240 ml, 1 tbsp about 15 ml.
-    if "ml" not in _u and (_v[2] in (C, D, F) or _v[0] is None or "juice" in _v[1]):
+    if "ml" not in _u and (_v[2] in (C, D, F) or _v[0] is None or "juice" in _v[1] or "broth" in _v[1] or "stock" in _v[1]):
         if "cup" in _u:
             _u["ml"] = round(_u["cup"] / 240, 3)
         elif "tbsp" in _u:
