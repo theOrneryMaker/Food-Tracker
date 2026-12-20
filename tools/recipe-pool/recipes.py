@@ -1035,3 +1035,7 @@ R("linguine-clam-sauce", "Linguine with Clam Sauce", ["dinner"], 4, [
   source=INBOX + "Allrecipes (PDF)", cuisine="Italian-American", prep=5, cook=15,
   notes="Add ½ cup chicken broth to stretch the sauce. Lemon-pepper linguine is good with it."),
 ]
+
+# Recipes from Josh's Jalal Sameja cookbooks live in cookbooks.py
+from cookbooks import COOKBOOK  # noqa: E402
+RECIPES += COOKBOOK

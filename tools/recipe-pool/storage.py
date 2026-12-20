@@ -111,3 +111,6 @@ STORAGE = {
     "microwave-baked-potato": (4, True, ""),
     "linguine-clam-sauce": (2, False, "Clams turn rubbery reheated; best within 2 days."),
 }
+
+from cookbooks import STORAGE as _COOKBOOK_STORAGE  # noqa: E402
+STORAGE.update(_COOKBOOK_STORAGE)
