@@ -2494,3 +2494,193 @@ J(JC, 106, "jc-golden-yellow-rice", "Golden Yellow Rice", 213, [
   ["Soften the onion, carrot and pepper in the oil 3 to 4 minutes.", "Toast the rice with the seasoning 2 to 3 minutes.",
    "Add the broth, bring to a light boil, cover and simmer 8 to 10 minutes."],
   meals=("side",), servings=4, cook=20, cuisine="Middle Eastern")
+
+# ---- Jalal's Cookbook: breakfast
+BF = dict(meals=("breakfast",), fridge=1, freezes=False)
+SPICY_MAYO = ["light_mayo 1 tbsp", "sriracha 1 tsp"]
+
+J(JC, 108, "jc-spicy-creamy-breakfast-wraps", "Spicy Creamy Egg Breakfast Wraps", 311, [
+    "egg 3 each; boiled, whole", "egg_white 99 g; whites of 3 more boiled eggs", "light_cream_cheese 80 g", "sriracha 1.5 tbsp", "red_onion 2 tbsp; chopped",
+    "parsley 1 tbsp", "sundried_tomato 15 g; optional", "salt 0.5 tsp", "black_pepper 0.5 tsp", "red_pepper_flakes 0.25 tsp",
+    "low_carb_tortilla 3 each", "iceberg 1 cup; shredded", "mozz_shredded 45 g"],
+  ["Boil 6 eggs for 8 minutes and peel. Keep 3 yolks and all the whites.",
+   "Mash the 3 yolks with the cream cheese, sriracha, onion, parsley, sun-dried tomato and seasoning, then fold in the chopped whites.",
+   "Fill the wraps with lettuce, egg mix and cheese, fold and toast in a pan."],
+  servings=3, cook=15, cuisine="American", **{**BF, "fridge": 2})
+
+J(JC, 109, "jc-crispy-potatoes-scrambled-eggs", "Crispy Potatoes & Scrambled Eggs", 451, [
+    "potato 250 g; small cubes", "salt 1 tsp", "black_pepper 0.5 tsp", "garlic_powder 1 tsp", "oregano 1 tsp", "paprika 1 tsp", "egg 2 each",
+    "egg_white 99 g; 3 whites", "olive_oil 1.5 tsp", SPICY_MAYO, "parsley 0; to garnish"],
+  ["Season the potato cubes and microwave 4 to 5 minutes until soft.", "Pan-fry in the oil 4 minutes, add paprika and cook 4 more until golden.",
+   "Scramble the eggs gently on low heat and serve with spicy mayo."],
+  servings=1, cook=15, cuisine="American", **BF)
+
+J(JC, 110, "jc-cheesecake-french-toast", "Strawberry Cheesecake French Toast", 446, [
+    "egg 2 each", "egg_white 66 g; 2 whites", "almond_milk 0.25 cup", "vanilla 1 tsp", "cinnamon 1 tsp", "ww_bread 2 slice",
+    "light_cream_cheese 80 g", "strawberries 0.5 cup; chopped", "jam 1 tsp; low sugar"],
+  ["Whisk the eggs, whites, milk, vanilla and cinnamon and soak the bread.", "Mix the cream cheese, strawberries and jam.",
+   "Cook the bread 2 minutes a side and layer with the strawberry cream."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 111, "jc-high-protein-egg-sandwich", "High Protein Egg Salad Sandwich", 324, [
+    "egg 2 each; boiled", "egg_white 132 g; whites of 4 more boiled eggs", "light_cream_cheese 2 tbsp", "salt 0.5 tsp", "black_pepper 0.5 tsp",
+    "onion_powder 0.5 tsp", "paprika 0.5 tsp", "scallion 2 each", "ww_bread 4 slice", "romaine 1 cup", "red_pepper_flakes 0; to taste"],
+  ["Boil 6 eggs 8 minutes; keep 2 yolks and all the whites.", "Mash the yolks with the cream cheese, seasoning and green onion, then fold in the chopped whites.",
+   "Pile onto toasted bread with lettuce."],
+  servings=2, cook=10, cuisine="American", **{**BF, "meals": ("breakfast", "lunch"), "fridge": 2})
+
+J(JC, 112, "jc-breakfast-wrap", "Turkey Bacon Breakfast Wrap", 446, [
+    "turkey_bacon 4 slice", "egg 1 each", "egg_white 99 g; 3 whites", "flour_tortilla 1 each; whole wheat", "spinach 1 cup", "tomato 0.5 each; 3 slices",
+    "avocado 50 g", SPICY_MAYO],
+  ["Crisp the turkey bacon, then pour the eggs over it.", "Lower the heat and lay the wrap on top; cook through and flip.",
+   "Add spinach, tomato, seasoning, avocado and spicy mayo, and fold."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 113, "jc-breakfast-pizza", "Tortilla Breakfast Pizza", 376, [
+    "low_carb_tortilla 1 each", "egg 2 each", "egg_white 66 g; 2 whites", "cherry_tomato 4 each; halved", "red_pepper 0.25 each", "red_onion 2 tbsp",
+    "salt 0.25 tsp", "oregano 0.5 tsp", "red_pepper_flakes 0; to taste", "mozz_shredded 25 g"],
+  ["Line a round pan with parchment and press in the tortilla.", "Pour in the eggs and top with the veg, seasoning and cheese.",
+   "Bake or air fry at 350°F for 10 minutes."],
+  servings=1, cook=10, cuisine="Italian-inspired", **BF)
+
+J(JC, 114, "jc-pancake-tacos", "Pancake Breakfast Tacos", 186, [
+    "oats 50 g", "greek_yogurt 125 g; nonfat", "egg 1 each", "egg_white 33 g", "baking_powder 1 tsp", "salt 0.1 tsp",
+    "egg 1 each; for the filling", "egg_white 99 g; 3 whites", "turkey_bacon 3 slice", "mozz_shredded 10 g", "sriracha 0; to taste"],
+  ["Blend the oats, yogurt, eggs, baking powder and salt into a batter.", "Cook small pancakes 1½ to 2 minutes a side.",
+   "Scramble the filling eggs, crisp the turkey bacon, and fill the pancakes with them, cheese and sriracha."],
+  servings=4, cook=15, cuisine="American", **BF, notes="A serving is one taco.")
+
+J(JC, 115, "jc-blt-egg-sandwich", "BLT Egg Sandwich", 490, [
+    "egg 1 each", "egg_white 82 g; 2 to 3 whites", "ww_bread 2 slice", "spinach 0.5 cup", "tomato 0.25 each; 2 slices", "turkey_bacon 4 slice",
+    "avocado 50 g", SPICY_MAYO, "red_pepper_flakes 0; to taste"],
+  ["Pour the eggs into a sprayed pan and lay both slices of bread on top; cook and flip.",
+   "Fold the egg edges in and add spinach, tomato, seasoning, turkey bacon, avocado and spicy mayo.", "Close the sandwich and toast both sides."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 116, "jc-cream-stuffed-french-toast", "Cream Stuffed French Toast", 570, [
+    "ww_bread 3 slice", "egg 2 each", "egg_white 0.5 cup", "almond_milk 0.25 cup", "vanilla 1 tsp", "cinnamon 1 tsp",
+    "light_cream_cheese 1 tbsp", "greek_yogurt 1 tbsp; vanilla", "jam 1 tsp; low sugar", "strawberries 0.5 cup; sliced"],
+  ["Whisk the eggs, whites, milk, vanilla and cinnamon and soak the bread.", "Cook 2 minutes a side.",
+   "Mix the cream cheese, yogurt and jam and layer with the toast and strawberries."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 117, "jc-loaded-breakfast-eggs", "Loaded Breakfast Eggs & Potatoes", 600, [
+    "egg 4 each", "potato 1 each; thin fries", "red_pepper 0.75 each", "onion 0.75 each", "jalapeno 1 each; red chile", "salt 1 tsp",
+    "black_pepper 1 tsp", "italian_seasoning 1 tsp", "paprika 1 tsp", "olive_oil 1 tbsp"],
+  ["Fry the potato strips in the oil 5 to 6 minutes, covered, until crisp.", "Add the onion, pepper and chile with the herbs and paprika for 2 to 3 minutes.",
+   "Crack in the eggs, season and cover until set."],
+  servings=1, cook=15, cuisine="American", **BF, notes="The calories assume 4 whole eggs; egg whites cut it a lot.")
+
+J(JC, 118, "jc-creamy-scrambled-eggs-toast", "Creamy Scrambled Eggs on Toast", 425, [
+    "egg 2 each", "egg_white 66 g; 2 whites", "light_cream_cheese 1 tbsp", "salt 0.25 tsp", "black_pepper 0.25 tsp", "ww_bread 2 slice",
+    "chives 0; to garnish", "honey 1 tsp; spicy or plain"],
+  ["Scramble the eggs on low heat until 80% done.", "Stir in the cream cheese until creamy and season.",
+   "Serve on toast with pepper flakes, chives and a drizzle of honey."],
+  servings=1, cook=5, cuisine="American", **BF)
+
+J(JC, 119, "jc-tiramisu-pancakes", "Tiramisu Protein Pancakes", 459, [
+    "oats 55 g", "whey_protein 1 scoop; vanilla", "baking_powder 0.5 tsp", "baking_soda 0.1 tsp", "maple 10 g", "instant_coffee 2 tsp; divided",
+    "almond_milk 120 ml", "greek_yogurt 135 g; nonfat vanilla", "cocoa 1 tsp"],
+  ["Blend the oats, protein, baking powder and soda, maple, a coffee shot (1 tsp instant coffee in a splash of milk) and the milk until smooth.",
+   "Cook 4 pancakes on medium-low, 2 minutes then 1.",
+   "Stack with a drizzle of coffee and the yogurt between layers, and dust with cocoa."],
+  servings=1, cook=10, cuisine="Italian-inspired", **BF)
+
+J(JC, 120, "jc-fluffy-pancakes", "Fluffy Thick Oat Pancakes", 431, [
+    "oats 60 g", "egg 1 each", "egg_white 66 g; 2 whites", "greek_yogurt 125 g; vanilla", "vanilla 1 tsp", "baking_powder 1 tsp",
+    "blueberries 0.25 cup", "strawberries 0.25 cup"],
+  ["Blend everything but the berries and rest the batter a couple of minutes.", "Cook ¼-cup pancakes on low, 1 to 1½ minutes a side.",
+   "Stack with berries and sugar-free syrup."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 121, "jc-high-protein-quesadilla", "High Protein Breakfast Quesadilla", 450, [
+    "egg 1 each", "egg_white 99 g; 3 whites", "low_carb_tortilla 1 each", "spinach 0.5 cup", "tomato 0.25 each; 3 slices", "turkey_bacon 4 slice",
+    "mozz_shredded 30 g", "sriracha 0; to taste", "italian_seasoning 0.5 tsp"],
+  ["Pour the eggs into a sprayed pan on low; after a minute lay the tortilla on top.", "Cook about 4 minutes, loosen and flip.",
+   "Layer spinach, tomato, turkey bacon, cheese, sriracha and herbs on one half, fold, and toast both sides."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 122, "jc-loaded-omelette", "Loaded Low Carb Omelette", 380, [
+    "egg 2 each", "egg_white 82 g; 2 to 3 whites", "almond_milk 0.25 cup", "turkey_bacon 4 slice", "cherry_tomato 6 each", "salt 0.25 tsp",
+    "paprika 0.25 tsp", "garlic_powder 0.25 tsp", "spinach 0.5 cup", "light_cream_cheese 20 g"],
+  ["Whisk the eggs with the milk.", "Crisp the turkey bacon, then cook the tomatoes with seasoning 2 minutes and wilt in the spinach, covered.",
+   "Stir the bacon and veg into the eggs, pour into the pan on low, dot with cream cheese and cook through (or finish under the broiler 2 minutes)."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 123, "jc-breakfast-pizza-2", "Spinach & Chile Breakfast Pizza", 500, [
+    "flour_tortilla 1 each; whole wheat", "egg 4 each", "jalapeno 1 each; chile", "tomato 0.5 each; chopped", "spinach 0.5 cup", "salt 0.25 tsp",
+    "paprika 0.25 tsp", "mozz_shredded 15 g"],
+  ["Press the tortilla into a baking dish with the edges up.", "Add the eggs, chile, tomato, spinach, cheese and seasoning.", "Bake at 350°F for 10 minutes."],
+  servings=1, cook=10, cuisine="Italian-inspired", **BF)
+
+J(JC, 124, "jc-cheesecake-overnight-oats", "Strawberry Cheesecake Overnight Oats", 395, [
+    "oats 35 g", "whey_protein 1 scoop; vanilla", "light_cream_cheese 65 g; divided", "ff_yogurt 60 g; divided", "jam 30 g; low sugar, divided",
+    "almond_milk 25 ml", "granola 12 g", "strawberries 0.25 cup"],
+  ["Mix the oats, protein, half the cream cheese and yogurt, half the jam and the milk.",
+   "Layer in a jar with granola, the rest of the cream cheese and yogurt mixed together, and jam.",
+   "Top with strawberries and granola, and chill 4 hours or overnight."],
+  servings=1, prep=5, cook=0, cuisine="American", **{**BF, "fridge": 3})
+
+J(JC, 125, "jc-original-overnight-oats", "Original Protein Overnight Oats", 400, [
+    "oats 0.5 cup", "almond_milk 0.33 cup", "greek_yogurt 0.5 cup; low-fat", "strawberries 0.25 cup", "whey_protein 1 scoop", "chia 1 tsp",
+    "kiwi 0.5 each; on top"],
+  ["Mix the oats, milk, yogurt, strawberries, protein and chia in a jar.", "Chill 3 hours or overnight and top with kiwi and more berries."],
+  servings=1, prep=5, cook=0, cuisine="American", **{**BF, "fridge": 3})
+
+J(JC, 126, "jc-breakfast-fried-rice", "Breakfast Fried Rice", 450, [
+    "egg 2 each", "egg_white 82 g; 2 to 3 whites", "turkey_bacon 3 slice", "white_rice_cooked 135 g", "onion 0.5 each; thin", "red_pepper 0.5 each",
+    "salt 1 tsp", "red_pepper_flakes 0.5 tsp", "parsley_dried 1 tsp", "scallion 0; to garnish"],
+  ["Cook the onion, pepper and turkey bacon in a sprayed pan, covered, until the bacon is crisp. Chop the bacon.",
+   "Scramble the eggs beside the veg on low heat.", "Add the rice, bacon and seasoning and cook 2 to 3 minutes."],
+  servings=1, cook=15, cuisine="Asian-inspired", **{**BF, "fridge": 2})
+
+J(JC, 127, "jc-banana-bread-overnight-oats", "Banana Bread Overnight Oats", 383, [
+    "oats 35 g", "banana 50 g; mashed", "ff_yogurt 30 g", "cinnamon 1 tsp", "walnuts 10 g", "whey_protein 1 scoop; vanilla", "almond_milk 60 ml"],
+  ["Stir everything together in a jar until creamy.", "Chill at least 4 hours and top with more walnuts and cinnamon."],
+  servings=1, prep=5, cook=0, cuisine="American", **{**BF, "fridge": 3})
+
+J(JC, 128, "jc-eggs-on-toast-my-way", "Eggs on Toast My Way", 450, [
+    "olive_oil 1 tsp", "egg 2 each", "egg_white 66 g; 2 whites", "salt 0.5 tsp", "red_pepper_flakes 0.5 tsp", "paprika 0.5 tsp", "ww_bread 2 slice",
+    "light_cream_cheese 30 g", "spinach 0.5 cup", "avocado 75 g", "sriracha 0; to taste"],
+  ["Cook the eggs with the seasoning.", "Spread the toast with cream cheese, add spinach, avocado and sriracha, and top with the eggs."],
+  servings=1, cook=5, cuisine="American", **BF)
+
+J(JC, 129, "jc-hi-pro-pancakes", "Hi-Pro Oat Pancakes", 100, [
+    "oats 1 cup", "greek_yogurt 1 cup; nonfat", "coconut_flour 0.25 cup", "whey_protein 1 scoop; vanilla", "egg 2 each", "baking_powder 1 tsp",
+    "baking_soda 1 tsp", "almond_milk 0.25 cup", "vanilla 1 tsp", "blueberries 0; to serve"],
+  ["Blend everything until completely smooth.", "Cook ¼-cup pancakes on medium about 2 minutes a side until golden.", "Serve with berries and low-sugar syrup."],
+  servings=9, cook=20, cuisine="American", **{**BF, "fridge": 3, "freezes": True}, notes="A serving is one pancake.")
+
+J(JC, 130, "jc-french-toast-muffins", "French Toast Muffins", 103, [
+    "white_bread 8 slice; low-calorie", "egg_white 1 cup", "almond_milk 1 cup", "whey_protein 1 scoop", "vanilla 1 tsp", "cinnamon 1 tsp",
+    "applesauce 40 g; a teaspoon per muffin"],
+  ["Whisk the egg whites, milk, protein, vanilla and cinnamon.", "Cube the bread and soak it in the mix.",
+   "Divide into 8 sprayed muffin cups, top each with a spoon of applesauce, and bake at 350°F for 20 to 25 minutes."],
+  servings=8, cook=25, cuisine="American", **{**BF, "fridge": 4, "freezes": True}, notes="A serving is one muffin.")
+
+J(JC, 131, "jc-breakfast-eggs-potato", "Breakfast Eggs & Potato Hash", 430, [
+    "potato 1 each; diced", "salt 0.5 tsp", "black_pepper 0.25 tsp", "paprika 0.5 tsp", "onion 0.5 each", "red_pepper 0.5 each", "tomato 1 each",
+    "egg 3 each", "egg_white 33 g", "spinach 0.5 cup", "sriracha 0; to taste"],
+  ["Fry the potato in a sprayed pan with salt, pepper and paprika about 10 minutes, covered.", "Add the onion and pepper for 2 minutes, then the tomato.",
+   "Scramble the eggs in the middle, mix it all together with the spinach, and serve with sriracha."],
+  servings=1, cook=15, cuisine="American", **BF)
+
+J(JC, 132, "jc-breakfast-scrambled-wrap", "Breakfast Scrambled Egg Wrap", 475, [
+    "egg 2.5 each", "low_carb_tortilla 1 each", "olive_oil 1 tsp", "onion 0.5 each", "red_pepper 0.5 each", "spinach 0.5 cup", "salt 0.5 tsp",
+    "garlic_powder 0.5 tsp", "paprika 0.5 tsp", "mozz_shredded 15 g", "avocado 75 g", "sriracha 0; to taste"],
+  ["Cook the onion and pepper in the oil with the seasoning 2 minutes, then add the spinach.", "Scramble the eggs beside the veg and mix together.",
+   "Fill the tortilla with the eggs, cheese, sriracha and avocado, and roll up."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 133, "jc-loaded-egg-sandwich", "Loaded Turkey Egg Sandwich", 500, [
+    "egg 2.5 each", "ww_bread 2 slice", "salt 0.25 tsp", "paprika 0.25 tsp", "deli_turkey 3 slice", "red_pepper 0.25 each", "spinach 0.5 cup",
+    "sriracha 0; to taste", "light_cheddar 20 g"],
+  ["Pour the eggs into a sprayed pan on low and lay both slices of bread on top.", "When nearly set, flip, fold the edges in and season.",
+   "Add turkey, pepper, greens, sriracha and cheese, fold over, and toast both sides until crisp."],
+  servings=1, cook=10, cuisine="American", **BF)
+
+J(JC, 134, "jc-sweet-potato-pancakes", "Sweet Potato Protein Pancakes", 520, [
+    "sweet_potato 400 g; 2 medium", "egg_white 1 cup", "vanilla 1 tsp", "salt 0.5 tsp", "cinnamon 1 tsp", "whey_protein 1 scoop; optional"],
+  ["Prick the sweet potatoes and microwave about 8 minutes, then peel and mash.", "Mix in the egg whites, vanilla, salt, cinnamon and protein until smooth.",
+   "Cook ¼-cup pancakes 2 minutes a side (about 7) and top with low-sugar syrup."],
+  servings=1, cook=20, cuisine="American", **{**BF, "fridge": 3, "freezes": True}, notes="The book counts all 7 pancakes as one serving.")
