@@ -271,6 +271,8 @@ CAT = {
  "mixed_veg": ("11583", "frozen mixed vegetables", FZ, set(), {"cup": 135}),
  "peas_carrots": ("11322", "frozen peas and carrots", FZ, set(), {"cup": 140}),
  "kimchi": ("11118", "kimchi", P, set(), {"cup": 150}),
+ "bun": ("18350", "burger bun (light brioche)", B, {"gluten"}, {"each": 44}),
+ "pita": ("18041", "pita or flatbread", B, {"gluten"}, {"each": 60}),
  "cornflakes": ("08020", "corn flakes cereal", G, set(), {"cup": 28}),
  "tamarind": ("09322", "tamarind paste", C, set(), {"tbsp": 18}),
  "orange_juice": ("09206", "orange juice", P, set(), {"cup": 248, "tbsp": 15.5}),
@@ -357,3 +359,9 @@ for _v in CAT.values():
         _u["tbsp"] = round(_u["tsp"] * 3, 2)
     elif "tbsp" in _u and "tsp" not in _u:
         _u["tsp"] = round(_u["tbsp"] / 3, 2)
+    # Jalal's Cookbook gives liquids in ml: 1 cup is about 240 ml, 1 tbsp about 15 ml.
+    if "ml" not in _u and (_v[2] in (C, D, F) or _v[0] is None or "juice" in _v[1]):
+        if "cup" in _u:
+            _u["ml"] = round(_u["cup"] / 240, 3)
+        elif "tbsp" in _u:
+            _u["ml"] = round(_u["tbsp"] / 15, 3)
