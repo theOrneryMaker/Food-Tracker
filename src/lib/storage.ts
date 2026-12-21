@@ -15,6 +15,7 @@ export const SHARED_KEYS = [
   'food-tracker:v1:plan',
   'food-tracker:v1:plan-settings',
   'food-tracker:v1:favorites',
+  'food-tracker:v1:liked',
   'food-tracker:v1:disliked',
   'food-tracker:v1:grocery-checks',
   'food-tracker:v1:grocery-extras',

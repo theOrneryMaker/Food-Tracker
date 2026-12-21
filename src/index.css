@@ -99,8 +99,10 @@ h3 { font-size: 1.05rem; font-weight: 800; margin: 1.4rem 0 0.5rem; }
 .icon.filled { fill: currentColor; }
 .sheet-actions { margin-left: auto; display: flex; gap: 8px; flex: none; }
 .sheet-actions .fav-btn { margin-left: 0; }
-.dislike-btn { flex: none; background: none; border: 1.5px solid rgb(255 255 255 / 0.45); border-radius: 50%; width: 42px; height: 42px; color: #fff; display: grid; place-items: center; padding: 0; }
+.like-btn, .dislike-btn { flex: none; background: none; border: 1.5px solid rgb(255 255 255 / 0.45); border-radius: 50%; width: 42px; height: 42px; color: #fff; display: grid; place-items: center; padding: 0; }
+.like-btn.on { color: var(--band); background: #fff; border-color: #fff; }
 .dislike-btn.on { background: var(--butter); border-color: var(--butter); color: var(--butter-ink); }
+.like-mark { color: var(--accent); display: inline-block; vertical-align: -2px; margin-right: 4px; }
 .dislike-mark { color: var(--muted); display: inline-block; vertical-align: -2px; margin-right: 4px; }
 .kept-out { background: var(--butter-soft); border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; font-size: 0.92rem; }
 .keeps { margin: 6px 0 0; font-size: 0.92rem; }
@@ -215,6 +217,11 @@ input[type='search'], input[type='number'], .add-extra input {
   background: var(--band); color: #fff;
 }
 .sheet-head h2 { margin: 0; font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+/* Three mark buttons leave no room for the recipe's name on a phone: give it its own line. */
+@media (max-width: 599px) {
+  .sheet-head:has(.sheet-actions) { flex-wrap: wrap; }
+  .sheet-head:has(.sheet-actions) h2 { order: 1; flex-basis: 100%; white-space: normal; padding: 0 4px 2px; }
+}
 .sheet-back { flex: none; display: inline-flex; align-items: center; gap: 2px; border: 0; background: rgb(255 255 255 / 0.15); color: #fff; border-radius: 999px; padding: 8px 14px 8px 8px; font-weight: 700; min-height: 42px; }
 .sheet-head button.link { color: #fff; }
 .sheet-head .toolbar { margin: 0; }

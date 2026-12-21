@@ -1,7 +1,7 @@
 import { STORAGE_PREFIXES } from './storage'
 
 /**
- * Backup and Restore: copies everything this device has saved (meal plans, favorites,
+ * Backup and Restore: copies everything this device has saved (meal plans, favorites, liked and
  * hidden recipes, settings, Eat Out lists and Google key) into one block of text, and
  * puts it back. Used to move from the website to the Android app, or to another phone.
  * The recipe list itself is left out: every copy of the app gets it from the website.
@@ -57,6 +57,7 @@ export function describeBackup(text: string): { ok: true; backup: Backup; summar
   const parts = [
     has('food-tracker:v1:plan') && b.data['food-tracker:v1:plan'] !== 'null' && 'the week plan',
     n('food-tracker:v1:favorites', 'favorite', 'favorites'),
+    n('food-tracker:v1:liked', 'liked recipe', 'liked recipes'),
     n('roulette:v1:tried', 'tried restaurant', 'tried restaurants'),
     has('roulette:v1:google-key') && b.data['roulette:v1:google-key'] !== '""' && 'the Google key',
   ].filter(Boolean)

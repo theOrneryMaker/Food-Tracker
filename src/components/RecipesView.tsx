@@ -15,6 +15,7 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
   const [meals, setMeals] = useState<string[]>([])
   const [profiles, setProfiles] = useState<string[]>([])
   const [favOnly, setFavOnly] = useState(false)
+  const [likedOnly, setLikedOnly] = useState(false)
   const [outOnly, setOutOnly] = useState(false)
   const [familyOnly, setFamilyOnly] = useState(false)
   const familyCount = RECIPES.filter((r) => isFamilyRecipe(r.id)).length
@@ -27,10 +28,11 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
         (meals.length === 0 || meals.some((m) => r.mealTypes.includes(m as never))) &&
         profiles.every((p) => r.profiles.includes(p)) &&
         (!favOnly || fav.ids.includes(r.id)) &&
+        (!likedOnly || fav.liked.includes(r.id)) &&
         (!outOnly || fav.disliked.includes(r.id)) &&
         (!familyOnly || isFamilyRecipe(r.id)),
     ).sort((a, b) => a.name.localeCompare(b.name))
-  }, [q, meals, profiles, favOnly, outOnly, familyOnly, fav.ids, fav.disliked])
+  }, [q, meals, profiles, favOnly, likedOnly, outOnly, familyOnly, fav.ids, fav.liked, fav.disliked])
   return (
     <>
       <Band>
@@ -52,6 +54,10 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
         <button type="button" className={favOnly ? 'chip on' : 'chip'} aria-pressed={favOnly} onClick={() => setFavOnly(!favOnly)}>
           <Icon name="heart" size={16} className={favOnly ? 'filled' : ''} />
           Favorites{fav.ids.length > 0 && ` (${fav.ids.length})`}
+        </button>
+        <button type="button" className={likedOnly ? 'chip on' : 'chip'} aria-pressed={likedOnly} onClick={() => setLikedOnly(!likedOnly)}>
+          <Icon name="thumbup" size={16} />
+          Liked{fav.liked.length > 0 && ` (${fav.liked.length})`}
         </button>
         <button type="button" className={outOnly ? 'chip on' : 'chip'} aria-pressed={outOnly} onClick={() => setOutOnly(!outOnly)}>
           <Icon name="thumbdown" size={16} />
@@ -84,6 +90,8 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
         ))}
         {list.length === 0 && <li className="muted empty-line">{favOnly && fav.ids.length === 0
             ? 'No favorites yet. Open a recipe and tap the heart to add one.'
+            : likedOnly && fav.liked.length === 0
+            ? 'No liked recipes yet. Open a recipe and tap the thumbs-up once you have tried and enjoyed it.'
             : outOnly && fav.disliked.length === 0
               ? 'Nothing kept out. Open a recipe and tap the thumbs-down to keep it out of the random rotation.'
               : familyOnly && familyCount === 0

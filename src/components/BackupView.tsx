@@ -40,7 +40,7 @@ export function BackupView() {
     <div className="backup">
       <h3>Backup and restore</h3>
       <p className="fine">
-        A backup copies everything saved on this phone (week plan, favorites, hidden recipes, settings, Eat Out lists and
+        A backup copies everything saved on this phone (week plan, favorites, liked and hidden recipes, settings, Eat Out lists and
         Google key) into one block of text, to keep or to move to another phone. With family sharing on you rarely need it.
       </p>
 
