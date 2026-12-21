@@ -245,7 +245,7 @@ export function RecipeDetail({
           Share
         </button>
         {onEdit && (
-          <button type="button" className="chip" onClick={onEdit}>
+          <button type="button" className="chip edit-btn" onClick={onEdit}>
             Edit this recipe
           </button>
         )}

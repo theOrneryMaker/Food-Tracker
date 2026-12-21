@@ -559,6 +559,7 @@ button.primary.big.sticky-go { position: sticky; bottom: calc(76px + env(safe-ar
 .family-note { font-size: 0.9rem; margin: 0 0 8px; }
 .recipe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .recipe-actions .chip { display: inline-flex; align-items: center; gap: 6px; }
+.recipe-actions .edit-btn { background: var(--butter); border-color: var(--butter); color: var(--butter-ink); }
 .share-note { margin: 8px 0 0; }
 .share-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 /* The recipe card drawn off screen while a PDF of it is made. */
