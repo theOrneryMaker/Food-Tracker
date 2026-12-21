@@ -32,7 +32,7 @@ export function SharingView() {
     return (
       <div className="sharing">
         <p>
-          <span aria-hidden="true">✅</span> Signed in as <strong>{state.email}</strong>. Your week plan, groceries, favorites, hidden recipes and Eat Out lists are shared with the family.
+          <span aria-hidden="true">✅</span> Signed in as <strong>{state.email}</strong>. Your week plan, groceries, favorites, liked and hidden recipes and Eat Out lists are shared with the family.
         </p>
         <p className="fine">
           {state.online ? `Up to date${when ? ` (checked ${when})` : ''}.` : "Offline right now. Changes are kept and sent when you're back online."}
@@ -46,7 +46,7 @@ export function SharingView() {
   return (
     <form className="sharing" onSubmit={(e) => void submit(e)}>
       <p className="intro">
-        Sign in to share the week plan, groceries, favorites, hidden recipes and Eat Out lists between your phones. Changes on one phone show up on the other.
+        Sign in to share the week plan, groceries, favorites, liked and hidden recipes and Eat Out lists between your phones. Changes on one phone show up on the other.
       </p>
       <p className="fine">
         Lists already shared replace the ones on this phone. Anything not shared yet (say, your tried list) is added from this phone.

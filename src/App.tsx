@@ -7,7 +7,7 @@ import { PlanView } from './components/PlanView'
 import { RecipesView } from './components/RecipesView'
 import { RecipeDetail } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
-import { DislikeButton, FavoriteButton } from './lib/favorites'
+import { DislikeButton, FavoriteButton, LikeButton } from './lib/favorites'
 import { printPage, onSharedText } from './lib/native'
 import { findUrl } from './lib/import/page'
 import type { AddStart } from './components/AddRecipe'
@@ -206,6 +206,7 @@ export default function App() {
         <Sheet title={recipe.name} onClose={() => setRecipeId(null)} action={
             <span className="sheet-actions">
               <DislikeButton id={recipe.id} name={recipe.name} />
+              <LikeButton id={recipe.id} name={recipe.name} />
               <FavoriteButton id={recipe.id} name={recipe.name} />
             </span>
           }>

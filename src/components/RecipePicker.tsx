@@ -26,13 +26,13 @@ export function RecipePicker({
     const fits = prepDays ? prepCandidates(RECIPES, profiles) : candidatesFor(RECIPES, meal, profiles)
     const base = all ? RECIPES : fits
     const needle = q.trim().toLowerCase()
-    // for a prep, ones that keep first; then favorites, others, kept-out last; then A to Z
+    // for a prep, ones that keep first; then favorites, liked, others, kept-out last; then A to Z
     const keeps = (r: Recipe) => (prepDays ? { ok: 0, freeze: 1, bad: 2 }[prepAdvice(r, prepDays).status] : 0)
-    const rank = (id: string) => (fav.ids.includes(id) ? 0 : fav.disliked.includes(id) ? 2 : 1)
+    const rank = (id: string) => (fav.ids.includes(id) ? 0 : fav.liked.includes(id) ? 1 : fav.disliked.includes(id) ? 3 : 2)
     return base
       .filter((r) => !needle || r.name.toLowerCase().includes(needle))
       .sort((a, b) => keeps(a) - keeps(b) || rank(a.id) - rank(b.id) || a.name.localeCompare(b.name))
-  }, [all, q, meal, profiles, prepDays, fav.ids, fav.disliked])
+  }, [all, q, meal, profiles, prepDays, fav.ids, fav.liked, fav.disliked])
   return (
     <div className="picker">
       <input type="search" placeholder="Search recipes" value={q} onChange={(e) => setQ(e.target.value)} />
