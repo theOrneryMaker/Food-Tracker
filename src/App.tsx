@@ -15,7 +15,7 @@ import { BackupView } from './components/BackupView'
 import { SharingView } from './components/SharingView'
 import { useSyncState } from './lib/syncStatus'
 import { EatOutView } from './roulette/EatOut'
-import { PrintMenu, PrintRecipes, type PrintInk, type PrintMode } from './components/PrintSheets'
+import { PrintMenu, PrintOneRecipe, PrintRecipes, type PrintInk, type PrintMode } from './components/PrintSheets'
 import { AppMark, Icon, type IconName } from './components/Icon'
 import { BandContext } from './components/Band'
 
@@ -65,7 +65,9 @@ export default function App() {
   const [settings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
   const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
-  const [printMode, setPrintMode] = useState<PrintMode | null>(null)
+  // 'one': a single recipe card, printed from the open recipe.
+  const [printMode, setPrintMode] = useState<PrintMode | 'one' | null>(null)
+  const [printOne, setPrintOne] = useState<{ id: string; servings: number } | null>(null)
   const [printCards, setPrintCards] = useState<string[] | undefined>(undefined)
   const [printInk, setPrintInk] = usePersistentState<PrintInk>('print-ink', () => 'color')
   const [printed, setPrinted] = usePersistentState<string[]>('printed-cards', () => [])
@@ -124,7 +126,7 @@ export default function App() {
   // Printing the menu or recipes: render that sheet, print, then go back.
   useEffect(() => {
     if (!printMode) return
-    document.body.dataset.print = printMode
+    document.body.dataset.print = printMode === 'one' ? 'recipes' : printMode
     // The week sheet prints sideways: calendar on the left half, shopping list on the right.
     const page = document.createElement('style')
     page.textContent = printMode === 'menu' ? '@page { size: letter landscape; margin: 0.35in; }' : ''
@@ -132,7 +134,7 @@ export default function App() {
     if (printMode === 'menu' && ignoresPageOrientation()) document.body.dataset.turnPage = ''
     // Wait for the sheet's fonts (the script title) before opening the print dialog.
     let cancelled = false
-    const name = printMode === 'menu' ? 'Weekly Meals' : 'Recipes'
+    const name = printMode === 'menu' ? 'Weekly Meals' : printMode === 'one' ? (getRecipe(printOne?.id ?? null)?.name ?? 'Recipe') : 'Recipes'
     const t = setTimeout(
       () =>
         void document.fonts.ready
@@ -148,6 +150,7 @@ export default function App() {
       page.remove()
       delete document.body.dataset.turnPage
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- printOne is set together with printMode
   }, [printMode])
 
   return (
@@ -226,6 +229,10 @@ export default function App() {
               setRecipeId(null)
               setAddStart({ editId: recipe.id })
             }}
+            onPrint={(servings) => {
+              setPrintOne({ id: recipe.id, servings })
+              setPrintMode('one')
+            }}
           />
         </Sheet>
       )}
@@ -245,6 +252,9 @@ export default function App() {
     </div>
     {plan && printMode === 'menu' && <PrintMenu plan={plan} ink={printInk} />}
     {plan && printMode === 'recipes' && <PrintRecipes plan={plan} ink={printInk} only={printCards} />}
+    {printMode === 'one' && printOne && getRecipe(printOne.id) && (
+      <PrintOneRecipe recipe={getRecipe(printOne.id)!} servings={printOne.servings} ink={printInk} />
+    )}
     </>
   )
 }

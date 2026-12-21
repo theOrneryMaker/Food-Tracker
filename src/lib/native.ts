@@ -104,3 +104,78 @@ export function onSharedText(fn: (text: string) => void): () => void {
     void handle?.remove()
   }
 }
+
+/** Our own small Android plugin that opens Android's Share menu (ShareOutPlugin.java). */
+const ShareOut = registerPlugin<{
+  share(options: { title: string; text: string }): Promise<void>
+  shareFile(options: { title: string; name: string; type: string; data: string }): Promise<void>
+}>('ShareOut')
+
+/**
+ * Share text with the phone's Share menu (texts, email, chat apps). On a computer browser
+ * with no Share menu, copies the text instead. Says which happened, or 'cancelled'.
+ */
+export async function shareText(title: string, text: string): Promise<'shared' | 'copied' | 'cancelled'> {
+  if (isNativeApp) {
+    await ShareOut.share({ title, text })
+    return 'shared'
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text })
+      return 'shared'
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled'
+      // Anything else (not allowed here): fall back to copying.
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    // Older browsers, or no clipboard permission: copy through a hidden text box.
+    const box = document.createElement('textarea')
+    box.value = text
+    box.style.position = 'fixed'
+    box.style.opacity = '0'
+    document.body.append(box)
+    box.select()
+    const ok = document.execCommand('copy')
+    box.remove()
+    if (!ok) throw new Error('Copying is not allowed here.')
+  }
+  return 'copied'
+}
+
+/**
+ * Share a file (such as a recipe PDF) with the phone's Share menu. Where the browser can't
+ * share files (most computers), downloads it instead. Says which happened, or 'cancelled'.
+ */
+export async function shareFile(title: string, file: File): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  if (isNativeApp) {
+    const data = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '')
+      reader.onerror = () => reject(reader.error)
+      reader.readAsDataURL(file)
+    })
+    await ShareOut.shareFile({ title, name: file.name, type: file.type, data })
+    return 'shared'
+  }
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ title, files: [file] })
+      return 'shared'
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled'
+    }
+  }
+  const url = URL.createObjectURL(file)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = file.name
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  return 'downloaded'
+}
