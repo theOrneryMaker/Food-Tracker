@@ -23,9 +23,9 @@ describe('buildGroceryList', () => {
     const items = buildGroceryList(plan, getRecipe).flatMap((a) => a.items)
     const bacon = items.find((i) => i.key === 'bacon')!
     expect(bacon.amounts).toEqual([{ unit: 'lb', quantity: 2 }])
-    expect(itemAmountText(bacon)).toBe('2 lb')
+    expect(itemAmountText(bacon, 'imperial')).toBe('2 lb')
     const salt = items.find((i) => i.key === 'salt')!
-    expect(itemAmountText(salt)).toBe('to taste (optional)')
+    expect(itemAmountText(salt, 'imperial')).toBe('to taste (optional)')
   })
 
   it('skips water and orders aisles like a store', () => {
@@ -38,7 +38,7 @@ describe('buildGroceryList', () => {
   it('exports only what is left to buy', () => {
     const plan = planOf(['green-bean-bacon-salad'], 8)
     const aisles = buildGroceryList(plan, getRecipe)
-    const text = groceryText(aisles, { bacon: true }, [{ id: 'e1', name: 'milk' }])
+    const text = groceryText(aisles, { bacon: true }, [{ id: 'e1', name: 'milk' }], 'imperial')
     expect(text).not.toContain('bacon')
     expect(text).toContain('red onion: 1')
     expect(text).toContain('canned cut green beans: 4 cans')

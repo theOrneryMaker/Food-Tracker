@@ -3,10 +3,11 @@ import type { Recipe, WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { plannedRecipes, prepAdvice } from '../lib/planner'
-import { dayRange, formatAmount, formatBatches, round, storageText } from '../lib/format'
+import { dayRange, formatBatches, round, storageText } from '../lib/format'
 import { buildGroceryList, itemAmountText, type ExtraItem } from '../lib/grocery'
 import { Icon } from './Icon'
 import { amountText } from '../lib/share'
+import { useUnits } from '../lib/units'
 import { DishIcon, toneFor } from './DishIcon'
 
 export type PrintMode = 'menu' | 'recipes'
@@ -99,6 +100,7 @@ function useShoppingList(ref: React.RefObject<HTMLElement | null>) {
  * Every day keeps its row, so blank days print as space to write in.
  */
 export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: PrintInk }) {
+  const [units] = useUnits()
   const ref = useRef<HTMLElement>(null)
   useFitText(ref, 10, 6)
   useShoppingList(ref)
@@ -157,7 +159,7 @@ export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: Print
                   <li key={i.key}>
                     <span className="box" />
                     <span>
-                      {i.name} <small>{itemAmountText(i)}</small>
+                      {i.name} <small>{itemAmountText(i, units)}</small>
                     </span>
                   </li>
                 ))}
@@ -203,6 +205,7 @@ function useFitCards(ref: React.RefObject<HTMLElement | null>) {
 
 /** The week's recipes as half-page cards, two per sheet, with amounts scaled for the household. */
 export function PrintRecipes({ plan, ink = 'color', only }: { plan: WeekPlan; ink?: PrintInk; only?: string[] }) {
+  const [units] = useUnits()
   const ref = useRef<HTMLElement>(null)
   useFitCards(ref)
   return (
@@ -242,7 +245,7 @@ export function PrintRecipes({ plan, ink = 'color', only }: { plan: WeekPlan; in
           <h2>Ingredients</h2>
           <ul>
             {r.ingredients.map((i, idx) => {
-              const amt = batches === 1 && i.displayQuantity ? `${i.displayQuantity} ${i.unit === 'each' ? '' : i.unit}` : formatAmount(i.quantity * batches, i.unit)
+              const amt = amountText(i, batches, units)
               return (
                 <li key={idx}>
                   <b>{amt}</b> {i.name}
@@ -272,6 +275,7 @@ export function PrintRecipes({ plan, ink = 'color', only }: { plan: WeekPlan; in
 
 /** One recipe as a half-page card (top half of the sheet), at the servings chosen on screen. */
 export function PrintOneRecipe({ recipe: r, servings, ink = 'color' }: { recipe: Recipe; servings: number; ink?: PrintInk }) {
+  const [units] = useUnits()
   const ref = useRef<HTMLElement>(null)
   useFitCards(ref)
   const factor = servings / r.servings
@@ -293,7 +297,7 @@ export function PrintOneRecipe({ recipe: r, servings, ink = 'color' }: { recipe:
             <ul>
               {r.ingredients.map((i, idx) => (
                 <li key={idx}>
-                  <b>{amountText(i, factor)}</b> {i.name}
+                  <b>{amountText(i, factor, units)}</b> {i.name}
                   {i.note && `, ${i.note}`}
                   {i.optional && ' (optional)'}
                 </li>

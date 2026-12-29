@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Macros, Recipe } from '../types'
 import { NUTRITION_SOURCE, isFamilyRecipe, profileLabel, starterRecipe } from '../lib/recipes'
-import { formatAmount, round, storageText } from '../lib/format'
+import { round, storageText } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
 import { AddToPlan, type PlanAccess } from './AddToPlan'
 import { Icon } from './Icon'
-import { recipeText } from '../lib/share'
+import { amountText, recipeText } from '../lib/share'
+import { G_PER_OZ, formatWeight, useUnits } from '../lib/units'
+import { UnitSwitch } from './UnitSwitch'
 import { shareFile, shareText } from '../lib/native'
 import { PrintOneRecipe } from './PrintSheets'
 
@@ -50,11 +52,13 @@ export function RecipeDetail({
   /** Print this recipe as one card, at the servings shown. */
   onPrint?: (servings: number) => void
 }) {
-  const [grams, setGrams] = useState('')
+  const [units] = useUnits()
+  const [portion, setPortion] = useState('')
+  useEffect(() => setPortion(''), [units]) // 200 g must not turn into 200 oz
   const [servings, setServings] = useState(recipe.servings)
   const factor = servings / recipe.servings
   const scaled = servings !== recipe.servings
-  const g = parseFloat(grams)
+  const g = parseFloat(portion) * (units === 'imperial' ? G_PER_OZ : 1)
   const per100 = recipe.nutrition.per100g
   const time = recipe.prepMinutes + recipe.cookMinutes
   const { isDisliked } = useFavorites()
@@ -67,7 +71,7 @@ export function RecipeDetail({
     setChoosing(false)
     setShareNote('')
     try {
-      const how = await shareText(recipe.name, recipeText(recipe, servings))
+      const how = await shareText(recipe.name, recipeText(recipe, servings, units))
       if (how === 'copied') setShareNote('Recipe copied. Paste it into a text or email.')
     } catch {
       setShareNote('Couldn’t share this recipe. Try again.')
@@ -154,11 +158,11 @@ export function RecipeDetail({
           </tr>
         </thead>
         <tbody>
-          <MacroRow label="Per serving" m={recipe.nutrition.perServing} sub={`about ${recipe.servingWeightG} g`} />
+          <MacroRow label="Per serving" m={recipe.nutrition.perServing} sub={`about ${formatWeight(recipe.servingWeightG, units)}`} />
           <MacroRow
             label={scaled ? `For ${servings} servings` : 'Whole recipe'}
             m={scale(recipe.nutrition.total, factor)}
-            sub={`about ${round(recipe.totalWeightG * factor)} g`}
+            sub={`about ${formatWeight(recipe.totalWeightG * factor, units)}`}
           />
           <MacroRow label="Per 100 g" m={per100} />
         </tbody>
@@ -170,10 +174,11 @@ export function RecipeDetail({
             type="number"
             inputMode="decimal"
             min="0"
-            placeholder="grams"
-            value={grams}
-            onChange={(e) => setGrams(e.target.value)}
+            placeholder={units === 'imperial' ? 'ounces' : 'grams'}
+            value={portion}
+            onChange={(e) => setPortion(e.target.value)}
           />
+          {units === 'imperial' ? 'oz' : 'g'}
           <output>{g > 0 ? `${round((per100.kcal * g) / 100)} kcal` : ''}</output>
         </span>
       </label>
@@ -201,6 +206,7 @@ export function RecipeDetail({
           </div>
         </div>
       </div>
+      <UnitSwitch />
       {scaled && (
         <p className="scaled-note">
           Scaled ×{round(factor, 2)} from {recipe.servings} servings. Steps still say the original amounts.{' '}
@@ -213,11 +219,7 @@ export function RecipeDetail({
         {recipe.ingredients.map((i, idx) => (
           <li key={idx}>
             <span className="amt">
-              {scaled && i.quantity > 0
-                ? formatAmount(i.quantity * factor, i.unit)
-                : i.displayQuantity
-                  ? `${i.displayQuantity} ${i.unit === 'each' ? '' : i.unit}`
-                  : formatAmount(i.quantity, i.unit)}
+              {amountText(i, factor, units)}
             </span>{' '}
             {i.name}
             {i.note && <span className="note">, {i.note}</span>}
