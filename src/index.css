@@ -570,6 +570,7 @@ button.primary.big.sticky-go { position: sticky; bottom: calc(76px + env(safe-ar
 .ink-switch { display: inline-grid; grid-auto-flow: column; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
 .ink-switch button { border: 0; background: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
 .ink-switch button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.unit-switch { margin: 10px 0 4px; }
 .ink-dot { width: 14px; height: 14px; border-radius: 50%; }
 .ink-dot.color { background: conic-gradient(var(--band) 0 33%, var(--tomato) 0 66%, var(--butter) 0); }
 .ink-dot.bw { background: linear-gradient(90deg, #111 50%, #fff 50%); border: 1.5px solid #111; }

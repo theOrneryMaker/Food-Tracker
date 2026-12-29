@@ -1,6 +1,6 @@
 import type { Recipe, WeekPlan } from '../types'
 import { plannedRecipes } from './planner'
-import { formatAmount } from './format'
+import { formatAmounts, type UnitSystem } from './units'
 
 export const AISLE_ORDER = [
   'Produce',
@@ -84,9 +84,9 @@ export function buildGroceryList(plan: WeekPlan, getRecipe: (id: string) => Reci
   }))
 }
 
-export function itemAmountText(item: GroceryItem): string {
+export function itemAmountText(item: GroceryItem, units: UnitSystem): string {
   if (item.toTaste || item.amounts.length === 0) return item.optional ? 'to taste (optional)' : 'to taste'
-  return item.amounts.map((a) => formatAmount(a.quantity, a.unit)).join(' + ')
+  return formatAmounts(item.amounts, units)
 }
 
 export interface ExtraItem {
@@ -99,13 +99,14 @@ export function groceryText(
   aisles: GroceryAisle[],
   have: Record<string, boolean>,
   extras: ExtraItem[],
+  units: UnitSystem,
 ): string {
   const lines: string[] = ['Grocery list', '']
   for (const { aisle, items } of aisles) {
     const need = items.filter((i) => !have[i.key])
     if (!need.length) continue
     lines.push(aisle.toUpperCase())
-    for (const i of need) lines.push(`☐ ${i.name}: ${itemAmountText(i)}`)
+    for (const i of need) lines.push(`☐ ${i.name}: ${itemAmountText(i, units)}`)
     lines.push('')
   }
   const extraNeed = extras.filter((e) => !have[e.id])

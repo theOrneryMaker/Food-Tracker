@@ -5,6 +5,8 @@ import { buildGroceryList, groceryText, itemAmountText, type ExtraItem } from '.
 import { plannedRecipes } from '../lib/planner'
 import { prepName } from '../types'
 import { formatBatches } from '../lib/format'
+import { useUnits } from '../lib/units'
+import { UnitSwitch } from './UnitSwitch'
 import { usePersistentState } from '../lib/storage'
 
 interface Checks {
@@ -17,6 +19,7 @@ export function GroceryView({ plan }: { plan: WeekPlan }) {
   const [extras, setExtras] = usePersistentState<ExtraItem[]>('grocery-extras', () => [])
   const [hideHave, setHideHave] = usePersistentState('grocery-hide-have', () => false)
   const [newItem, setNewItem] = useState('')
+  const [units] = useUnits()
   const [status, setStatus] = useState('')
 
   const aisles = useMemo(() => (buildGroceryList(plan, getRecipe)), [plan])
@@ -29,7 +32,7 @@ export function GroceryView({ plan }: { plan: WeekPlan }) {
   const allItems = aisles.flatMap((a) => a.items)
   const total = allItems.length + extras.length
   const haveCount = allItems.filter((i) => have[i.key]).length + extras.filter((e) => have[e.id]).length
-  const text = () => groceryText(aisles, have, extras)
+  const text = () => groceryText(aisles, have, extras, units)
 
   const share = async () => {
     const body = text()
@@ -77,6 +80,7 @@ export function GroceryView({ plan }: { plan: WeekPlan }) {
         </button>
       </div>
       {status && <p className="status no-print" role="status">{status}</p>}
+      <UnitSwitch />
       <div className="row-between no-print">
         <label className="check-line">
           <input type="checkbox" checked={hideHave} onChange={(e) => setHideHave(e.target.checked)} /> Hide what's on hand
@@ -103,7 +107,7 @@ export function GroceryView({ plan }: { plan: WeekPlan }) {
                       {i.name}
                       <small>{i.recipes.join(', ')}</small>
                     </span>
-                    <span className="g-amt">{itemAmountText(i)}</span>
+                    <span className="g-amt">{itemAmountText(i, units)}</span>
                   </label>
                 </li>
               ))}
