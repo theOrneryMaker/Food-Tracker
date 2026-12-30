@@ -62,16 +62,18 @@ export function Icon({ name, size = 20, className, label }: { name: IconName; si
   )
 }
 
-/** The app icon: a plate between a fork and a knife. */
+/** The app icon: a tomato on a plate, between a fork and a knife (drawing: tools/app-icon/icon.svg). */
 export function AppMark({ size = 36 }: { size?: number }) {
   return (
     <svg className="app-mark" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <rect width="100" height="100" rx="24" fill="var(--band-deep)" />
-      <circle cx="50" cy="50" r="25" fill="#fff" />
-      <circle cx="50" cy="50" r="18" fill="none" stroke="var(--band-deep)" strokeOpacity="0.3" strokeWidth="1.5" />
-      <g stroke="#fff" strokeLinecap="round" fill="none">
-        <path d="M15 26v12M20 26v12M25 26v12M15 38q5 6 10 0M20 42v32" strokeWidth="3.5" />
-        <path d="M82 26c6 8 6 20 1 24v24" strokeWidth="5" />
+      <g transform="translate(3.5 3.5) scale(.93)">
+        <path fill="#fff" transform="translate(15 50) scale(.98)" d="M-7-23.5a1.7 1.7 0 0 1 3.4 0V-11h1.9v-12.5a1.7 1.7 0 0 1 3.4 0V-11h1.9v-12.5a1.7 1.7 0 0 1 3.4 0V-9C7-4 4.4-2 2.4-.6L3 22a3 3 0 0 1-6 0L-2.4-.6C-4.4-2-7-4-7-9z"/>
+        <path fill="#fff" transform="translate(85 50) scale(.98)" d="M-3.4-23.6c0-1.6 1.6-2 2.8-.9C4-20.5 5.6-12 5.2 1.5c0 .9-.6 1.5-1.5 1.5H2.6L3 22a3 3 0 0 1-6 0z"/>
+        <circle cx="50" cy="50" r="24.5" fill="#fff"/>
+        <circle cx="50" cy="50" r="17.15" fill="none" stroke="#ffcb47" strokeWidth="1.7"/>
+        <circle cx="50" cy="51.5" r="10.5" fill="#d9482a"/>
+        <path fill="#1f7a4d" stroke="#1f7a4d" strokeLinejoin="round" d="M50 45.5c-2-3-5-3.5-7.5-2.5 1.5 2.5 4.5 3.5 7.5 2.5zM50 45.5c2-3 5-3.5 7.5-2.5-1.5 2.5-4.5 3.5-7.5 2.5zM50 45.5c-1-2-.8-4 0-6 .8 2 1 4 0 6z"/>
       </g>
     </svg>
   )
