@@ -125,7 +125,7 @@ export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: Print
             return (
               <li key={i} className={`day-${i % 3}${meals.length ? '' : ' blank'}`}>
                 <span className="day-block">{DAY_SHORT[i]}</span>
-                {main ? <DishIcon recipe={main} tone="print" size={22} /> : <span className="dish tone-print" />}
+                {main ? <DishIcon recipe={main} tone="print" size={22} /> : <span className="dish tone-print">{meals.length > 0 && <Icon name="pencil" size={20} />}</span>}
                 <div className="day-meals fit">
                   {meals.map((m) => {
                     const r = getRecipe(d.meals[m]!.recipeId)
@@ -133,7 +133,7 @@ export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: Print
                     const prep = prepOf(m)
                     return (
                       <p key={m}>
-                        <b className={`tone-${toneFor(type)}`}>{cap(type)}</b> {r?.name ?? '—'}
+                        <b className={`tone-${toneFor(type)}`}>{cap(type)}</b> {d.meals[m]!.text ?? r?.name ?? '—'}
                         {prep && <small> · {prepName(prep)}</small>}
                       </p>
                     )

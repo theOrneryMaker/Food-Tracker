@@ -102,7 +102,9 @@ export interface UsualServings {
 }
 
 export interface PlannedMeal {
-  recipeId: string | null // null only in weeks saved by older versions
+  recipeId: string | null // null: typed in (see text), or nothing matched in a week from an older version
+  /** What the person typed for a meal that isn't a recipe: "Leftovers", "Pizza night". */
+  text?: string
   /** Servings for this meal (older plans: WeekPlan.people). */
   servings?: number
   /** The kind of food it was picked for, so swapping it stays with that kind. */

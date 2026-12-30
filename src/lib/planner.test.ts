@@ -12,6 +12,7 @@ import {
   pickPrep,
   pickRecipe,
   placeMeal,
+  placeText,
   plannedRecipes,
   prepAdvice,
   prepDays,
@@ -82,6 +83,31 @@ describe('adding meals to days', () => {
       expect(slot.kinds).toEqual(['vegetarian'])
       expect(next.days[1]).toBe(p.days[1])
     }
+  })
+})
+
+describe('typed meals', () => {
+  const typed = () => placeText(placeText(dinners(), 4, 'dinner', 'Pizza night'), 5, 'lunch', 'Leftovers')
+
+  it('take a spot without adding cooking or shopping, and survive saving', () => {
+    const p = typed()
+    expect(p.days[4].meals).toEqual({ dinner: { recipeId: null, text: 'Pizza night' } })
+    expect(plannedRecipes(p, getRecipe)).toHaveLength(6)
+    expect(emptySpots(p, ['dinner'], ALL)).toEqual([])
+    expect(readPlan(p)).toBe(p)
+    // converting a week from an older version keeps them too
+    expect(readPlan({ ...p, locked: false } as WeekPlan)!.days.map((d) => d.meals)).toEqual(p.days.map((d) => d.meals))
+    expect(moveDay(p, 5, 6).days[6].meals.lunch).toEqual({ recipeId: null, text: 'Leftovers' })
+  })
+
+  it('a recipe can take their place, with the usual servings', () => {
+    expect(placeMeal(typed(), 4, 'dinner', 'lentil-soup', 3).days[4].meals.dinner).toEqual({ recipeId: 'lentil-soup', servings: 3 })
+  })
+
+  it('are left out of a new week', () => {
+    const next = newRecipes(RECIPES, typed(), seeded(2))
+    expect(next.days[4]).toMatchObject({ enabled: false, meals: {} })
+    expect(Object.keys(next.days[5].meals)).toEqual(['dinner'])
   })
 })
 

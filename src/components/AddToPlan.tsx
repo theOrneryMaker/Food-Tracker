@@ -93,8 +93,8 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
         <p className="hint">
           {prepKey
             ? `This becomes the lunch for ${dayRange(covered)}${current && current.id !== recipe.id ? ` instead of ${current.name}` : ''}.`
-            : current
-              ? `Replaces ${current.name}.`
+            : current || slot?.text
+              ? `Replaces ${slot?.text ?? current?.name}.`
               : `Nothing planned for ${DAY_NAMES[day]} ${label} yet.`}
           {!recipe.mealTypes.includes(mealTypeOf(meal)) && ` This recipe is usually a ${recipe.mealTypes.join(' or ')}.`}
         </p>

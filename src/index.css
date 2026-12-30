@@ -428,7 +428,7 @@ input[type='search'], input[type='number'], .add-extra input {
 .week-rows li.blank { background: none; border: 1.5px dashed #c9d6ce; }
 .week-rows li.blank .dish { visibility: hidden; }
 .week-rows .day-meals { overflow: hidden; align-self: stretch; font-size: var(--fit-font, 10pt); line-height: 1.25; display: flex; flex-direction: column; justify-content: center; }
-.week-rows .day-meals p { margin: 0 0 1.5pt; }
+.week-rows .day-meals p { margin: 0 0 1.5pt; overflow-wrap: anywhere; }
 .week-rows .day-meals b { font-weight: 800; font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 3pt; color: var(--pg); }
 .week-rows .day-meals b.tone-dinner { color: var(--pt); }
 .week-rows .day-meals b.tone-breakfast { color: var(--pb-ink); }
@@ -488,6 +488,9 @@ input[type='search'], input[type='number'], .add-extra input {
 .bottom-sheet .stepper button { width: 44px; height: 44px; }
 .bottom-sheet .primary.big { margin-top: 0; }
 .sheet-recipe { font-size: 1.15rem; }
+.type-own { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.type-own .text-in { margin: 6px 0 0; min-height: 48px; font-size: 1rem; }
+.meal-row strong { overflow-wrap: anywhere; }
 .kinds-label { font-weight: 700; margin-bottom: -6px; }
 .picker { display: flex; flex-direction: column; gap: 12px; }
 .picker input[type='search'], .picker .check-line, .picker .recipe-list, .picker .warn { margin: 0; }

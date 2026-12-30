@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, 
 import type { PrepKey, UsualServings, WeekMeal, WeekPlan } from '../types'
 import { DAY_NAMES, PREP_KEYS, WEEK_MEALS, mealName, mealTypeOf, prepName, prepOf } from '../types'
 import { RECIPES, getRecipe } from '../lib/recipes'
-import { emptyPlan, moveDay, newRecipes, pickPrep, pickRecipe, placeMeal, prepDays, removeMeal, rerollSlot, setPrep, slotServings, togglePrepDay, usageOf } from '../lib/planner'
+import { emptyPlan, moveDay, newRecipes, pickPrep, pickRecipe, placeMeal, placeText, prepDays, removeMeal, rerollSlot, setPrep, slotServings, togglePrepDay, usageOf } from '../lib/planner'
 import { round } from '../lib/format'
 import { GroceryView } from './GroceryView'
 import { Sheet } from './Sheet'
 import { BottomSheet } from './BottomSheet'
+import { TypeOwn } from './TypeOwn'
 import { RecipePicker } from './RecipePicker'
 import { FillSheet, KeepsLine, MealSheet, NewWeekSheet, PrepsSheet, SHORT_DAYS, UsualSheet, prepNote } from './PlanSheets'
 import type { PrintInk, PrintMode } from './PrintSheets'
@@ -136,6 +137,16 @@ export function PlanView({
         const current = plan.days[day].meals[meal]
         return (
           <BottomSheet title={`${mealName(meal)} on ${DAY_NAMES[day]}`} onClose={close}>
+            {(meal === 'breakfast' || meal === 'dinner') && !current?.text && (
+              <TypeOwn
+                label="Type your own"
+                action="Add"
+                onSave={(text) => {
+                  change(placeText(plan, day, meal, text))
+                  close()
+                }}
+              />
+            )}
             <RecipePicker
               meal={mealTypeOf(meal)}
               startKinds={current?.kinds ?? []}
@@ -303,6 +314,8 @@ export function PlanView({
           const kcal = (m: WeekMeal) => getRecipe(day.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0
           // With both preps on one day each person eats one of them, so count their average.
           const bothPreps = meals.includes('prepA') && meals.includes('prepB')
+          // Typed meals have no calories, so a day with one has no honest total.
+          const typed = meals.some((m) => day.meals[m]!.text)
           const dayKcal = meals.reduce((sum, m) => sum + (bothPreps && prepOf(m) ? kcal(m) / 2 : kcal(m)), 0)
           return (
             <section key={di} data-day={di} aria-label={DAY_NAMES[di]} className={'day-row' + dragClass(di)} style={dragStyle(di)}>
@@ -312,7 +325,8 @@ export function PlanView({
               </div>
               <div className="day-main">
                 {meals.map((m) => {
-                  const recipe = getRecipe(day.meals[m]!.recipeId)
+                  const slot = day.meals[m]!
+                  const recipe = getRecipe(slot.recipeId)
                   const type = mealTypeOf(m)
                   const prep = prepOf(m)
                   return (
@@ -321,10 +335,10 @@ export function PlanView({
                         <small className={`tone-${toneFor(type)}`}>{prep ? `Lunch, ${prepName(prep).toLowerCase()}` : mealName(m)}</small>
                         <strong>
                           {recipe && <RecipeMark id={recipe.id} />}
-                          {recipe?.name ?? 'Recipe not found'}
+                          {slot.text ?? recipe?.name ?? 'Recipe not found'}
                         </strong>
                       </span>
-                      <span className="muted">for {slotServings(plan, day.meals[m]!)}</span>
+                      {!slot.text && <span className="muted">for {slotServings(plan, slot)}</span>}
                     </button>
                   )
                 })}
@@ -334,7 +348,7 @@ export function PlanView({
                       + {mealName(a)}
                     </button>
                   ))}
-                  {meals.length > 0 && <span className="muted day-kcal">≈ {round(dayKcal)} kcal each</span>}
+                  {meals.length > 0 && !typed && <span className="muted day-kcal">≈ {round(dayKcal)} kcal each</span>}
                 </div>
               </div>
             </section>

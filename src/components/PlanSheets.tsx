@@ -2,13 +2,14 @@ import { useState } from 'react'
 import type { PrepKey, UsualServings, WeekMeal, WeekPlan } from '../types'
 import { DAY_NAMES, PREP_KEYS, mealName, mealTypeOf, prepName, prepOf } from '../types'
 import { PROFILES, RECIPES, getRecipe } from '../lib/recipes'
-import { batchesFor, candidatesFor, clearPrep, emptySpots, fillSpots, prepAdvice, prepDays, prepServings, slotServings, setServings, togglePrepDay, type Spot } from '../lib/planner'
+import { batchesFor, candidatesFor, clearPrep, emptySpots, fillSpots, placeText, prepAdvice, prepDays, prepServings, slotServings, setServings, togglePrepDay, type Spot } from '../lib/planner'
 import { dayRange, formatBatches, round, storageText } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
 import { BottomSheet } from './BottomSheet'
 import { ChipGroup, toggle } from './Chips'
 import { Icon } from './Icon'
 import { Stepper } from './Stepper'
+import { TypeOwn } from './TypeOwn'
 
 export const SHORT_DAYS = DAY_NAMES.map((d) => d.slice(0, 3))
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6]
@@ -65,8 +66,19 @@ function DayChips({ label, on, here, onToggle }: { label: string; on: number[]; 
 /** Both lunch preps, with the days each covers. Opened from a day, that day is outlined. */
 export function PrepsSheet({ plan, usual, day, onChange, onChoose, onClose }: { plan: WeekPlan; usual: UsualServings; day?: number; onChange: (p: WeekPlan) => void; onChoose: (key: PrepKey) => void; onClose: () => void }) {
   const any = PREP_KEYS.some((k) => plan.prep?.[k])
+  const needsLunch = day !== undefined && !(['lunch', 'prepA', 'prepB'] as const).some((m) => plan.days[day].enabled && plan.days[day].meals[m])
   return (
     <BottomSheet title={day === undefined ? 'Lunch preps' : `Lunch on ${DAY_NAMES[day]}`} onClose={onClose}>
+      {needsLunch && (
+        <TypeOwn
+          label="Type your own"
+          action="Add"
+          onSave={(text) => {
+            onChange(placeText(plan, day, 'lunch', text))
+            onClose()
+          }}
+        />
+      )}
       {day !== undefined && any && <p className="flush">Tap {SHORT_DAYS[day]} on the lunch you want.</p>}
       {PREP_KEYS.map((key) => {
         const batch = plan.prep?.[key]
@@ -136,12 +148,35 @@ export function MealSheet({
 }) {
   const slot = plan.days[day].meals[meal]
   if (!slot) return null
+  const title = `${DAY_NAMES[day]} ${mealTypeOf(meal)}`
+  if (slot.text && (meal === 'breakfast' || meal === 'lunch' || meal === 'dinner'))
+    return (
+      <BottomSheet title={title} onClose={onClose}>
+        <TypeOwn
+          label="Your own words"
+          start={slot.text}
+          action="Save"
+          onSave={(text) => {
+            onChange(placeText(plan, day, meal, text))
+            onClose()
+          }}
+        />
+        {meal !== 'lunch' && (
+          <button type="button" className="pill" onClick={onChoose}>
+            Choose a recipe instead
+          </button>
+        )}
+        <button type="button" className="pill remove" onClick={onRemove}>
+          Remove from {DAY_NAMES[day]}
+        </button>
+      </BottomSheet>
+    )
   const recipe = getRecipe(slot.recipeId)
   const prep = prepOf(meal)
   const servings = slotServings(plan, slot)
   const batch = recipe && !prep ? formatBatches(batchesFor(recipe, servings)) : ''
   return (
-    <BottomSheet title={`${DAY_NAMES[day]} ${mealTypeOf(meal)}`} onClose={onClose}>
+    <BottomSheet title={title} onClose={onClose}>
       <div>
         <strong className="sheet-recipe">{recipe?.name ?? 'Recipe not found'}</strong>
         {recipe && (
