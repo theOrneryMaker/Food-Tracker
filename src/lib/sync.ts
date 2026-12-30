@@ -10,6 +10,7 @@ import {
 } from 'firebase/auth'
 import {
   connectFirestoreEmulator,
+  deleteDoc,
   doc,
   getDoc,
   getDocFromServer,
@@ -23,6 +24,8 @@ import {
   type Firestore,
   type Unsubscribe,
 } from 'firebase/firestore'
+import { forgetUnsent, photoSent, PHOTOS_KEY, unsentPhotos } from './photos'
+import { readPhoto, type StoredPhoto } from './photoStore'
 import { applyRemote, onLocalChange, readRaw, SHARED_KEYS } from './storage'
 import { setSyncState } from './syncStatus'
 
@@ -36,6 +39,8 @@ import { setSyncState } from './syncStatus'
  *   key's saved JSON as text. The last change wins. A value too big for one document (the
  *   family recipes, once the cookbooks are in) is split across <key>~part0, <key>~part1, …;
  *   the key's own document then holds only how many parts there are and an id that ties them together.
+ * - Recipe photos are one small document each, photo~<recipe id>, fetched when a phone first shows
+ *   them (lib/photos.ts), so opening the app doesn't read hundreds of documents.
  * - Shared data wins: a phone that signs in takes whatever is already shared, and shares
  *   only what the family doesn't have yet (so the first phone to sign in shares everything).
  *
@@ -71,6 +76,7 @@ if (emulator) connectFirestoreEmulator(db, '127.0.0.1', 8080)
 
 const keyDoc = (key: string) => doc(db, 'households', HOUSEHOLD, 'data', key)
 const partDoc = (key: string, i: number) => doc(db, 'households', HOUSEHOLD, 'data', `${key}~part${i}`)
+const photoDoc = (id: string) => doc(db, 'households', HOUSEHOLD, 'data', `photo~${id}`)
 const householdDoc = () => doc(db, 'households', HOUSEHOLD)
 
 /** Cut a value into pieces that each fit in one document. */
@@ -180,6 +186,7 @@ async function start(user: User) {
           if (!snap.metadata.fromCache) {
             lastSync = new Date().toISOString()
             show(true)
+            if (key === PHOTOS_KEY && !snap.metadata.hasPendingWrites) void sendPhotos()
           }
         },
         () => show(false),
@@ -222,6 +229,47 @@ export async function resetPassword(email: string): Promise<string> {
 
 export function signOut() {
   void fbSignOut(auth)
+}
+
+/** One recipe's photo from the family database, or null when it isn't there or nobody is signed in. */
+export async function fetchPhoto(id: string): Promise<StoredPhoto | null> {
+  if (!auth.currentUser) return null
+  const snap = await getDoc(photoDoc(id))
+  const v: unknown = snap.get('v')
+  const data: unknown = snap.get('data')
+  return typeof v === 'string' && typeof data === 'string' ? { v, data } : null
+}
+
+let sending = false
+/** Send photos the database hasn't confirmed yet, a few at a time. Whatever fails is tried again next time. */
+export async function sendPhotos(): Promise<void> {
+  if (sending || !auth.currentUser) return
+  sending = true
+  const failed = new Set<string>()
+  try {
+    for (;;) {
+      const next = Object.entries(unsentPhotos()).filter(([id, v]) => !failed.has(`${id}@${v}`)).slice(0, 5)
+      if (!next.length || !auth.currentUser) return
+      await Promise.all(
+        next.map(async ([id, v]) => {
+          try {
+            const p = await readPhoto(id)
+            if (p?.v !== v) return forgetUnsent(id)
+            await setDoc(photoDoc(id), { v, data: p.data, updatedAt: serverTimestamp() })
+            photoSent(id, v)
+          } catch {
+            failed.add(`${id}@${v}`)
+          }
+        }),
+      )
+    }
+  } finally {
+    sending = false
+  }
+}
+
+export function deletePhoto(id: string) {
+  if (auth.currentUser) void deleteDoc(photoDoc(id)).catch(() => {})
 }
 
 /** A short-lived proof of sign-in for our own small server (the recipe page relay), or null when signed out. */

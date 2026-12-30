@@ -4,7 +4,7 @@ import { DAY_NAMES, mealTypeOf, prepName } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { plannedRecipes } from '../lib/planner'
 import { cardKey } from './PrintSheets'
-import { DishIcon } from './DishIcon'
+import { DishThumb } from './DishPhoto'
 import { Icon } from './Icon'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
@@ -53,7 +53,7 @@ export function PrintCards({ plan, printed, onForget, onPrint }: { plan: WeekPla
             <li key={k}>
               <label>
                 <input type="checkbox" checked={chosen.includes(k)} onChange={() => flip(k)} />
-                <DishIcon recipe={c.recipe} />
+                <DishThumb recipe={c.recipe} />
                 <span className="recipe-text">
                   <strong>
                     {c.prep && `${prepName(c.prep)}: `}

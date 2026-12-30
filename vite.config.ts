@@ -20,7 +20,11 @@ export default defineConfig({
     !forApp && VitePWA({
       registerType: 'autoUpdate',
       // ./roulette/ is a small page that forwards the old Restaurant Roulette address to the Eat Out tab.
-      workbox: { navigateFallbackDenylist: [/\/roulette\//] },
+      workbox: { 
+        navigateFallbackDenylist: [/\/roulette\//],
+        // Stock recipe photos are kept as they're seen instead of all downloaded up front.
+        runtimeCaching: [{ urlPattern: /\/photos\/[^/]+\.jpg$/, handler: 'CacheFirst', options: { cacheName: 'recipe-photos', expiration: { maxEntries: 300 } } }],
+      },
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'Meal Planner',

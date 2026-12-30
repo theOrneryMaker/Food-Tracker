@@ -7,7 +7,7 @@ import { ChipGroup, toggle } from './Chips'
 import { RecipeMark, useFavorites } from '../lib/favorites'
 import { Band } from './Band'
 import { Icon } from './Icon'
-import { DishIcon, toneFor } from './DishIcon'
+import { DishThumb } from './DishPhoto'
 
 interface Filters {
   q: string
@@ -117,7 +117,7 @@ export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string
         {list.map((r) => (
           <li key={r.id}>
             <button type="button" onClick={() => openRecipe(r.id)}>
-              <DishIcon recipe={r} tone={toneFor(r.mealTypes.includes('dinner') ? 'dinner' : (r.mealTypes[0] ?? ''))} />
+              <DishThumb recipe={r} />
               <span className="recipe-text">
                 <strong>
                   <RecipeMark id={r.id} />

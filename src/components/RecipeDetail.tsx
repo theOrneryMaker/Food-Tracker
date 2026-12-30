@@ -5,6 +5,7 @@ import { round, storageText, whole } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
 import { AddToPlan, type PlanAccess } from './AddToPlan'
 import { Icon } from './Icon'
+import { RecipePhoto } from './DishPhoto'
 import { amountText, recipeText } from '../lib/share'
 import { G_PER_OZ, formatWeight, useUnits } from '../lib/units'
 import { UnitSwitch } from './UnitSwitch'
@@ -118,6 +119,7 @@ export function RecipeDetail({
   }, [makingPdf, recipe, servings])
   return (
     <article className="recipe-detail">
+      <RecipePhoto recipe={recipe} />
       {isDisliked(recipe.id) && (
         <p className="kept-out with-icon">
           <Icon name="thumbdown" size={18} />
