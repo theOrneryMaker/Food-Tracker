@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import type { PlanSettings, PlannableMeal, Recipe, WeekPlan } from '../types'
+import type { PlannableMeal, Recipe, UsualServings, WeekPlan } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, mealName, mealTypeOf, prepOf } from '../types'
 import { getRecipe } from '../lib/recipes'
-import { placeRecipe, prepDays } from '../lib/planner'
+import { emptyPlan, placeMeal, prepDays, usualFor } from '../lib/planner'
 import { dayRange } from '../lib/format'
 import { Icon } from './Icon'
 
@@ -11,15 +11,14 @@ const SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 export interface PlanAccess {
   plan: WeekPlan | null
   setPlan: (p: WeekPlan) => void
-  settings: PlanSettings
-  setSettings: (s: PlanSettings) => void
+  usual: UsualServings
   /** Go to the Plan tab. */
   showPlan: () => void
 }
 
-/** From a recipe: pick a day and meal, put the recipe there and lock it. */
+/** From a recipe: pick a day and meal, put the recipe there. */
 export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAccess }) {
-  const { plan, setPlan, settings, setSettings, showPlan } = access
+  const { plan, setPlan, usual, showPlan } = access
   const [open, setOpen] = useState(false)
   const [day, setDay] = useState<number | null>(null)
   const [meal, setMeal] = useState<PlannableMeal>(() => PLANNABLE_MEALS.find((m) => recipe.mealTypes.includes(mealTypeOf(m))) ?? 'dinner')
@@ -29,7 +28,7 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
     return (
       <div className="add-to-plan card">
         <p className="flush">
-          <Icon name="check" /> Added to {done} and locked.
+          <Icon name="check" /> Added to {done}.
         </p>
         <div className="toolbar">
           <button type="button" onClick={showPlan}>
@@ -59,9 +58,7 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
   const label = mealName(meal).toLowerCase()
   const add = () => {
     if (day === null) return
-    const next = placeRecipe(plan, settings, day, meal, recipe.id)
-    setPlan(next.plan)
-    if (next.settings !== settings) setSettings(next.settings)
+    setPlan(placeMeal(plan ?? emptyPlan(usual), day, meal, recipe.id, usualFor(usual, meal)))
     setDone(prepKey ? `${label} (${dayRange(covered)})` : `${DAY_NAMES[day]} ${label}`)
     setOpen(false)
   }
@@ -97,10 +94,9 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
           {prepKey
             ? `This becomes the lunch for ${dayRange(covered)}${current && current.id !== recipe.id ? ` instead of ${current.name}` : ''}.`
             : current
-              ? `Replaces ${current.name}${slot?.locked ? ' (locked)' : ''}.`
+              ? `Replaces ${current.name}.`
               : `Nothing planned for ${DAY_NAMES[day]} ${label} yet.`}
           {!recipe.mealTypes.includes(mealTypeOf(meal)) && ` This recipe is usually a ${recipe.mealTypes.join(' or ')}.`}
-          {plan?.locked && ' Your week is locked; this still changes it.'}
         </p>
       )}
       <button type="button" className="primary big" disabled={day === null} onClick={add}>
@@ -108,7 +104,7 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
           'Pick a day'
         ) : (
           <>
-            <Icon name="lock" /> Add to {DAY_NAMES[day]} {label} and lock
+            Add to {DAY_NAMES[day]} {label}
           </>
         )}
       </button>

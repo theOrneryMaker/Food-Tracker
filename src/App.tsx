@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
-import type { PlanSettings, Theme, WeekPlan } from './types'
-import { defaultSettings, readPlan, readSettings } from './lib/planner'
+import type { Theme, UsualServings, WeekPlan } from './types'
+import { readPlan, usualFrom, type OldSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
 import { PlanView } from './components/PlanView'
@@ -62,9 +62,10 @@ export default function App() {
     if (START_TAB) setTab(START_TAB)
   }, [setTab])
   const tab: Tab = isTab(savedTab) ? savedTab : 'plan' // older versions also had a Groceries tab
-  const [savedSettings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
+  const [oldSettings] = usePersistentState<OldSettings | null>('plan-settings', () => null)
+  const [savedUsual, setUsual] = usePersistentState<UsualServings | null>('usual-servings', () => null)
   const [savedPlan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
-  const settings = useMemo(() => readSettings(savedSettings), [savedSettings])
+  const usual = useMemo(() => savedUsual ?? usualFrom(oldSettings), [savedUsual, oldSettings])
   const plan = useMemo(() => readPlan(savedPlan), [savedPlan])
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   // 'one': a single recipe card, printed from the open recipe.
@@ -183,7 +184,7 @@ export default function App() {
       <div className="app-body">
       <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
         {tab === 'plan' && (
-          <PlanView settings={settings} setSettings={setSettings} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={print} ink={printInk} setInk={setPrintInk} printed={printed} />
+          <PlanView usual={usual} setUsual={setUsual} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={print} ink={printInk} setInk={setPrintInk} printed={printed} />
         )}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} addRecipe={() => setAddStart({})} />}
         {tab === 'eatout' && <EatOutView />}
@@ -221,8 +222,7 @@ export default function App() {
             planAccess={{
               plan,
               setPlan,
-              settings,
-              setSettings,
+              usual,
               showPlan: () => {
                 setRecipeId(null)
                 setTab('plan')
