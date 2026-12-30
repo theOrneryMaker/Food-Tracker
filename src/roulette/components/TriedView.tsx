@@ -1,18 +1,17 @@
 import { useMemo, useState } from 'react'
-import type { Place, TriedEntry } from '../types'
+import type { TriedEntry } from '../types'
 import { Stars } from './Stars'
 import { niceDate } from '../lib/format'
 
 interface Props {
   tried: Record<string, TriedEntry>
-  places: Map<string, Place>
   onOpen: (id: string) => void
   onUpdate: (id: string, patch: Partial<TriedEntry>) => void
 }
 
 type Sort = 'recent' | 'rating' | 'cuisine'
 
-export function TriedView({ tried, places, onOpen, onUpdate }: Props) {
+export function TriedView({ tried, onOpen, onUpdate }: Props) {
   const [sort, setSort] = useState<Sort>('recent')
   const rows = useMemo(() => {
     const list = Object.entries(tried).map(([id, t]) => ({ id, t, last: t.visits[t.visits.length - 1] ?? '' }))
@@ -37,9 +36,9 @@ export function TriedView({ tried, places, onOpen, onUpdate }: Props) {
       <p className="muted intro">
         {rows.length} place{rows.length === 1 ? '' : 's'}, {cuisines.size} cuisine{cuisines.size === 1 ? '' : 's'} tried.
       </p>
-      <div className="chips">
+      <div className="chips" role="group" aria-label="Sort by">
         {(['recent', 'rating', 'cuisine'] as Sort[]).map((s) => (
-          <button key={s} type="button" className={`chip ${sort === s ? 'on' : ''}`} onClick={() => setSort(s)}>
+          <button key={s} type="button" className={`chip ${sort === s ? 'on' : ''}`} aria-pressed={sort === s} onClick={() => setSort(s)}>
             {s === 'recent' ? 'Most recent' : s === 'rating' ? 'Best rated' : 'By cuisine'}
           </button>
         ))}
@@ -47,7 +46,7 @@ export function TriedView({ tried, places, onOpen, onUpdate }: Props) {
       <ul className="list">
         {rows.map(({ id, t, last }) => (
           <li key={id} className="card tried-row">
-            <button type="button" className="row-main" onClick={() => places.has(id) && onOpen(id)}>
+            <button type="button" className="row-main" onClick={() => onOpen(id)}>
               <span className="row-title">{t.name}</span>
               <span className="muted">
                 {t.cuisine} · {last ? niceDate(last) : ''}

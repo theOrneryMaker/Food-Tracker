@@ -4,6 +4,7 @@ import { round } from '../lib/format'
 import { draftTotals, lineFor, weigh, type Draft, type DraftLine } from '../lib/import/draft'
 import { foodById, searchFoods, type Food } from '../lib/import/foods'
 import { ChipGroup, toggle } from './Chips'
+import { Icon } from './Icon'
 
 const MEALS: { id: MealType; label: string }[] = [
   { id: 'breakfast', label: 'Breakfast' },
@@ -40,7 +41,7 @@ function FoodSearch({ foods, start, onPick }: { foods: Food[]; start: string; on
   const found = useMemo(() => (q.trim().length >= 2 ? searchFoods(foods, q, 10) : []), [foods, q])
   return (
     <div className="food-search">
-      <input type="search" autoFocus placeholder="Search foods (e.g. sour cream)" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input type="search" autoFocus aria-label="Search foods" placeholder="Search foods (e.g. sour cream)" value={q} onChange={(e) => setQ(e.target.value)} />
       <ul>
         {found.map(({ food }) => (
           <li key={food.id}>
@@ -75,12 +76,13 @@ function LineRow({ line, foods, onChange, onRemove }: { line: DraftLine; foods: 
           onBlur={() => text.trim() !== line.text && onChange(lineFor(foods, text.trim()))}
         />
         <button type="button" className="icon-btn" aria-label={`Remove ${line.name}`} onClick={onRemove}>
-          ✕
+          <Icon name="close" size={18} />
         </button>
       </div>
       <div className="ing-match">
         <button type="button" className="link" onClick={() => setPicking(!picking)}>
-          {food ? food.name : line.quantity > 0 ? '⚠ Not counted: pick a food' : 'Not counted'}
+          {!food && line.quantity > 0 && <Icon name="alert" size={16} className="inline-icon" />}
+          {food ? food.name : line.quantity > 0 ? 'Not counted: pick a food' : 'Not counted'}
         </button>
         {food && (
           <label className="ing-grams">
@@ -179,7 +181,7 @@ export function RecipeForm({
           />
         ))}
       </ul>
-      <textarea rows={draft.lines.length ? 2 : 6} placeholder={'Add ingredients, one per line:\n2 cups flour\n1 tsp salt'} value={newLines} onChange={(e) => setNewLines(e.target.value)} />
+      <textarea aria-label="Add ingredients, one per line" rows={draft.lines.length ? 2 : 6} placeholder={'Add ingredients, one per line:\n2 cups flour\n1 tsp salt'} value={newLines} onChange={(e) => setNewLines(e.target.value)} />
       <button type="button" className="chip" disabled={!newLines.trim()} onClick={addLines}>
         + Add {newLines.split('\n').filter((t) => t.trim()).length > 1 ? 'these lines' : 'ingredient'}
       </button>
@@ -190,7 +192,7 @@ export function RecipeForm({
           {' '}· protein {round(tot.protein / s)} g · carbs {round(tot.carbs / s)} g · fat {round(tot.fat / s)} g · whole recipe {round(tot.kcal)} kcal
         </span>
         {tot.uncounted > 0 && <p className="warn">{tot.uncounted} {tot.uncounted === 1 ? 'line isn’t' : 'lines aren’t'} counted yet.</p>}
-        {toCheck > 0 && <p className="warn">{toCheck} {toCheck === 1 ? 'line needs' : 'lines need'} a look (marked ⚠).</p>}
+        {toCheck > 0 && <p className="warn">{toCheck} {toCheck === 1 ? 'line needs' : 'lines need'} a look (outlined in orange).</p>}
       </div>
 
       <label className="field-label" htmlFor="rf-steps">Steps (a blank line between steps)</label>

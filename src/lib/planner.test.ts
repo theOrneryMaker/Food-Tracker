@@ -5,6 +5,7 @@ import {
   candidatesFor,
   clearPrep,
   emptyPlan,
+  plannedAmount,
   emptySpots,
   fillSpots,
   moveDay,
@@ -302,5 +303,15 @@ describe('reading what older versions saved', () => {
     expect(p).not.toHaveProperty('locked')
     expect(plannedRecipes(p, getRecipe).map((c) => [c.recipe.id, c.prep])).toEqual([['lentil-soup', 'B'], ['ground-beef-noodle-bowls', undefined], ['green-bean-bacon-salad', undefined]])
     expect(readPlan(p)).toBe(p)
+  })
+})
+
+describe('plannedAmount', () => {
+  it('opens a planned recipe at what the shopping list buys for', () => {
+    const recipe = RECIPES.find((r) => r.servings === 4 && r.mealTypes.includes('dinner'))!
+    const amount = (n: number) => plannedAmount(placeMeal(empty(), 0, 'dinner', recipe.id, n), 0, 'dinner', recipe)
+    expect(amount(4)).toEqual({ planned: 4, makes: 4 })
+    expect(amount(6)).toEqual({ planned: 6, makes: 6 })
+    expect(amount(5)).toEqual({ planned: 5, makes: 6 }) // half batches
   })
 })

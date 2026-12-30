@@ -1,21 +1,16 @@
-import { useEffect, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { usePanel } from '../lib/panels'
 import { Icon } from './Icon'
 
-/** Full-height panel that slides over the app; closes with the back button or Escape. */
+/** Full-height panel that slides over the app; closes with Back or Escape. */
 export function Sheet({ title, onClose, children, action }: { title: string; onClose: () => void; children: ReactNode; action?: ReactNode }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    document.body.classList.add('sheet-open')
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.classList.remove('sheet-open')
-    }
-  }, [onClose])
-  return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label={title}>
+  const panel = useRef<HTMLDivElement>(null)
+  usePanel(panel, onClose, title)
+  return createPortal(
+    <div ref={panel} className="sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
       <header className="sheet-head">
-        <button type="button" className="sheet-back" onClick={onClose} aria-label="Close">
+        <button type="button" className="sheet-back" onClick={onClose}>
           <Icon name="back" size={22} />
           Back
         </button>
@@ -23,6 +18,7 @@ export function Sheet({ title, onClose, children, action }: { title: string; onC
         {action}
       </header>
       <div className="sheet-body">{children}</div>
-    </div>
+    </div>,
+    document.body,
   )
 }

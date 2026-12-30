@@ -4,10 +4,26 @@ import { PROFILES, RECIPES } from '../lib/recipes'
 import { ChipGroup, toggle } from './Chips'
 import { Icon } from './Icon'
 import { candidatesFor, prepAdvice, prepCandidates } from '../lib/planner'
-import { round, storageText } from '../lib/format'
+import { storageText, whole } from '../lib/format'
+import { useRecipesRevision } from '../lib/recipes'
+import { KEEP_ICON } from './PlanSheets'
 import { RecipeMark, useFavorites } from '../lib/favorites'
 
-const PREP_BADGE = { ok: '✅ Keeps for these days', freeze: '🧊 Freeze some', bad: '⚠️ Won’t keep' } as const
+const PREP_BADGE = { ok: 'Keeps for these days', freeze: 'Freeze some', bad: 'Won’t keep' } as const
+
+/** How a lunch keeps: for the chosen days, or just in general while none are chosen. */
+function PrepBadge({ recipe, days }: { recipe: Recipe; days: number[] }) {
+  if (!days.length) return <span className="keeps-line">{storageText(recipe)}</span>
+  const { status } = prepAdvice(recipe, days)
+  return (
+    <span className={`keeps-line with-icon ${status}`}>
+      <Icon name={KEEP_ICON[status]} size={17} />
+      <span>
+        {PREP_BADGE[status]} · {storageText(recipe)}
+      </span>
+    </span>
+  )
+}
 
 export function RecipePicker({
   meal,
@@ -32,7 +48,8 @@ export function RecipePicker({
   const [all, setAll] = useState(false)
   const [q, setQ] = useState('')
   const fav = useFavorites()
-  const fits = useMemo(() => (prepDays ? prepCandidates(RECIPES, kinds) : candidatesFor(RECIPES, meal, kinds)), [prepDays, meal, kinds])
+  const revision = useRecipesRevision()
+  const fits = useMemo(() => (prepDays ? prepCandidates(RECIPES, kinds) : candidatesFor(RECIPES, meal, kinds)), [prepDays, meal, kinds, revision])
   const canPick = fits.some((r) => !fav.disliked.includes(r.id))
   const list = useMemo(() => {
     const base = all ? RECIPES : fits
@@ -43,7 +60,7 @@ export function RecipePicker({
     return base
       .filter((r) => !needle || r.name.toLowerCase().includes(needle))
       .sort((a, b) => keeps(a) - keeps(b) || +used.includes(a.id) - +used.includes(b.id) || rank(a.id) - rank(b.id) || a.name.localeCompare(b.name))
-  }, [all, q, fits, prepDays, used, fav.ids, fav.liked, fav.disliked])
+  }, [all, q, fits, revision, prepDays, used, fav.ids, fav.liked, fav.disliked])
   return (
     <div className="picker">
       <span className="kinds-label">What kind of food?</span>
@@ -54,7 +71,7 @@ export function RecipePicker({
       </button>
       {!canPick && <p className="warn">No recipes match all of those. Clear one to see more.</p>}
       <span className="kinds-label">Or choose a recipe</span>
-      <input type="search" placeholder="Search recipes" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input type="search" aria-label="Search recipes" placeholder="Search recipes" value={q} onChange={(e) => setQ(e.target.value)} />
       <label className="check-line">
         <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Show all recipes, not just ones that
         fit
@@ -68,18 +85,28 @@ export function RecipePicker({
                 {r.name}
               </strong>
               <span className="muted">
-                {round(r.nutrition.perServing.kcal)} kcal/serving · {r.prepMinutes + r.cookMinutes} min
+                {whole(r.nutrition.perServing.kcal)} kcal/serving · {r.prepMinutes + r.cookMinutes} min
                 {used.includes(r.id) && ' · already this week'}
               </span>
-              {prepDays && (
-                <span className={`keeps-line ${prepAdvice(r, prepDays).status}`}>
-                  {PREP_BADGE[prepAdvice(r, prepDays).status]} · {storageText(r)}
-                </span>
-              )}
+              {prepDays && <PrepBadge recipe={r} days={prepDays} />}
             </button>
           </li>
         ))}
-        {list.length === 0 && <li className="muted">No recipes match.</li>}
+        {list.length === 0 && (
+          <li className="no-match">
+            <p className="muted flush">No recipes match.</p>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => {
+                setQ('')
+                setKinds([])
+              }}
+            >
+              Clear search and filters
+            </button>
+          </li>
+        )}
       </ul>
     </div>
   )

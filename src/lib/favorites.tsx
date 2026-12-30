@@ -132,7 +132,7 @@ export function DislikeButton({ id, name }: { id: string; name: string }) {
       type="button"
       className={on ? 'dislike-btn on' : 'dislike-btn'}
       aria-pressed={on}
-      aria-label={on ? `Put ${name} back in the rotation` : `Keep ${name} out of the rotation`}
+      aria-label={on ? `Put ${name} back in random picks` : `Keep ${name} out of random picks`}
       onClick={() => toggleDislike(id)}
     >
       <Icon name="thumbdown" size={20} />
@@ -157,7 +157,7 @@ export function RecipeMark({ id }: { id: string }) {
     )
   if (isDisliked(id))
     return (
-      <span className="dislike-mark" role="img" aria-label="Kept out of the rotation">
+      <span className="dislike-mark" role="img" aria-label="Kept out of random picks">
         <Icon name="thumbdown" size={15} />
       </span>
     )

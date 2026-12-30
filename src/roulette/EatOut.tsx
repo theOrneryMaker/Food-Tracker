@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { HiddenEntry, Place, PlaceCache, SpinSettings, TriedEntry } from './types'
 import { usePersistentState } from './lib/storage'
 import { sampleCache, SAMPLE_CENTER } from './lib/sample'
@@ -14,6 +14,8 @@ import { PlaceSheet, type VisitInput } from './components/PlaceSheet'
 import { getPosition, type LatLng } from '../lib/native'
 import { refreshCheck, type RefreshCheck } from './lib/refresh'
 import { Band } from '../components/Band'
+import { Discard } from '../components/Discard'
+import { useNotices } from '../lib/undo'
 import { Icon, type IconName } from '../components/Icon'
 
 type Tab = 'spin' | 'tried' | 'places'
@@ -40,6 +42,14 @@ export function EatOutView() {
   const [loading, setLoading] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [open, setOpen] = useState<{ id: string; log: boolean } | null>(null)
+  const { show } = useNotices()
+  const unsaved = useRef(false)
+  const [askDiscard, setAskDiscard] = useState(false)
+  const closePlace = () => {
+    unsaved.current = false
+    setAskDiscard(false)
+    setOpen(null)
+  }
   const [now, setNow] = useState(() => new Date())
 
   useEffect(() => {
@@ -64,6 +74,22 @@ export function EatOutView() {
     () => buildPool({ places: cache?.places ?? [], here, settings, tried, hidden, now }),
     [cache, here.lat, here.lng, settings, tried, hidden, now],
   )
+  // Nothing to spin: offer the changes that would bring places back.
+  const wider = useMemo(() => {
+    if (pool.length || !cache) return []
+    const options: { label: string; patch: Partial<SpinSettings> }[] = []
+    if (settings.openNow) options.push({ label: 'Include closed places', patch: { openNow: false } })
+    if (settings.radiusMiles < 30) options.push({ label: 'Look within 30 miles', patch: { radiusMiles: 30 } })
+    if (settings.prices.length) options.push({ label: 'Any price', patch: { prices: [] } })
+    if (settings.newCuisineOnly) options.push({ label: 'Any cuisine', patch: { newCuisineOnly: false } })
+    if (settings.usOnly) options.push({ label: 'Include Canada', patch: { usOnly: false } })
+    const count = (patch: Partial<SpinSettings>) => buildPool({ places: cache.places, here, settings: { ...settings, ...patch }, tried, hidden, now }).length
+    const useful = options.map((o) => ({ ...o, count: count(o.patch) })).filter((o) => o.count > 0)
+    if (useful.length || !options.length) return useful
+    const all = { openNow: false, radiusMiles: 30, prices: [], newCuisineOnly: false, usOnly: false }
+    const n = count(all)
+    return n ? [{ label: 'Clear every filter', patch: all, count: n }] : []
+  }, [pool, cache, here.lat, here.lng, settings, tried, hidden, now])
   const farFromList = cache?.source === 'google' && gps && milesBetween(gps, cache.center) > 15
 
   const logVisit = useCallback(
@@ -88,7 +114,6 @@ export function EatOutView() {
       }),
     [setTried],
   )
-  const hide = useCallback((place: Place) => setHidden((all) => ({ ...all, [place.id]: { name: place.name, date: today() } })), [setHidden])
   const unhide = useCallback(
     (id: string) =>
       setHidden((all) => {
@@ -97,6 +122,14 @@ export function EatOutView() {
         return next
       }),
     [setHidden],
+  )
+
+  const hide = useCallback(
+    (place: Place) => {
+      setHidden((all) => ({ ...all, [place.id]: { name: place.name, date: today() } }))
+      show(`${place.name} won’t come up again`, () => unhide(place.id))
+    },
+    [setHidden, show, unhide],
   )
 
   async function loadGoogle() {
@@ -158,7 +191,11 @@ export function EatOutView() {
     onRefresh: () => void loadGoogle(),
   }
 
-  const openPlace = open ? places.get(open.id) : undefined
+  const openTried = open ? tried[open.id] : undefined
+  const inList = open ? places.get(open.id) : undefined
+  // A place we've been to may no longer be in the list; its notes still open.
+  const openPlace: Place | undefined =
+    inList ?? (open && openTried ? { id: open.id, name: openTried.name, cuisine: openTried.cuisine, lat: here.lat, lng: here.lng, address: '', price: null } : undefined)
 
   return (
     <div className="eatout">
@@ -190,6 +227,8 @@ export function EatOutView() {
         {tab === 'spin' && (
           <SpinView
             pool={pool}
+            wider={wider}
+            hidden={hidden}
             settings={settings}
             setSettings={setSettings}
             newCuisineCount={triedCuisines(tried).size}
@@ -204,7 +243,7 @@ export function EatOutView() {
             live={cache?.source === 'google'}
           />
         )}
-        {tab === 'tried' && <TriedView tried={tried} places={places} onOpen={(id) => setOpen({ id, log: false })} onUpdate={updateTried} />}
+        {tab === 'tried' && <TriedView tried={tried} onOpen={(id) => setOpen({ id, log: false })} onUpdate={updateTried} />}
         {tab === 'places' && (
           <PlacesView
             cache={cache}
@@ -231,19 +270,25 @@ export function EatOutView() {
           tried={tried[openPlace.id]}
           hidden={hidden[openPlace.id]}
           startLogging={open?.log}
-          onClose={() => setOpen(null)}
+          notesOnly={!inList}
+          unsaved={unsaved}
+          onClose={() => (unsaved.current ? setAskDiscard(true) : closePlace())}
           onLogVisit={logVisit}
           onUpdateTried={updateTried}
           onRemoveTried={(id) => {
+            const entry = tried[id]
             removeTried(id)
+            if (!inList) closePlace()
+            show(`Removed ${entry.name} from your tried list`, () => setTried((all) => ({ ...all, [id]: entry })))
           }}
           onHide={(p) => {
             hide(p)
-            setOpen(null)
+            closePlace()
           }}
           onUnhide={unhide}
         />
       )}
+      {openPlace && askDiscard && <Discard what="What you wrote about this visit hasn’t been saved." onKeep={() => setAskDiscard(false)} onDiscard={closePlace} />}
     </div>
   )
 }

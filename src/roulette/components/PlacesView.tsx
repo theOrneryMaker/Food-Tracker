@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { HiddenEntry, PlaceCache, TriedEntry } from '../types'
 import type { RefreshCheck } from '../lib/refresh'
+import { Icon } from '../../components/Icon'
 import { dollars } from '../lib/format'
 import { formatMiles, milesBetween } from '../lib/geo'
 
@@ -54,12 +55,14 @@ export function PlacesView(p: Props) {
                 : `${p.cache.source === 'sample' ? 'Sample places (made-up town)' : 'From Google'} · ${p.cache.places.length} places · ${p.cache.skipped} chains or fast food skipped`}
             </span>
           </span>
-          <span aria-hidden="true">{setupOpen ? '▴' : '▾'}</span>
+          <Icon name="chevron" className={setupOpen ? 'flipped' : ''} />
         </button>
         {setupOpen && (
           <div className="source-body">
             {p.cache && <p className="muted">Last loaded {new Date(p.cache.fetchedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}.</p>}
-            <label className="field-label" htmlFor="api-key">Google Places API key</label>
+            <details className="advanced" open={!p.apiKey}>
+              <summary>Google key{p.apiKey && ' (saved)'}</summary>
+              <label className="field-label" htmlFor="api-key">Google Places API key</label>
             <input
               id="api-key"
               type="password"
@@ -69,16 +72,21 @@ export function PlacesView(p: Props) {
               value={p.apiKey}
               onChange={(e) => p.setApiKey(e.target.value.trim())}
             />
-            <p className="fine">The key is saved only on this phone. Loading uses your location and about 35 Google lookups. You refresh it by hand, once it's 30 days old or you're 15+ miles from where it was loaded. Spinning uses none.</p>
+            <p className="fine">The key is saved on this phone, and shared with your family when you’re signed in to family sharing.</p>
+              <p className="fine">Each load uses about 35 Google lookups. Spinning uses none.</p>
             <p className="fine">{p.usageLine}</p>
+            </details>
+            <p className="fine">Loading uses your location to find restaurants near you. You can refresh the list once it’s 30 days old, or when you’re 15 or more miles from where it was loaded.</p>
             <div className="form-actions">
-              <button type="button" className="link" onClick={p.onLoadSample} disabled={!!p.loading}>Use sample places</button>
+              {p.cache?.source !== 'google' && (
+                <button type="button" className="link" onClick={p.onLoadSample} disabled={!!p.loading}>Use sample places</button>
+              )}
               <button type="button" className="primary" onClick={p.onLoadGoogle} disabled={!p.apiKey || !!p.loading || !p.refresh.allowed}>
                 {p.loading ?? (p.cache?.source === 'google' ? 'Refresh for here' : 'Load restaurants near me')}
               </button>
             </div>
             {p.cache?.source === 'google' && !p.loading && <p className="fine">{p.refresh.why}</p>}
-            {p.error && <p className="warn">{p.error}</p>}
+            <div role="alert">{p.error && <p className="warn">{p.error}</p>}</div>
           </div>
         )}
       </section>
@@ -86,9 +94,9 @@ export function PlacesView(p: Props) {
       {p.cache && (
         <>
           <input type="search" placeholder="Search name or cuisine" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search places" />
-          <div className="chips">
+          <div className="chips" role="group" aria-label="Show">
             {(['all', 'untried', 'tried'] as Filter[]).map((f) => (
-              <button key={f} type="button" className={`chip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>
+              <button key={f} type="button" className={`chip ${filter === f ? 'on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
                 {f === 'all' ? 'All' : f === 'untried' ? 'Not tried' : 'Tried'}
               </button>
             ))}
@@ -99,7 +107,7 @@ export function PlacesView(p: Props) {
               <li key={pl.id}>
                 <button type="button" className="card place-row" onClick={() => p.onOpen(pl.id)}>
                   <span className="row-title">
-                    {pl.name} {p.tried[pl.id] && <span className="badge">✓ Tried</span>}
+                    {pl.name} {p.tried[pl.id] && <span className="badge"><Icon name="tick" size={14} className="inline-icon" />Tried</span>}
                   </span>
                   <span className="muted">
                     {pl.cuisine} {dollars(pl.price) && `· ${dollars(pl.price)}`} · {formatMiles(miles)}
@@ -107,14 +115,30 @@ export function PlacesView(p: Props) {
                 </button>
               </li>
             ))}
-            {rows.length === 0 && <li className="muted empty-line">No matches.</li>}
+            {rows.length === 0 && (
+              <li className="no-match">
+                <p className="muted flush">No places match.</p>
+                {(q || filter !== 'all') && (
+                  <button
+                    type="button"
+                    className="pill"
+                    onClick={() => {
+                      setQ('')
+                      setFilter('all')
+                    }}
+                  >
+                    Clear search and filters
+                  </button>
+                )}
+              </li>
+            )}
           </ul>
         </>
       )}
 
       {hiddenRows.length > 0 && (
         <>
-          <h3>Not for us</h3>
+          <h2 className="list-head">Not for us</h2>
           <ul className="list">
             {hiddenRows.map(([id, h]) => (
               <li key={id} className="card row-between">

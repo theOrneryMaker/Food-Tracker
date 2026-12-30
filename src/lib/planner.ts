@@ -254,6 +254,17 @@ export function prepServings(plan: WeekPlan, key: PrepKey): number {
   return prepDays(plan.days, key).reduce((sum, di) => sum + slotServings(plan, plan.days[di].meals[prepSlot(key)]!), 0)
 }
 
+/**
+ * What cooking one planned meal really makes, in the same half-batch steps as the shopping list:
+ * a dinner planned for 5 of a recipe that serves 4 is one and a half batches, 6 servings.
+ */
+export function plannedAmount(plan: WeekPlan, dayIndex: number, meal: WeekMeal, recipe: Recipe): { planned: number; makes: number } {
+  const slot = plan.days[dayIndex].meals[meal]
+  const key = prepOf(meal)
+  const planned = key ? prepServings(plan, key) : slot ? slotServings(plan, slot) : recipe.servings
+  return { planned, makes: batchesFor(recipe, planned) * recipe.servings }
+}
+
 export interface Cook {
   recipe: Recipe
   /** Batches to make each time it's cooked. */

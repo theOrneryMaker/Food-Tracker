@@ -10,7 +10,8 @@ const SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 export interface PlanAccess {
   plan: WeekPlan | null
-  setPlan: (p: WeekPlan) => void
+  /** With `undoText`, the change can be undone. */
+  setPlan: (p: WeekPlan, undoText?: string, alsoUndo?: () => void) => void
   usual: UsualServings
   /** Go to the Plan tab. */
   showPlan: () => void
@@ -58,7 +59,8 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
   const label = mealName(meal).toLowerCase()
   const add = () => {
     if (day === null) return
-    setPlan(placeMeal(plan ?? emptyPlan(usual), day, meal, recipe.id, usualFor(usual, meal)))
+    const replaced = slot?.text ?? (current && current.id !== recipe.id ? current.name : undefined)
+    setPlan(placeMeal(plan ?? emptyPlan(usual), day, meal, recipe.id, usualFor(usual, meal)), replaced ? `Replaced ${replaced}` : `Added to ${DAY_NAMES[day]}`, () => setDone(null))
     setDone(prepKey ? `${label} (${dayRange(covered)})` : `${DAY_NAMES[day]} ${label}`)
     setOpen(false)
   }
@@ -74,9 +76,9 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
         </button>
       </div>
       <span className="field-label">Day</span>
-      <div className="chips" role="group" aria-label="Day">
+      <div className="day-chips" role="group" aria-label="Day">
         {SHORT.map((d, i) => (
-          <button key={d} type="button" className={day === i ? 'chip on' : 'chip'} aria-pressed={day === i} aria-label={DAY_NAMES[i]} onClick={() => setDay(i)}>
+          <button key={d} type="button" className={day === i ? 'on' : ''} aria-pressed={day === i} aria-label={DAY_NAMES[i]} onClick={() => setDay(i)}>
             {d}
           </button>
         ))}

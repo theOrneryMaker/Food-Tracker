@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { addRecipeFile, deleteFamilyRecipe, getRecipe, isFamilyRecipe, saveFamilyRecipe, starterRecipe } from '../lib/recipes'
 import { useSyncState } from '../lib/syncStatus'
 import { isNativeApp } from '../lib/native'
@@ -6,16 +6,33 @@ import { loadFoods, type Food } from '../lib/import/foods'
 import { draftFromPage, draftFromRecipe, emptyDraft, recipeFromDraft, type Draft } from '../lib/import/draft'
 import { fetchRecipe, ImportError } from '../lib/import/fetch'
 import { RecipeForm } from './RecipeForm'
+import { Icon } from './Icon'
 
 export type AddStart = { url?: string } | { editId: string }
 
 /**
  * Adding a recipe from a web page link (or typing one in), and editing any recipe.
- * What's saved goes into the family's recipe list, which both phones share.
+ * What's saved goes into the family's recipe list, which everyone shares.
  */
-export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: (openId?: string) => void }) {
+export default function AddRecipe({ start, onDone, unsaved, signIn }: { start: AddStart; onDone: (openId?: string) => void; unsaved: RefObject<boolean>; signIn: () => void }) {
   const [foods, setFoods] = useState<Food[] | null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
+  // What the form held when it opened. A recipe read from a page counts as unsaved from the start.
+  const blank = useRef('')
+  const typed = useRef(false)
+  const begin = (d: Draft, isNew = false) => {
+    blank.current = isNew ? '' : JSON.stringify(d)
+    setDraft(d)
+  }
+  useEffect(() => {
+    unsaved.current = !!draft && (typed.current || JSON.stringify(draft) !== blank.current)
+  }, [draft, unsaved])
+  useEffect(
+    () => () => {
+      unsaved.current = false
+    },
+    [unsaved],
+  )
   const [url, setUrl] = useState('url' in start ? (start.url ?? '') : '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -30,7 +47,7 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
   useEffect(() => {
     void loadFoods().then((f) => {
       setFoods(f)
-      if (editing) setDraft(draftFromRecipe(editing, f))
+      if (editing) begin(draftFromRecipe(editing, f))
     })
     // Only on open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -42,7 +59,7 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
     setError('')
     try {
       const [page, f] = await Promise.all([fetchRecipe(link), loadFoods()])
-      setDraft(draftFromPage(page, f))
+      begin(draftFromPage(page, f), true)
     } catch (e) {
       setError(e instanceof ImportError ? e.message : 'Something went wrong reading that page. Try again, or type the recipe in.')
     } finally {
@@ -75,8 +92,9 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
           </p>
         )}
         {isStarter && !isFamilyRecipe(editId!) && (
-          <p className="muted small-note">This is one of the starter recipes. Your changes replace it on both phones, and you can put the original back later.</p>
+          <p className="muted small-note">This is one of the starter recipes. Your changes replace it for the whole family, and you can put the original back later.</p>
         )}
+        <div onInput={() => (typed.current = unsaved.current = true)}>
         <RecipeForm
           draft={draft}
           setDraft={setDraft}
@@ -96,11 +114,12 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
               >
                 {isStarter
                   ? confirmDelete ? 'Tap again to put the original back' : 'Undo my changes (back to the original)'
-                  : confirmDelete ? 'Tap again to delete it from both phones' : 'Delete this recipe'}
+                  : confirmDelete ? 'Tap again to delete it for the whole family' : 'Delete this recipe'}
               </button>
             ) : null
           }
         />
+        </div>
       </>
     )
   }
@@ -121,20 +140,33 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
           {busy ? 'Reading the page…' : 'Get the recipe'}
         </button>
       </form>
-      {error && <p className="warn import-error">{error}</p>}
-      {!error && <p className="muted small-note">
-        {isNativeApp
-          ? 'Tip: in your browser, tap Share on a recipe page and pick Meal Planner to send it here.'
-          : sync.kind === 'signed-in'
-            ? 'Tip: in the Android app you can also tap Share on a recipe page and pick Meal Planner.'
-            : 'On the website, importing needs family sharing: tap 👥 Share at the top and sign in first.'}
-      </p>}
-      <button type="button" className="link" disabled={!foods} onClick={() => foods && setDraft(emptyDraft())}>
-        Or type a recipe in yourself
+      <div role="alert">{error && <p className="warn import-error">{error}</p>}</div>
+      {!isNativeApp && sync.kind !== 'signed-in' ? (
+        <div className="sign-in-first">
+          {!error && <p className="muted flush">On the website, getting a recipe from a link needs family sharing.</p>}
+          <button type="button" className="pill" onClick={signIn}>
+            <Icon name="people" />
+            Sign in to family sharing
+          </button>
+        </div>
+      ) : (
+        !error && (
+          <p className="muted small-note">
+            {isNativeApp
+              ? 'Tip: in your browser, tap Share on a recipe page and pick Meal Planner to send it here.'
+              : 'Tip: in the Android app you can also tap Share on a recipe page and pick Meal Planner.'}
+          </p>
+        )
+      )}
+      <h3>Other ways to add one</h3>
+      <div className="other-ways">
+      <button type="button" className="pill" disabled={!foods} onClick={() => foods && begin(emptyDraft())}>
+        Type a recipe in yourself
       </button>
-      <button type="button" className="link" onClick={() => fileInput.current?.click()}>
-        Or load a recipe file
+      <button type="button" className="pill" onClick={() => fileInput.current?.click()}>
+        Load a recipe file
       </button>
+      </div>
       <input
         ref={fileInput}
         type="file"
@@ -151,12 +183,12 @@ export default function AddRecipe({ start, onDone }: { start: AddStart; onDone: 
             const n = res.added + res.replaced
             setFileNote(
               `Added ${n} recipe${n === 1 ? '' : 's'} to the family recipes${res.replaced ? ` (${res.replaced} updated)` : ''}.` +
-                (sync.kind === 'signed-in' ? ' They’re shared with the other phone too.' : ''),
+                (sync.kind === 'signed-in' ? ' They’re shared with the family too.' : ''),
             )
           })
         }}
       />
-      {fileNote && <p className="muted small-note">{fileNote}</p>}
+      <p className="muted small-note" role="status">{fileNote}</p>
     </div>
   )
 }

@@ -2,12 +2,14 @@ import { useState } from 'react'
 import type { PrepKey, UsualServings, WeekMeal, WeekPlan } from '../types'
 import { DAY_NAMES, PREP_KEYS, mealName, mealTypeOf, prepName, prepOf } from '../types'
 import { PROFILES, RECIPES, getRecipe } from '../lib/recipes'
-import { batchesFor, candidatesFor, clearPrep, emptySpots, fillSpots, placeText, prepAdvice, prepDays, prepServings, slotServings, setServings, togglePrepDay, type Spot } from '../lib/planner'
-import { dayRange, formatBatches, round, storageText } from '../lib/format'
+import { batchesFor, candidatesFor, clearPrep, emptySpots, fillSpots, placeText, plannedAmount, prepAdvice, prepDays, prepServings, slotServings, setServings, togglePrepDay, type Spot } from '../lib/planner'
+import { dayRange, formatBatches, storageText, whole } from '../lib/format'
+import { addDays, likelyWeek, mondayOf, weekRange, weekTitle } from '../lib/week'
+import type { PlannedFor } from './RecipeDetail'
 import { useFavorites } from '../lib/favorites'
 import { BottomSheet } from './BottomSheet'
 import { ChipGroup, toggle } from './Chips'
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import { Stepper } from './Stepper'
 import { TypeOwn } from './TypeOwn'
 
@@ -26,6 +28,9 @@ export function prepNote(plan: WeekPlan, key: PrepKey): string {
   return `${dayRange(days)}. Cook once, ${plural(servings, 'serving')}${batch && ` (${batch})`}.`
 }
 
+/** Line icons for how well a prep keeps. */
+export const KEEP_ICON: Record<'ok' | 'freeze' | 'bad', IconName> = { ok: 'check', freeze: 'snow', bad: 'alert' }
+
 /** Whether a prep keeps until its last day; nothing while it has no days. */
 export function KeepsLine({ plan, prep, brief }: { plan: WeekPlan; prep: PrepKey; brief?: boolean }) {
   const recipe = getRecipe(plan.prep?.[prep]?.recipeId)
@@ -35,13 +40,16 @@ export function KeepsLine({ plan, prep, brief }: { plan: WeekPlan; prep: PrepKey
   if (brief && advice.status === 'ok') return null
   const text =
     advice.status === 'ok'
-      ? `✅ Keeps in the fridge through ${DAY_NAMES[days[days.length - 1]]}.`
+      ? `Keeps in the fridge through ${DAY_NAMES[days[days.length - 1]]}.`
       : advice.status === 'freeze'
-        ? `🧊 Freeze the ${dayRange(advice.freeze)} portions${brief ? '.' : ' and move each one to the fridge the night before.'}`
-        : `⚠️ Only keeps ${plural(recipe.storage.fridgeDays, 'day')} and doesn’t freeze well.${brief ? '' : ' Change it, or split the days between two preps.'}`
+        ? `Freeze the ${dayRange(advice.freeze)} portions${brief ? '.' : ' and move each one to the fridge the night before.'}`
+        : `Only keeps ${plural(recipe.storage.fridgeDays, 'day')} and doesn’t freeze well.${brief ? '' : ' Change it, or split the days between two preps.'}`
   return (
     <span className={`keeps-line block ${advice.status}`}>
-      {text}
+      <span className="with-icon">
+        <Icon name={KEEP_ICON[advice.status]} size={17} />
+        <span>{text}</span>
+      </span>
       {!brief && (
         <span className="muted block">
           {storageText(recipe)}. Counted from cooking the day before {DAY_NAMES[days[0]]}.{recipe.storage.tip && ` ${recipe.storage.tip}`}
@@ -139,7 +147,7 @@ export function MealSheet({
   day: number
   meal: WeekMeal
   onChange: (p: WeekPlan) => void
-  openRecipe: (id: string) => void
+  openRecipe: (id: string, planned: PlannedFor) => void
   onSwap: () => void
   onChoose: () => void
   onPreps: () => void
@@ -181,13 +189,13 @@ export function MealSheet({
         <strong className="sheet-recipe">{recipe?.name ?? 'Recipe not found'}</strong>
         {recipe && (
           <span className="muted block">
-            {round(recipe.nutrition.perServing.kcal)} kcal per serving · {recipe.prepMinutes + recipe.cookMinutes} min
+            {whole(recipe.nutrition.perServing.kcal)} kcal per serving · {recipe.prepMinutes + recipe.cookMinutes} min
           </span>
         )}
         {prep && <span className="muted block">{prepName(prep)}: {prepNote(plan, prep)}</span>}
       </div>
       {recipe && (
-        <button type="button" className="primary big" onClick={() => openRecipe(recipe.id)}>
+        <button type="button" className="primary big" onClick={() => openRecipe(recipe.id, { ...plannedAmount(plan, day, meal, recipe), label: prep ? `lunch ${prepName(prep).toLowerCase()}` : title })}>
           <Icon name="recipes" />
           See the recipe
         </button>
@@ -258,15 +266,46 @@ export function FillSheet({ plan, usual, onFill, onClose }: { plan: WeekPlan; us
   )
 }
 
-export function NewWeekSheet({ onSame, onEmpty, onClose }: { onSame: () => void; onEmpty: () => void; onClose: () => void }) {
+/** Which Monday the plan starts on. */
+function WeekChoice({ week, onPick, back }: { week: string | null; onPick: (monday: string) => void; back?: boolean }) {
+  const current = mondayOf(new Date())
+  return (
+    <div className="week-choice" role="group" aria-label="Which week?">
+      {(back ? [-7, 0, 7] : [0, 7]).map((n) => {
+        const monday = addDays(current, n)
+        return (
+          <button key={n} type="button" className={week === monday ? 'choice on' : 'choice'} aria-pressed={week === monday} onClick={() => onPick(monday)}>
+            <strong>{weekTitle(monday)}</strong>
+            <span>{weekRange(monday)}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Says which week the plan is for; the meals stay as they are. */
+export function WeekSheet({ week, onPick, onClose }: { week: string; onPick: (monday: string) => void; onClose: () => void }) {
+  return (
+    <BottomSheet title="Which week is this?" onClose={onClose}>
+      <WeekChoice week={week} onPick={onPick} back />
+      <p className="muted flush">This only changes the dates. Your meals stay as they are. To plan fresh meals, use Start a new week.</p>
+    </BottomSheet>
+  )
+}
+
+export function NewWeekSheet({ plan, onSame, onEmpty, onClose }: { plan: WeekPlan; onSame: (weekOf: string) => void; onEmpty: (weekOf: string) => void; onClose: () => void }) {
+  const [week, setWeek] = useState(() => likelyWeek())
+  const typed = plan.days.some((d) => d.enabled && Object.values(d.meals).some((m) => m?.text))
   return (
     <BottomSheet title="Start a new week" onClose={onClose}>
       <p className="flush">This replaces the week you have now. How should the new one start?</p>
-      <button type="button" className="choice" onClick={onSame}>
+      <WeekChoice week={week} onPick={setWeek} />
+      <button type="button" className="choice" onClick={() => onSame(week)}>
         <strong>Same spots, new recipes</strong>
-        <span className="muted">The same days, meals and servings, with new recipes picked for you.</span>
+        <span className="muted">The same days, meals and servings, with new recipes picked for you.{typed && ' Meals you typed yourself start empty.'}</span>
       </button>
-      <button type="button" className="choice" onClick={onEmpty}>
+      <button type="button" className="choice" onClick={() => onEmpty(week)}>
         <strong>An empty week</strong>
         <span className="muted">Add meals yourself, or tap Fill my week.</span>
       </button>
