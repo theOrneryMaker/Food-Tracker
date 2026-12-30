@@ -4,10 +4,11 @@ import { STORAGE_PREFIXES } from './storage'
  * Backup and Restore: copies everything this device has saved (meal plans, favorites, liked and
  * hidden recipes, settings, Eat Out lists and Google key) into one block of text, and
  * puts it back. Used to move from the website to the Android app, or to another phone.
- * The recipe list itself is left out: every copy of the app gets it from the website.
+ * The recipe list itself is left out: every copy of the app gets it from the website. So are the
+ * family's recipe photos, which are too big for a block of text; family sharing carries those.
  */
 
-const SKIP = new Set(['food-tracker:v1:recipes-cache'])
+const SKIP = new Set(['food-tracker:v1:recipes-cache', 'food-tracker:v1:photos', 'food-tracker:v1:photos-unsent'])
 const MARK = 'meal-planner-backup'
 
 interface Backup {

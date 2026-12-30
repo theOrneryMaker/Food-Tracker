@@ -22,6 +22,7 @@ export const SHARED_KEYS = [
   'food-tracker:v1:grocery-extras',
   'food-tracker:v1:family-recipes',
   'food-tracker:v1:printed-cards',
+  'food-tracker:v1:photos', // which recipes have a family photo; the pictures travel on their own (lib/photos.ts)
   'roulette:v1:settings',
   'roulette:v1:places',
   'roulette:v1:tried',

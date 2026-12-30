@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { addRecipeFile, deleteFamilyRecipe, getRecipe, isFamilyRecipe, saveFamilyRecipe, starterRecipe } from '../lib/recipes'
+import { parsePhotoFile, removePhoto, savePhotos } from '../lib/photos'
 import { useSyncState } from '../lib/syncStatus'
 import { isNativeApp } from '../lib/native'
 import { loadFoods, type Food } from '../lib/import/foods'
@@ -109,6 +110,7 @@ export default function AddRecipe({ start, onDone, unsaved, signIn }: { start: A
                 onClick={() => {
                   if (!confirmDelete) return setConfirmDelete(true)
                   deleteFamilyRecipe(editId)
+                  if (!isStarter) removePhoto(editId)
                   onDone(isStarter ? editId : undefined)
                 }}
               >
@@ -164,7 +166,7 @@ export default function AddRecipe({ start, onDone, unsaved, signIn }: { start: A
         Type a recipe in yourself
       </button>
       <button type="button" className="pill" onClick={() => fileInput.current?.click()}>
-        Load a recipe file
+        Load a recipe or photo file
       </button>
       </div>
       <input
@@ -177,7 +179,22 @@ export default function AddRecipe({ start, onDone, unsaved, signIn }: { start: A
           const file = e.target.files?.[0]
           e.target.value = ''
           if (!file) return
-          void file.text().then((text) => {
+          void file.text().then(async (text) => {
+            const photos = parsePhotoFile(text)
+            if (photos) {
+              // Only for recipes this family has, so a stray file can't fill the database.
+              const known = Object.fromEntries(Object.entries(photos).filter(([id]) => getRecipe(id)))
+              const n = Object.keys(known).length
+              if (!n) return setFileNote('That file’s photos don’t match any of your recipes.')
+              setFileNote(`Adding ${n} photos…`)
+              const kept = await savePhotos(known)
+              const missed = Object.keys(photos).length - n
+              return setFileNote(
+                `Added photos to ${n} recipe${n === 1 ? '' : 's'}${missed ? ` (${missed} didn’t match a recipe)` : ''}.` +
+                  (kept ? '' : ' This device is out of room, so they may be gone here once the app closes.') +
+                  (sync.kind === 'signed-in' ? ' Keep the app open for a minute while they’re shared with the family.' : ''),
+              )
+            }
             const res = addRecipeFile(text)
             if ('error' in res) return setFileNote(res.error)
             const n = res.added + res.replaced

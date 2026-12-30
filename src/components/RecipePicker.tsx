@@ -3,6 +3,7 @@ import type { MealType, Recipe } from '../types'
 import { PROFILES, RECIPES } from '../lib/recipes'
 import { ChipGroup, toggle } from './Chips'
 import { Icon } from './Icon'
+import { DishThumb } from './DishPhoto'
 import { candidatesFor, prepAdvice, prepCandidates } from '../lib/planner'
 import { storageText, whole } from '../lib/format'
 import { useRecipesRevision } from '../lib/recipes'
@@ -80,6 +81,8 @@ export function RecipePicker({
         {list.map((r) => (
           <li key={r.id}>
             <button type="button" className="picker-row" onClick={() => onPick(r.id, all ? [] : kinds)}>
+              <DishThumb recipe={r} />
+              <span className="recipe-text">
               <strong>
                 <RecipeMark id={r.id} />
                 {r.name}
@@ -89,6 +92,7 @@ export function RecipePicker({
                 {used.includes(r.id) && ' · already this week'}
               </span>
               {prepDays && <PrepBadge recipe={r} days={prepDays} />}
+              </span>
             </button>
           </li>
         ))}

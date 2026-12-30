@@ -692,3 +692,24 @@ html { scroll-padding: 16px 0 calc(var(--tabs-h) + 24px + env(safe-area-inset-bo
 @keyframes slide-in { from { transform: translateX(100%); } }
 @keyframes slide-up { from { transform: translateY(100%); } }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Recipe photos: small square in lists, wide at the top of an open recipe */
+.dish-thumb { flex: none; width: 60px; height: 60px; display: grid; }
+.dish-thumb img, .dish-thumb .dish { width: 100%; height: 100%; border-radius: 16px; }
+.dish-thumb img { object-fit: cover; background: var(--surface); }
+.recipe-list .picker-row { flex-direction: row; align-items: center; gap: 14px; }
+.recipe-photo { margin: 0 0 14px; }
+.recipe-photo > img { display: block; width: 100%; max-width: 480px; aspect-ratio: 4 / 3; max-height: 300px; object-fit: cover; border-radius: 18px; background: var(--surface); }
+.recipe-photo.none { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.recipe-photo.none .dish { width: 72px; height: 72px; border-radius: 20px; }
+.photo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; max-width: 480px; }
+.recipe-photo.none .photo-bar { margin: 0; }
+.photo-bar .chip { flex: none; }
+.photo-credit { margin: 0; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
+.photo-credit a { color: inherit; }
+.photo-choice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.recipe-photo.none .photo-choice, .recipe-photo.none .share-note { flex-basis: 100%; margin: 0; }
+.recipe-photo .share-note:empty { display: none; }
+.chip.danger { color: var(--tomato-ink); }
+.chip.danger.on { background: var(--tomato-fill); border-color: var(--tomato-fill); color: #fff; }
+.recipe-detail { overflow-anchor: none; } /* a photo just added stays in view */
