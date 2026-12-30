@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
 import type { PrepKey, UsualServings, WeekMeal, WeekPlan } from '../types'
 import { DAY_NAMES, PREP_KEYS, WEEK_MEALS, mealName, mealTypeOf, prepName, prepOf } from '../types'
 import { RECIPES, getRecipe } from '../lib/recipes'
@@ -24,6 +24,10 @@ type Open =
   | { kind: 'meal'; day: number; meal: WeekMeal }
   | { kind: 'preps'; day?: number }
   | { kind: 'fill' | 'new' | 'usual' | 'print' | 'cards' | 'shopping' }
+
+/** How long to hold a day's dots before it lifts, and how far a finger may stray meanwhile. */
+const HOLD_MS = 300
+const HOLD_SLOP = 8
 
 const ADDS = ['breakfast', 'lunch', 'dinner'] as const
 
@@ -72,9 +76,26 @@ export function PlanView({
   const usedIds = [...usageOf(plan).keys()]
   const todayIndex = (new Date().getDay() + 6) % 7
 
-  // Dragging a day by its handle: the row follows the finger; dropping it on another day trades the two.
+  // Dragging a day by its handle: hold it until the row lifts, then the row follows the finger;
+  // dropping it on another day trades the two. A brush or a scroll that starts there does nothing.
   const [drag, setDrag] = useState<{ from: number; dy: number; over: number | null } | null>(null)
-  const start = useRef({ y: 0, scroll: 0 })
+  const start = useRef({ x: 0, y: 0, scroll: 0 })
+  const hold = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const lifted = useRef(false)
+  const letGo = () => {
+    clearTimeout(hold.current)
+    lifted.current = false
+    setDrag(null)
+  }
+  useEffect(() => () => clearTimeout(hold.current), [])
+  // Touches on a handle scroll the page as usual until the row lifts. React's own touch
+  // listeners can't stop scrolling, so this one is added directly.
+  const stopScroll = useCallback((e: TouchEvent) => {
+    if (lifted.current) e.preventDefault()
+  }, [])
+  const keepStill = useCallback((el: HTMLElement | null) => {
+    el?.addEventListener('touchmove', stopScroll, { passive: false })
+  }, [stopScroll])
   const dayAt = (y: number, from: number) => {
     for (const el of document.querySelectorAll<HTMLElement>('[data-day]')) {
       const r = el.getBoundingClientRect()
@@ -85,21 +106,33 @@ export function PlanView({
   }
   const dragHandlers = (di: number) => ({
     onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
-      e.currentTarget.setPointerCapture(e.pointerId)
-      start.current = { y: e.clientY, scroll: window.scrollY }
-      setDrag({ from: di, dy: 0, over: null })
+      if (e.button !== 0 || !e.isPrimary) return
+      const { currentTarget: el, pointerId } = e
+      start.current = { x: e.clientX, y: e.clientY, scroll: window.scrollY }
+      clearTimeout(hold.current)
+      hold.current = setTimeout(() => {
+        if (!el.isConnected) return
+        el.setPointerCapture(pointerId)
+        lifted.current = true
+        start.current.scroll = window.scrollY
+        setDrag({ from: di, dy: 0, over: null })
+      }, HOLD_MS)
     },
     onPointerMove: (e: PointerEvent<HTMLButtonElement>) => {
-      if (drag?.from !== di) return
+      if (!lifted.current) {
+        if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > HOLD_SLOP) clearTimeout(hold.current)
+        return
+      }
       if (e.clientY < 90) window.scrollBy(0, -12)
       else if (e.clientY > window.innerHeight - 110) window.scrollBy(0, 12)
       setDrag({ from: di, dy: e.clientY - start.current.y + window.scrollY - start.current.scroll, over: dayAt(e.clientY, di) })
     },
     onPointerUp: () => {
-      if (drag?.from === di && drag.over !== null) move(di, drag.over)
-      setDrag(null)
+      if (lifted.current && drag?.from === di && drag.over !== null) move(di, drag.over)
+      letGo()
     },
-    onPointerCancel: () => setDrag(null),
+    onPointerCancel: letGo,
+    onContextMenu: (e: MouseEvent) => e.preventDefault(),
     onKeyDown: (e: KeyboardEvent<HTMLButtonElement>) => {
       const to = e.key === 'ArrowUp' ? di - 1 : e.key === 'ArrowDown' ? di + 1 : -1
       if (to >= 0 && to < 7) {
@@ -110,7 +143,7 @@ export function PlanView({
   })
   const handle = (di: number) =>
     (
-      <button type="button" className="drag-handle" aria-label={`Move ${DAY_NAMES[di]}: drag onto another day, or use the arrow keys`} {...dragHandlers(di)}>
+      <button type="button" ref={keepStill} className="drag-handle" aria-label={`Move ${DAY_NAMES[di]}: hold, then drag onto another day, or use the arrow keys`} {...dragHandlers(di)}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6" /><circle cx="15" cy="6" r="1.6" /><circle cx="9" cy="12" r="1.6" /><circle cx="15" cy="12" r="1.6" /><circle cx="9" cy="18" r="1.6" /><circle cx="15" cy="18" r="1.6" /></svg>
       </button>
     )
