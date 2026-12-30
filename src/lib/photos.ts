@@ -6,7 +6,7 @@ import { loadSync, useSyncState } from './syncStatus'
 
 /**
  * Recipe photos. A recipe shows, in order: the family's own photo, a stock photo that comes
- * with the app (public/photos, credits in data/stock-photos.json), or its line-drawn icon.
+ * with the app (public/photos, sources in data/stock-photos.json), or its line-drawn icon.
  *
  * The family's photos are private: the pictures live on the phone (lib/photoStore.ts) and,
  * when signed in, in the family database, one document each (lib/sync.ts). What's shared like
@@ -18,14 +18,10 @@ export const PHOTOS_KEY = 'food-tracker:v1:photos'
 export const UNSENT_KEY = 'food-tracker:v1:photos-unsent'
 
 type Versions = Record<string, string>
-export interface StockPhoto {
-  credit: string
-  license: string
-  url: string
-}
-const STOCK = stock as Record<string, StockPhoto>
+/** Recipe id to the photo's number on Pexels (free to use, no credit needed; the app links to it anyway). */
+const STOCK = stock as Record<string, number>
 
-export const stockPhoto = (id: string): StockPhoto | undefined => STOCK[id]
+export const stockPage = (id: string) => (STOCK[id] ? `https://www.pexels.com/photo/${STOCK[id]}/` : undefined)
 const stockSrc = (id: string) => `${import.meta.env.BASE_URL}photos/${id}.jpg`
 
 const read = (key: string): Versions => {

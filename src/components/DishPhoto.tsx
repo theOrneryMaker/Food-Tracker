@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Recipe } from '../types'
-import { photoVersion, removePhoto, savePhotos, shrinkPhoto, stockPhoto, usePhoto } from '../lib/photos'
+import { photoVersion, removePhoto, savePhotos, shrinkPhoto, stockPage, usePhoto } from '../lib/photos'
 import { DishIcon, toneFor } from './DishIcon'
 import { Icon } from './Icon'
 
@@ -51,7 +51,7 @@ export function RecipePhoto({ recipe }: { recipe: Recipe }) {
   const camera = useRef<HTMLInputElement>(null)
   const album = useRef<HTMLInputElement>(null)
   const shown = photo && photo.src !== broken ? photo : null
-  const credit = shown?.kind === 'stock' ? stockPhoto(recipe.id) : undefined
+  const source = shown?.kind === 'stock' ? stockPage(recipe.id) : undefined
   const mine = !!photoVersion(recipe.id)
 
   const close = () => {
@@ -92,11 +92,11 @@ export function RecipePhoto({ recipe }: { recipe: Recipe }) {
     <div className={shown ? 'recipe-photo' : 'recipe-photo none'}>
       {shown ? <img src={shown.src} alt={recipe.name} onError={() => setBroken(shown.src)} /> : <DishIcon recipe={recipe} tone={recipeTone(recipe)} size={34} />}
       <div className="photo-bar no-print">
-        {credit ? (
+        {source ? (
           <p className="photo-credit">
-            Stock photo of a similar dish:{' '}
-            <a href={credit.url} target="_blank" rel="noreferrer">
-              {credit.credit}, {credit.license}
+            Stock photo of a similar dish, from{' '}
+            <a href={source} target="_blank" rel="noreferrer">
+              Pexels
             </a>
           </p>
         ) : (
