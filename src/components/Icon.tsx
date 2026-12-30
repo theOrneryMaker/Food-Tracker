@@ -32,6 +32,7 @@ const PATHS = {
   thumbdown: 'M7 4v10M7 14l3.8 6.5c1.4 0 2.6-1.1 2.6-2.6V15h5a2 2 0 0 0 2-2.3l-1.1-6.9A2.1 2.1 0 0 0 17.2 4H7M7 4H4v10h3',
   back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
+  tick: 'M5 12.5l4.5 4.5L19 7.5',
   home: 'M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5',
 } as const
 

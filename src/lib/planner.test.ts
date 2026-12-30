@@ -16,15 +16,17 @@ import {
   usageOf,
   moveDay,
   placeRecipe,
-  applyToEveryDay,
-  dinnerDays,
-  everyDayTemplate,
+  applySetupChange,
+  moveSetupDay,
   prepDays,
-  toggleDinnerDay,
-  togglePrepDay,
+  readPlan,
+  readSettings,
+  setDayServings,
+  toggleMeal,
+  toggleMealAllWeek,
 } from './planner'
 import { plannedBatches } from './grocery'
-import type { PlanSettings } from '../types'
+import type { PlanSettings, PlannableMeal } from '../types'
 
 function seeded(seed: number) {
   return () => {
@@ -36,7 +38,7 @@ function seeded(seed: number) {
 describe('generatePlan', () => {
   it('fills only enabled days and chosen meals', () => {
     const s = defaultSettings()
-    s.days[2].enabled = false
+    s.days[2].meals = []
     s.days[0].meals = ['breakfast', 'dinner']
     const plan = generatePlan(RECIPES, s, seeded(1))
     expect(Object.keys(plan.days[0].meals).sort()).toEqual(['breakfast', 'dinner'])
@@ -46,7 +48,7 @@ describe('generatePlan', () => {
 
   it('respects every profile picked for the day and the meal type', () => {
     const s: PlanSettings = defaultSettings()
-    s.days = s.days.map(() => ({ enabled: true, meals: ['dinner', 'lunch'], profiles: ['vegetarian', 'gluten-free'] }))
+    s.days = s.days.map(() => ({ meals: ['dinner', 'breakfast'], profiles: ['vegetarian', 'gluten-free'] }))
     const plan = generatePlan(RECIPES, s, seeded(7))
     for (const day of plan.days) {
       for (const [meal, slot] of Object.entries(day.meals)) {
@@ -112,7 +114,7 @@ describe('locking', () => {
   it('drops a locked meal whose day is no longer planned', () => {
     const s = defaultSettings()
     const plan = toggleSlotLock(generatePlan(RECIPES, s, seeded(4)), 0, 'dinner')
-    s.days[0].enabled = false
+    s.days[0].meals = []
     expect(generatePlan(RECIPES, s, seeded(4), plan).days[0].meals).toEqual({})
   })
 
@@ -140,7 +142,7 @@ describe('servings per meal', () => {
 
   it('scales batches to the servings of each meal', () => {
     const s = defaultSettings()
-    s.days = s.days.map((d, i) => ({ ...d, enabled: i < 2, servings: { dinner: i === 0 ? 2 : 8 } }))
+    s.days = s.days.map((d, i) => ({ ...d, meals: i < 2 ? ['dinner'] : [], servings: { dinner: i === 0 ? 2 : 8 } }))
     let plan = generatePlan(RECIPES, s, seeded(3))
     const id = 'lentil-soup' // serves 6
     plan = setSlot(setSlot(plan, 0, 'dinner', id), 1, 'dinner', id)
@@ -155,21 +157,21 @@ describe('servings per meal', () => {
 
 describe('likes and dislikes', () => {
   it('never picks a disliked recipe at random', () => {
-    const lunches = candidatesFor(RECIPES, 'lunch', []).map((r) => r.id)
-    const disliked = lunches.slice(0, lunches.length - 2)
+    const some = candidatesFor(RECIPES, 'breakfast', []).map((r) => r.id)
+    const disliked = some.slice(0, some.length - 2)
     const s = defaultSettings()
-    s.days = s.days.map((d) => ({ ...d, meals: ['lunch'] }))
+    s.days = s.days.map((d) => ({ ...d, meals: ['breakfast'] }))
     for (let seed = 1; seed < 10; seed++) {
       const plan = generatePlan(RECIPES, s, seeded(seed), null, { disliked })
-      for (const d of plan.days) expect(disliked).not.toContain(d.meals.lunch!.recipeId)
-      const swapped = rerollSlot(RECIPES, plan, 0, 'lunch', seeded(seed + 50), { disliked })
-      expect(disliked).not.toContain(swapped.days[0].meals.lunch!.recipeId)
+      for (const d of plan.days) expect(disliked).not.toContain(d.meals.breakfast!.recipeId)
+      const swapped = rerollSlot(RECIPES, plan, 0, 'breakfast', seeded(seed + 50), { disliked })
+      expect(disliked).not.toContain(swapped.days[0].meals.breakfast!.recipeId)
     }
   })
 
   it('picks favorites more often', () => {
     const s = defaultSettings()
-    s.days = s.days.map((d, i) => ({ ...d, enabled: i === 0 }))
+    s.days = s.days.map((d, i) => ({ ...d, meals: i === 0 ? ['dinner'] : [] }))
     const favorites = candidatesFor(RECIPES, 'dinner', []).slice(0, 3).map((r) => r.id)
     let fav = 0
     let plain = 0
@@ -187,8 +189,7 @@ describe('likes and dislikes', () => {
 describe('lunch prep', () => {
   const prepWeek = () => {
     const s = defaultSettings()
-    s.prepPeople = 2
-    s.days = s.days.map((d, i) => ({ ...d, meals: ['lunch', 'dinner'], prep: i < 3 ? 'A' : i < 5 ? 'B' : null }))
+    s.days = s.days.map((d, i) => ({ ...d, meals: i < 3 ? ['prepA', 'dinner'] : i < 5 ? ['prepB', 'dinner'] : ['dinner'] }))
     return s
   }
 
@@ -198,9 +199,7 @@ describe('lunch prep', () => {
     const b = plan.prep!.B!.recipeId
     expect(a).toBeTruthy()
     expect(b).not.toBe(a)
-    expect(plan.days.slice(0, 3).map((d) => d.meals.lunch)).toEqual(Array(3).fill({ recipeId: a, prep: 'A', servings: 2 }))
-    expect(plan.days[5].meals.lunch).toMatchObject({ servings: 4 })
-    expect(plan.days[5].meals.lunch!.prep).toBeUndefined()
+    expect(plan.days.slice(0, 3).map((d) => d.meals.prepA)).toEqual(Array(3).fill({ recipeId: a, servings: 2 }))
     expect(prepServings(plan, 'A')).toBe(6)
     // cooked once, scaled to 6 servings
     const cook = plannedRecipes(plan, getRecipe).find((c) => c.prep === 'A')!
@@ -211,7 +210,7 @@ describe('lunch prep', () => {
 
   it('prefers recipes that hold up for all the prep days', () => {
     const s = defaultSettings()
-    s.days = s.days.map((d, i) => ({ ...d, meals: ['lunch'], prep: i < 5 ? 'A' : null }))
+    s.days = s.days.map((d, i) => ({ ...d, meals: i < 5 ? ['prepA'] : [] }))
     for (let seed = 1; seed < 30; seed++) {
       const r = getRecipe(generatePlan(RECIPES, s, seeded(seed)).prep!.A!.recipeId)!
       expect(prepAdvice(r, [0, 1, 2, 3, 4]).status).not.toBe('bad')
@@ -224,7 +223,7 @@ describe('lunch prep', () => {
     const swapped = rerollPrep(RECIPES, plan, 'A', seeded(2))
     const id = swapped.prep!.A!.recipeId
     expect(id).not.toBe(plan.prep!.A!.recipeId)
-    expect(swapped.days.slice(0, 3).every((d) => d.meals.lunch!.recipeId === id)).toBe(true)
+    expect(swapped.days.slice(0, 3).every((d) => d.meals.prepA!.recipeId === id)).toBe(true)
     const locked = togglePrepLock(swapped, 'A')
     for (let seed = 1; seed < 10; seed++) expect(generatePlan(RECIPES, s, seeded(seed), locked).prep!.A).toEqual({ recipeId: id, locked: true })
   })
@@ -241,7 +240,7 @@ describe('lunch prep', () => {
 describe('moveDay', () => {
   const week = () => {
     const s = defaultSettings()
-    s.days = s.days.map((d, i) => ({ ...d, meals: ['lunch', 'dinner'], prep: i < 3 ? 'A' : null, enabled: i !== 4 }))
+    s.days = s.days.map((d, i) => ({ ...d, meals: i === 4 ? [] : i < 3 ? ['prepA', 'dinner'] : ['breakfast', 'dinner'] }))
     return generatePlan(RECIPES, s, seeded(12))
   }
 
@@ -250,8 +249,9 @@ describe('moveDay', () => {
     const moved = moveDay(plan, 0, 3) // Monday (prep lunch) <-> Thursday
     expect(moved.days[3].meals.dinner).toBe(plan.days[0].meals.dinner)
     expect(moved.days[0].meals.dinner).toBe(plan.days[3].meals.dinner)
-    expect(moved.days[0].meals.lunch).toBe(plan.days[0].meals.lunch) // prep stays Monday
-    expect(moved.days[3].meals.lunch).toBeUndefined() // Thursday's own lunch went to Monday's prep day: dropped
+    expect(moved.days[0].meals.breakfast).toBe(plan.days[3].meals.breakfast)
+    expect(moved.days[0].meals.prepA).toBe(plan.days[0].meals.prepA) // prep stays Monday
+    expect(moved.days[3].meals.prepA).toBeUndefined()
     expect(moved.days[1]).toBe(plan.days[1])
     expect(moveDay(moveDay(plan, 1, 5), 5, 1).days.map((d) => d.meals.dinner)).toEqual(plan.days.map((d) => d.meals.dinner))
   })
@@ -264,7 +264,7 @@ describe('moveDay', () => {
     expect(moved.days[6].meals).toEqual({})
     // a prep day emptied by a move keeps its prepped lunch
     const fromPrep = moveDay(plan, 1, 4)
-    expect(fromPrep.days[1]).toMatchObject({ enabled: true, meals: { lunch: plan.days[1].meals.lunch } })
+    expect(fromPrep.days[1]).toMatchObject({ enabled: true, meals: { prepA: plan.days[1].meals.prepA } })
     expect(fromPrep.days[4].meals).toEqual({ dinner: plan.days[1].meals.dinner })
   })
 })
@@ -292,68 +292,157 @@ describe('placeRecipe', () => {
 
   it('adds the day and meal to the setup when they were not planned', () => {
     const s = defaultSettings()
-    s.days[5].enabled = false
+    s.days[5].meals = []
     const lunch = RECIPES.find((r) => r.mealTypes.includes('lunch'))!.id
-    let r = placeRecipe(null, s, 5, 'lunch', lunch)
-    expect(r.settings.days[5]).toMatchObject({ enabled: true, meals: ['lunch'] })
+    let r = placeRecipe(null, s, 5, 'prepA', lunch)
+    expect(r.settings.days[5]).toMatchObject({ meals: ['prepA'] })
     r = placeRecipe(r.plan, r.settings, 0, 'breakfast', lunch)
     expect(r.settings.days[0].meals).toEqual(['breakfast', 'dinner'])
     const next = generatePlan(RECIPES, r.settings, seeded(4), r.plan)
-    expect(next.days[5].meals.lunch?.recipeId).toBe(lunch)
+    expect(next.days[5].meals.prepA?.recipeId).toBe(lunch)
     expect(next.days[0].meals.breakfast?.recipeId).toBe(lunch)
     expect(next.days[0].meals.dinner?.recipeId).toBeTruthy()
   })
 
   it('a prepped lunch takes the recipe for the whole prep, locked', () => {
     const s = defaultSettings()
-    for (const i of [0, 1, 2]) s.days[i] = { ...s.days[i], meals: ['lunch', 'dinner'], prep: 'A' }
+    for (const i of [0, 1, 2]) s.days[i] = { ...s.days[i], meals: ['prepA', 'dinner'] }
     const plan = generatePlan(RECIPES, s, seeded(5))
     const lunch = RECIPES.find((r) => r.mealTypes.includes('lunch'))!.id
-    const r = placeRecipe(plan, s, 1, 'lunch', lunch)
+    const r = placeRecipe(plan, s, 1, 'prepA', lunch)
     expect(r.plan.prep?.A).toEqual({ recipeId: lunch, locked: true })
-    expect([0, 1, 2].map((i) => r.plan.days[i].meals.lunch?.recipeId)).toEqual([lunch, lunch, lunch])
+    expect([0, 1, 2].map((i) => r.plan.days[i].meals.prepA?.recipeId)).toEqual([lunch, lunch, lunch])
     expect(r.settings).toBe(s)
   })
 })
 
-describe('prepped lunch and dinner are separate choices', () => {
-  const off = () => {
-    const s = defaultSettings()
-    s.days[0].enabled = false
-    return s
-  }
+describe('checkbox setup', () => {
+  const setup = (days: PlannableMeal[][]): PlanSettings => ({ ...defaultSettings(), days: days.map((meals) => ({ meals, profiles: [] })) })
+  const week = () => setup([['prepA'], ['prepA', 'dinner'], ['prepA', 'prepB', 'dinner'], ['prepB', 'dinner'], ['prepB'], ['breakfast', 'dinner'], []])
+  const ids = (p: ReturnType<typeof generatePlan>) => p.days.map((d) => Object.fromEntries(Object.entries(d.meals).map(([m, slot]) => [m, slot!.recipeId])))
 
-  it('a prep on a day that was off plans only lunch', () => {
-    const s = togglePrepDay(off(), 0, 'A')
-    expect(Object.keys(generatePlan(RECIPES, s, seeded(1)).days[0].meals)).toEqual(['lunch'])
-    expect(togglePrepDay(s, 0, 'A').days[0].enabled).toBe(false)
+  it('plans exactly the checked boxes, both preps on one day included', () => {
+    const plan = generatePlan(RECIPES, week(), seeded(2))
+    expect(plan.days.map((d) => Object.keys(d.meals))).toEqual(week().days.map((d) => d.meals))
+    expect(plan.days[2].meals.prepA!.recipeId).not.toBe(plan.days[2].meals.prepB!.recipeId)
+    expect(plan.days[6].enabled).toBe(false)
   })
 
-  it('a prep on a day with dinner keeps dinner, and dinner can come off by itself', () => {
-    const both = togglePrepDay(defaultSettings(), 0, 'A')
-    expect(both.days[0].meals.sort()).toEqual(['dinner', 'lunch'])
-    const lunchOnly = toggleDinnerDay(both, 0)
-    expect(prepDays(lunchOnly.days, 'A')).toEqual([0])
-    expect(dinnerDays(lunchOnly.days)).toEqual([1, 2, 3, 4, 5, 6])
-    expect(dinnerDays(toggleDinnerDay(lunchOnly, 0).days)).toContain(0)
-    expect(dinnerDays(togglePrepDay(both, 0, 'A').days)).toContain(0)
+  it('adds up a prep whose servings differ on one day', () => {
+    const s = setDayServings(week(), 1, 'prepA', 5)
+    const plan = generatePlan(RECIPES, s, seeded(2))
+    expect(prepServings(plan, 'A')).toBe(9)
+    expect(prepServings(plan, 'B')).toBe(6)
+    expect(setDayServings(s, 1, 'prepA', 2).days[1].servings).toEqual({})
   })
 
-  it('an Every day change to the food profile leaves each day its own meals', () => {
-    const s = toggleDinnerDay(togglePrepDay(defaultSettings(), 0, 'A'), 0)
-    const t = everyDayTemplate(s)
-    expect(t.meals).toEqual(['dinner'])
-    const next = applyToEveryDay(s, t, { ...t, profiles: ['vegetarian'] })
-    expect(next.days.map((d) => d.meals)).toEqual(s.days.map((d) => d.meals))
-    expect(next.days.every((d) => d.profiles[0] === 'vegetarian')).toBe(true)
+  it('checks or clears a meal for the whole week', () => {
+    const all = toggleMealAllWeek(week(), 'dinner')
+    expect(all.days.every((d) => d.meals.includes('dinner'))).toBe(true)
+    expect(toggleMealAllWeek(all, 'dinner').days.some((d) => d.meals.includes('dinner'))).toBe(false)
   })
 
-  it('an Every day meal change reaches every planned day but keeps prepped lunches', () => {
-    const s = togglePrepDay(defaultSettings(), 0, 'A')
-    const t = everyDayTemplate(s)
-    const none = applyToEveryDay(s, t, { ...t, meals: [] })
-    expect(none.days.map((d) => d.meals)).toEqual([['lunch'], [], [], [], [], [], []])
-    const t2 = everyDayTemplate(none)
-    expect(dinnerDays(applyToEveryDay(none, t2, { ...t2, meals: ['dinner'] }).days)).toHaveLength(7)
+  it('changing a box later changes only that meal, and undoing it brings the recipe back', () => {
+    const s = week()
+    const plan = generatePlan(RECIPES, s, seeded(3))
+    const off = toggleMeal(s, 1, 'dinner')
+    const without = applySetupChange(RECIPES, plan, s, off, seeded(5), {}, plan)
+    const expected = ids(plan)
+    delete expected[1].dinner
+    expect(ids(without)).toEqual(expected)
+    expect(without.createdAt).toBe(plan.createdAt)
+    expect(ids(applySetupChange(RECIPES, without, off, toggleMeal(off, 1, 'dinner'), seeded(6), {}, plan))).toEqual(ids(plan))
+    const more = applySetupChange(RECIPES, plan, s, toggleMeal(s, 0, 'dinner'), seeded(7), {}, plan)
+    expect(more.days[0].meals.dinner!.recipeId).toBeTruthy()
+    expect(ids(more).slice(1)).toEqual(ids(plan).slice(1))
+  })
+
+  it('a day added to a prep gets the prep\'s recipe; clearing its last day drops the prep', () => {
+    const s = week()
+    const plan = generatePlan(RECIPES, s, seeded(3))
+    const added = applySetupChange(RECIPES, plan, s, toggleMeal(s, 6, 'prepA'), seeded(1))
+    expect(added.days[6]).toMatchObject({ enabled: true, meals: { prepA: { recipeId: plan.prep!.A!.recipeId, servings: 2 } } })
+    expect(prepServings(added, 'A')).toBe(8)
+    const cleared = toggleMealAllWeek(toggleMealAllWeek(s, 'prepB'), 'prepB')
+    const none = applySetupChange(RECIPES, plan, s, cleared, seeded(1), {}, plan)
+    expect(none.prep!.B).toBeUndefined()
+    expect(prepDays(none.days, 'B')).toEqual([])
+    expect(none.days[4].enabled).toBe(false)
+    const back = applySetupChange(RECIPES, none, cleared, s, seeded(9), {}, plan)
+    expect(ids(back)).toEqual(ids(plan))
+  })
+
+  it('new servings reach the week without changing recipes', () => {
+    const s = week()
+    const plan = generatePlan(RECIPES, s, seeded(3))
+    const next = applySetupChange(RECIPES, plan, s, setDayServings({ ...s, servings: { ...s.servings, dinner: 6 } }, 2, 'prepB', 1), seeded(1))
+    expect(next.days[1].meals.dinner!.servings).toBe(6)
+    expect(prepServings(next, 'B')).toBe(5)
+    expect(ids(next)).toEqual(ids(plan))
+  })
+
+  it('a new food profile swaps only that day\'s unlocked meals that no longer fit', () => {
+    const s = week()
+    const plan = setSlot(generatePlan(RECIPES, s, seeded(3)), 1, 'dinner', RECIPES.find((r) => r.mealTypes.includes('dinner') && !r.profiles.includes('vegetarian'))!.id)
+    const veg = { ...s, days: s.days.map((d, i) => (i === 1 ? { ...d, profiles: ['vegetarian'] } : d)) }
+    const next = applySetupChange(RECIPES, plan, s, veg, seeded(4), {}, plan)
+    expect(getRecipe(next.days[1].meals.dinner!.recipeId)!.profiles).toContain('vegetarian')
+    expect(getRecipe(next.prep!.A!.recipeId)!.profiles).toContain('vegetarian')
+    expect(next.days[3]).toEqual(plan.days[3])
+    expect(ids(applySetupChange(RECIPES, next, veg, s, seeded(8), {}, plan))).toEqual(ids(plan))
+    const locked = toggleSlotLock(plan, 1, 'dinner')
+    expect(applySetupChange(RECIPES, locked, s, veg, seeded(4)).days[1].meals.dinner).toEqual(locked.days[1].meals.dinner)
+  })
+
+  it('dragging a day moves its checkboxes too, so the setup matches the week', () => {
+    const s = setDayServings(week(), 1, 'dinner', 7)
+    const plan = generatePlan(RECIPES, s, seeded(3))
+    for (const [from, to] of [[1, 6], [5, 2], [0, 3]]) {
+      const moved = moveSetupDay(s, from, to)
+      expect(moved.days.map((d) => d.meals)).toEqual(moveDay(plan, from, to).days.map((d) => Object.keys(d.meals).sort((a, b) => order(a) - order(b))))
+    }
+    expect(moveSetupDay(s, 1, 6).days[6].servings).toEqual({ dinner: 7 })
+  })
+  const order = (m: string) => ['breakfast', 'prepA', 'prepB', 'dinner'].indexOf(m)
+})
+
+describe('reading what older versions saved', () => {
+  it('turns days, preps and servings into checkboxes', () => {
+    const old = {
+      people: 5,
+      prepPeople: 3,
+      days: [
+        { enabled: true, meals: ['lunch', 'dinner'], profiles: ['vegan'], prep: 'A', servings: { dinner: 2, snack: 9 } },
+        { enabled: false, meals: ['dinner'], profiles: [], prep: 'B' },
+        { enabled: true, meals: ['breakfast', 'lunch', 'snack'], profiles: [], prep: null },
+      ],
+    } as unknown as PlanSettings
+    const s = readSettings(old)
+    expect(s).toEqual({
+      servings: { breakfast: 5, prepA: 3, prepB: 3, dinner: 5 },
+      days: [
+        { meals: ['prepA', 'dinner'], profiles: ['vegan'], servings: { dinner: 2 } },
+        { meals: [], profiles: [], servings: {} },
+        { meals: ['breakfast'], profiles: [], servings: {} },
+      ],
+    })
+    expect(readSettings(s)).toBe(s)
+  })
+
+  it('keeps every meal of a saved week, with prepped lunches in their own slots', () => {
+    const old = {
+      createdAt: 'x',
+      people: 4,
+      prep: { B: { recipeId: 'lentil-soup' } },
+      days: [
+        { enabled: true, profiles: [], meals: { lunch: { recipeId: 'lentil-soup', prep: 'B', servings: 2 }, dinner: { recipeId: 'ground-beef-noodle-bowls', servings: 4 } } },
+        { enabled: true, profiles: [], meals: { lunch: { recipeId: 'green-bean-bacon-salad', servings: 4 } } },
+      ],
+    } as unknown as Parameters<typeof readPlan>[0]
+    const plan = readPlan(old)!
+    expect(plan.days[0].meals).toEqual({ prepB: { recipeId: 'lentil-soup', servings: 2 }, dinner: { recipeId: 'ground-beef-noodle-bowls', servings: 4 } })
+    expect(plan.days[1]).toBe(old!.days[1])
+    expect(plannedRecipes(plan, getRecipe).map((c) => [c.recipe.id, c.prep])).toEqual([['lentil-soup', 'B'], ['ground-beef-noodle-bowls', undefined], ['green-bean-bacon-salad', undefined]])
+    expect(readPlan(plan)).toBe(plan)
   })
 })

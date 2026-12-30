@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import type { PlanSettings, PlannableMeal, Recipe, WeekPlan } from '../types'
-import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
+import { DAY_NAMES, PLANNABLE_MEALS, mealName, mealTypeOf, prepOf } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { placeRecipe, prepDays } from '../lib/planner'
 import { dayRange } from '../lib/format'
 import { Icon } from './Icon'
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 export interface PlanAccess {
@@ -23,7 +22,7 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
   const { plan, setPlan, settings, setSettings, showPlan } = access
   const [open, setOpen] = useState(false)
   const [day, setDay] = useState<number | null>(null)
-  const [meal, setMeal] = useState<PlannableMeal>(() => PLANNABLE_MEALS.find((m) => recipe.mealTypes.includes(m)) ?? 'dinner')
+  const [meal, setMeal] = useState<PlannableMeal>(() => PLANNABLE_MEALS.find((m) => recipe.mealTypes.includes(mealTypeOf(m))) ?? 'dinner')
   const [done, setDone] = useState<string | null>(null)
 
   if (done)
@@ -52,14 +51,18 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
 
   const planDay = day !== null && plan ? plan.days[day] : null
   const slot = planDay?.enabled ? planDay.meals[meal] : undefined
-  const current = getRecipe(slot?.recipeId)
-  const prepKey = slot?.prep
+  const prepKey = prepOf(meal)
+  const batch = prepKey && plan?.prep?.[prepKey]
+  const current = getRecipe(prepKey ? batch?.recipeId : slot?.recipeId)
+  // A prep is one recipe, so it changes on all the days the prep covers.
+  const covered = prepKey && day !== null ? [...new Set([...prepDays(plan?.days ?? [], prepKey), day])].sort((a, b) => a - b) : []
+  const label = mealName(meal).toLowerCase()
   const add = () => {
     if (day === null) return
     const next = placeRecipe(plan, settings, day, meal, recipe.id)
     setPlan(next.plan)
     if (next.settings !== settings) setSettings(next.settings)
-    setDone(prepKey ? `${prepName(prepKey)} (${dayRange(prepDays(plan!.days, prepKey))} lunch)` : `${DAY_NAMES[day]} ${meal}`)
+    setDone(prepKey ? `${label} (${dayRange(covered)})` : `${DAY_NAMES[day]} ${label}`)
     setOpen(false)
   }
 
@@ -85,18 +88,18 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
       <div className="chips" role="group" aria-label="Meal">
         {PLANNABLE_MEALS.map((m) => (
           <button key={m} type="button" className={meal === m ? 'chip on' : 'chip'} aria-pressed={meal === m} onClick={() => setMeal(m)}>
-            {cap(m)}
+            {mealName(m)}
           </button>
         ))}
       </div>
       {day !== null && (
         <p className="hint">
           {prepKey
-            ? `${DAY_NAMES[day]} lunch comes from ${prepName(prepKey)}, so this becomes the ${dayRange(prepDays(plan!.days, prepKey))} prepped lunch${current ? ` instead of ${current.name}` : ''}.`
+            ? `This becomes the lunch for ${dayRange(covered)}${current && current.id !== recipe.id ? ` instead of ${current.name}` : ''}.`
             : current
               ? `Replaces ${current.name}${slot?.locked ? ' (locked)' : ''}.`
-              : `Nothing planned for ${DAY_NAMES[day]} ${meal} yet.`}
-          {!recipe.mealTypes.includes(meal) && ` This recipe is usually a ${recipe.mealTypes.join(' or ')}.`}
+              : `Nothing planned for ${DAY_NAMES[day]} ${label} yet.`}
+          {!recipe.mealTypes.includes(mealTypeOf(meal)) && ` This recipe is usually a ${recipe.mealTypes.join(' or ')}.`}
           {plan?.locked && ' Your week is locked; this still changes it.'}
         </p>
       )}
@@ -105,7 +108,7 @@ export function AddToPlan({ recipe, access }: { recipe: Recipe; access: PlanAcce
           'Pick a day'
         ) : (
           <>
-            <Icon name="lock" /> Add to {DAY_NAMES[day]} {meal} and lock
+            <Icon name="lock" /> Add to {DAY_NAMES[day]} {label} and lock
           </>
         )}
       </button>

@@ -1,14 +1,16 @@
 import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import type { PlanSettings, PlannableMeal, PrepKey, WeekPlan } from '../types'
-import { DAY_NAMES, PLANNABLE_MEALS, PREP_KEYS, prepName } from '../types'
+import type { PlanSettings, PrepKey, WeekMeal, WeekPlan } from '../types'
+import { DAY_NAMES, PREP_KEYS, WEEK_MEALS, mealName, mealTypeOf, prepName, prepOf, prepSlot } from '../types'
 import { RECIPES, getRecipe, profileLabel } from '../lib/recipes'
 import {
+  applySetupChange,
   batchesFor,
   generatePlan,
   prepAdvice,
   prepDays,
   prepServings,
   moveDay,
+  moveSetupDay,
   rerollPrep,
   rerollSlot,
   setPrep,
@@ -59,7 +61,19 @@ export function PlanView({
   const [choosingCards, setChoosingCards] = useState(false)
   const closeCards = useCallback(() => setChoosingCards(false), [])
   const closeShopping = useCallback(() => setShopping(false), [])
-  const [picking, setPicking] = useState<{ day: number; meal: PlannableMeal } | { prep: PrepKey } | null>(null)
+  const [picking, setPicking] = useState<{ day: number; meal: WeekMeal } | { prep: PrepKey } | null>(null)
+
+  // The week as it was when "Change setup" was tapped, so undoing a checkbox brings its recipe back.
+  const [earlier, setEarlier] = useState<WeekPlan | null>(null)
+  const changeSetup = (next: PlanSettings) => {
+    if (plan) setPlan(applySetupChange(RECIPES, plan, settings, next, Math.random, fav.prefs, earlier))
+    setSettings(next)
+  }
+  const move = (from: number, to: number) => {
+    if (!plan) return
+    setPlan(moveDay(plan, from, to))
+    setSettings(moveSetupDay(settings, from, to))
+  }
 
   const generate = () => {
     setPlan(generatePlan(RECIPES, settings, Math.random, plan, fav.prefs))
@@ -94,7 +108,7 @@ export function PlanView({
       setDrag({ from: di, dy: e.clientY - start.current.y + window.scrollY - start.current.scroll, over: dayAt(e.clientY, di) })
     },
     onPointerUp: () => {
-      if (plan && drag?.from === di && drag.over !== null) setPlan(moveDay(plan, di, drag.over))
+      if (drag?.from === di && drag.over !== null) move(di, drag.over)
       setDrag(null)
     },
     onPointerCancel: () => setDrag(null),
@@ -102,7 +116,7 @@ export function PlanView({
       const to = e.key === 'ArrowUp' ? di - 1 : e.key === 'ArrowDown' ? di + 1 : -1
       if (plan && to >= 0 && to < 7) {
         e.preventDefault()
-        setPlan(moveDay(plan, di, to))
+        move(di, to)
       }
     },
   })
@@ -115,7 +129,7 @@ export function PlanView({
   const dragStyle = (di: number) => (drag?.from === di ? { transform: `translateY(${drag.dy}px)` } : undefined)
   const dragClass = (di: number) => (drag?.from === di ? ' dragging' : drag?.over === di ? ' drop-target' : '')
   const lockedMeals = plan
-    ? plan.days.reduce((n, d) => n + (d.enabled ? Object.values(d.meals).filter((m) => m?.locked && !m.prep).length : 0), 0) +
+    ? plan.days.reduce((n, d) => n + (d.enabled ? WEEK_MEALS.filter((m) => d.meals[m]?.locked && !prepOf(m)).length : 0), 0) +
       PREP_KEYS.filter((k) => plan.prep?.[k]?.locked && prepDays(plan.days, k).length).length
     : 0
 
@@ -126,16 +140,11 @@ export function PlanView({
           <div className="band-head">
             <div>
               <h1>Plan your week</h1>
-              <p>Pick the days, meals and a food profile for each day, then generate.</p>
+              <p>{plan ? 'Changes go into your week right away. Other meals stay put.' : 'Check what you want each day.'}</p>
             </div>
-            {plan && (
-              <button type="button" className="band-pill ghost" onClick={() => setEditing(false)}>
-                Back to plan
-              </button>
-            )}
           </div>
         </Band>
-        <PlanSetup settings={settings} onChange={setSettings} onGenerate={generate} />
+        <PlanSetup settings={settings} onChange={changeSetup} onGenerate={generate} onDone={plan ? () => { setEditing(false); window.scrollTo({ top: 0 }) } : undefined} />
       </>
     )
   }
@@ -146,10 +155,9 @@ export function PlanView({
         <div className="band-head">
           <div>
             <h1>This week</h1>
-            <p>Amounts for {plan.people} {plan.people === 1 ? 'person' : 'people'}</p>
           </div>
           {!locked && (
-            <button type="button" className="band-pill" onClick={() => setEditing(true)}>
+            <button type="button" className="band-pill" onClick={() => { setEarlier(plan); setEditing(true); window.scrollTo({ top: 0 }) }}>
               <Icon name="settings" size={18} />
               Change setup
             </button>
@@ -157,13 +165,13 @@ export function PlanView({
         </div>
         <div className="day-strip" role="navigation" aria-label="Jump to a day">
           {plan.days.map((day, di) => {
-            const meals = day.enabled ? PLANNABLE_MEALS.filter((m) => day.meals[m]) : []
+            const meals = day.enabled ? WEEK_MEALS.filter((m) => day.meals[m]) : []
             return (
               <button
                 key={di}
                 type="button"
                 className={(meals.length ? '' : 'off ') + (di === todayIndex ? 'today' : '')}
-                aria-label={`${DAY_NAMES[di]}: ${meals.length ? meals.join(', ') : 'not planned'}`}
+                aria-label={`${DAY_NAMES[di]}: ${meals.length ? meals.map(mealName).join(', ') : 'not planned'}`}
                 onClick={() => document.getElementById(`day-${di}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               >
                 <b>{DAY_NAMES[di].slice(0, 3)}</b>
@@ -208,7 +216,7 @@ export function PlanView({
         const recipe = getRecipe(batch.recipeId)
         const servings = prepServings(plan, key)
         const advice = recipe ? prepAdvice(recipe, days) : null
-        const people = slotServings(plan, plan.days[days[0]].meals.lunch!)
+        const perDay = [...new Set(days.map((i) => slotServings(plan, plan.days[i].meals[prepSlot(key)]!)))]
         return (
           <section key={key} className={batch.locked ? 'card prep-card locked' : 'card prep-card'}>
             <header className="row-between">
@@ -217,7 +225,7 @@ export function PlanView({
                 {prepName(key)}
               </h2>
               <span className="muted">
-                {dayRange(days)} lunch · {people} {people === 1 ? 'person' : 'people'}
+                {dayRange(days)} lunch{perDay.length === 1 && ` · ${perDay[0]} ${perDay[0] === 1 ? 'person' : 'people'}`}
               </span>
             </header>
             <div className="slot">
@@ -276,7 +284,7 @@ export function PlanView({
         )
       })}
       {plan.days.map((day, di) => {
-        const meals = day.enabled ? PLANNABLE_MEALS.filter((m) => day.meals[m]) : []
+        const meals = day.enabled ? WEEK_MEALS.filter((m) => day.meals[m]) : []
         if (!meals.length)
           return (
             <section key={di} id={`day-${di}`} data-day={di} className={'card day empty-day' + dragClass(di)} style={dragStyle(di)}>
@@ -289,7 +297,10 @@ export function PlanView({
               </header>
             </section>
           )
-        const dayKcal = meals.reduce((sum, m) => sum + (getRecipe(day.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0), 0)
+        const kcal = (m: WeekMeal) => getRecipe(day.meals[m]?.recipeId)?.nutrition.perServing.kcal ?? 0
+        // With both preps on one day each person eats one of them, so count their average.
+        const bothPreps = meals.includes('prepA') && meals.includes('prepB')
+        const dayKcal = meals.reduce((sum, m) => sum + (bothPreps && prepOf(m) ? kcal(m) / 2 : kcal(m)), 0)
         return (
           <section key={di} id={`day-${di}`} data-day={di} className={'card day' + dragClass(di)} style={dragStyle(di)}>
             <header className="row-between">
@@ -313,16 +324,18 @@ export function PlanView({
                 const slot = day.meals[m]!
                 const recipe = getRecipe(slot.recipeId)
                 const servings = slotServings(plan, slot)
-                const batch = recipe && !slot.prep ? formatBatches(batchesFor(recipe, servings)) : ''
-                const lockedSlot = slot.prep ? !!plan.prep?.[slot.prep]?.locked : slot.locked
+                const prep = prepOf(m)
+                const type = mealTypeOf(m)
+                const batch = recipe && !prep ? formatBatches(batchesFor(recipe, servings)) : ''
+                const lockedSlot = prep ? !!plan.prep?.[prep]?.locked : slot.locked
                 return (
                   <li key={m} className={lockedSlot ? 'slot locked' : 'slot'}>
-                    {recipe ? <DishIcon recipe={recipe} tone={toneFor(m)} /> : <span className="dish tone-neutral" aria-hidden="true" />}
+                    {recipe ? <DishIcon recipe={recipe} tone={toneFor(type)} /> : <span className="dish tone-neutral" aria-hidden="true" />}
                     {recipe ? (
                       <button type="button" className="slot-recipe" onClick={() => openRecipe(recipe.id)}>
-                        <span className={`meal-label tone-${toneFor(m)}`}>
-                          {cap(m)}
-                          {slot.prep && <small>{prepName(slot.prep)}</small>}
+                        <span className={`meal-label tone-${toneFor(type)}`}>
+                          {cap(type)}
+                          {prep && <small>{prepName(prep)}</small>}
                           {lockedSlot && <Icon name="lock" size={13} label="Locked" />}
                         </span>
                         <strong>
@@ -330,18 +343,18 @@ export function PlanView({
                           {recipe.name}
                         </strong>
                         <span className="muted">
-                          {slot.prep
-                            ? `${round(recipe.nutrition.perServing.kcal)} kcal · from ${prepName(slot.prep)}`
+                          {prep
+                            ? `${round(recipe.nutrition.perServing.kcal)} kcal · ${servings} from ${prepName(prep)}`
                             : `${round(recipe.nutrition.perServing.kcal)} kcal · ${recipe.prepMinutes + recipe.cookMinutes} min · for ${servings}${batch && ` (${batch})`}`}
                         </span>
                       </button>
                     ) : (
                       <span className="slot-recipe warn">
-                        <span className={`meal-label tone-${toneFor(m)}`}>{cap(m)}</span>
+                        <span className={`meal-label tone-${toneFor(type)}`}>{mealName(m)}</span>
                         No recipe matches this day's profile.
                       </span>
                     )}
-                    {!locked && !slot.prep && (
+                    {!locked && !prep && (
                       <span className="slot-actions">
                         <button
                           type="button"
@@ -433,7 +446,7 @@ export function PlanView({
       {picking && 'day' in picking && (
         <Sheet title={`Choose ${picking.meal} for ${DAY_NAMES[picking.day]}`} onClose={() => setPicking(null)}>
           <RecipePicker
-            meal={picking.meal}
+            meal={mealTypeOf(picking.meal)}
             profiles={plan.days[picking.day].profiles}
             onPick={(id) => {
               setPlan(setSlot(plan, picking.day, picking.meal, id))

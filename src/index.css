@@ -112,7 +112,6 @@ h3 { font-size: 1.05rem; font-weight: 800; margin: 1.4rem 0 0.5rem; }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgb(20 60 40 / 0.05); }
-.card.off { opacity: 0.6; }
 .card.empty { text-align: center; padding: 28px 16px; }
 
 button.primary, .toolbar button, .add-extra button {
@@ -136,11 +135,9 @@ input[type='search'], input[type='number'], .add-extra input {
 .field-label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 10px 0 6px; }
 .warn { color: var(--warn); font-size: 0.88rem; margin: 6px 0 0; }
 
-.day-head { display: flex; flex-direction: column; align-items: flex-start; background: none; border: 0; padding: 2px 0; text-align: left; flex: 1; }
 .stepper { display: flex; align-items: center; gap: 12px; }
 .stepper button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 1.3rem; }
 .stepper output { min-width: 1.5em; text-align: center; font-weight: 700; font-size: 1.15rem; }
-.switch input { width: 24px; height: 24px; accent-color: var(--accent); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .tag { background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 600; }
@@ -438,10 +435,23 @@ input[type='search'], input[type='number'], .add-extra input {
 /* round 4: servings, lunch prep */
 .small { font-size: 0.85rem; }
 .block { display: block; }
-.servings-grid { display: grid; gap: 6px; }
-.servings-grid .stepper button { width: 34px; height: 34px; font-size: 1.1rem; }
-.prep-setup h2, .prep-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
-.prep-setup .row-between { margin: 8px 0 2px; }
+.week-grid { margin-bottom: 18px; }
+.week-row { display: grid; grid-template-columns: 46px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; min-height: 58px; }
+.week-day { border-top: 1px solid var(--line); }
+.week-day:last-child { border-bottom: 1px solid var(--line); }
+.week-heads { align-items: end; min-height: 44px; padding-bottom: 8px; }
+.week-heads button { border: 0; background: none; padding: 4px 0; min-height: 44px; font-size: 0.82rem; font-weight: 700; line-height: 1.2; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+.day-name { border: 0; background: none; padding: 0; height: 48px; text-align: left; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.week-box { position: relative; justify-self: center; width: 44px; height: 44px; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--muted) 65%, var(--bg)); background: var(--card); color: var(--accent-ink); display: grid; place-items: center; padding: 0; }
+.week-box.on { background: var(--accent); border-color: var(--accent); }
+.week-badge { position: absolute; top: -8px; right: -9px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--butter); color: var(--butter-ink); font-size: 0.8rem; font-weight: 800; line-height: 22px; text-align: center; }
+.week-note { margin: -4px 0 8px 52px; }
+.day-panel { background: var(--surface); border-radius: 14px; padding: 12px 14px; margin: 2px 0 10px; display: flex; flex-direction: column; gap: 10px; }
+.day-panel .field-label, .day-panel .chips { margin: 0; }
+.day-panel .link { align-self: flex-start; }
+.setup-servings { display: flex; flex-direction: column; gap: 12px; }
+.setup-servings h2 { margin: 0; }
+.prep-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
 .prep-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .prep-card .slot { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .keeps-line { font-size: 0.85rem; margin: 6px 0 0; }

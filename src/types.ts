@@ -61,9 +61,8 @@ export interface Profile {
   rule: string
 }
 
-/** The meals a person can plan for a day. */
-export const PLANNABLE_MEALS = ['breakfast', 'lunch', 'dinner', 'snack'] as const
-export type PlannableMeal = (typeof PLANNABLE_MEALS)[number]
+/** Meal types recipes can be browsed by. */
+export const RECIPE_MEALS = ['breakfast', 'lunch', 'dinner', 'snack'] as const
 
 export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const
 
@@ -72,32 +71,48 @@ export const PREP_KEYS = ['A', 'B'] as const
 export type PrepKey = (typeof PREP_KEYS)[number]
 export const prepName = (k: PrepKey) => `Prep ${k === 'A' ? 1 : 2}`
 
+/** The four checkboxes a day has in the setup. */
+export const PLANNABLE_MEALS = ['breakfast', 'prepA', 'prepB', 'dinner'] as const
+export type PlannableMeal = (typeof PLANNABLE_MEALS)[number]
+
+/**
+ * Every slot a planned day can hold, in the order they're shown. Weeks made
+ * before the checkbox setup can still have a fresh lunch or a snack; they stay
+ * until a new week is made.
+ */
+export const WEEK_MEALS = ['breakfast', 'lunch', 'prepA', 'prepB', 'dinner', 'snack'] as const
+export type WeekMeal = (typeof WEEK_MEALS)[number]
+
+export const prepSlot = (k: PrepKey) => `prep${k}` as const
+/** The prep a slot belongs to, if it's a prepped lunch. */
+export const prepOf = (m: WeekMeal): PrepKey | undefined => (m === 'prepA' ? 'A' : m === 'prepB' ? 'B' : undefined)
+/** The kind of recipe a slot takes. */
+export const mealTypeOf = (m: WeekMeal) => (m === 'prepA' || m === 'prepB' ? 'lunch' : m)
+export const mealName = (m: WeekMeal) => {
+  const prep = prepOf(m)
+  return prep ? `Lunch ${prepName(prep).toLowerCase()}` : m[0].toUpperCase() + m.slice(1)
+}
+
 export interface DaySettings {
-  enabled: boolean
+  /** The checked boxes. None: the day isn't planned. */
   meals: PlannableMeal[]
   profiles: ProfileId[]
-  /** Servings per meal; a missing meal uses PlanSettings.people. */
+  /** Servings that differ from PlanSettings.servings on this day only. */
   servings?: Partial<Record<PlannableMeal, number>>
-  /** Lunch this day comes from a bulk prep. */
-  prep?: PrepKey | null
 }
 
 export interface PlanSettings {
-  /** Default servings for each meal; drives grocery amounts. */
-  people: number
+  /** Servings for each meal; drives grocery amounts. */
+  servings: Record<PlannableMeal, number>
   days: DaySettings[] // always 7, Monday first
-  /** How many people eat the prepped lunches. */
-  prepPeople?: number
 }
 
 export interface PlannedMeal {
   recipeId: string | null // null: nothing in the pool matched
-  /** Kept when the week is regenerated. */
+  /** Kept when the week is regenerated. A prepped lunch is locked on its PrepBatch instead. */
   locked?: boolean
   /** Servings for this meal (older plans: WeekPlan.people). */
   servings?: number
-  /** Comes from this bulk prep; the recipe is chosen on the prep, not here. */
-  prep?: PrepKey
 }
 
 export interface PrepBatch {
@@ -108,7 +123,7 @@ export interface PrepBatch {
 export interface DayPlan {
   enabled: boolean
   profiles: ProfileId[]
-  meals: Partial<Record<PlannableMeal, PlannedMeal>>
+  meals: Partial<Record<WeekMeal, PlannedMeal>>
 }
 
 export interface WeekPlan {
@@ -117,7 +132,7 @@ export interface WeekPlan {
   days: DayPlan[] // 7, Monday first
   /** Whole week locked: no swapping or regenerating until unlocked. */
   locked?: boolean
-  /** Bulk lunch preps used this week. */
+  /** Bulk lunch preps used this week; every slot of a prep has its batch's recipe. */
   prep?: Partial<Record<PrepKey, PrepBatch>>
 }
 

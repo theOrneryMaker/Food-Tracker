@@ -1,6 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import type { PlanSettings, Theme, WeekPlan } from './types'
-import { defaultSettings } from './lib/planner'
+import { defaultSettings, readPlan, readSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
 import { PlanView } from './components/PlanView'
@@ -62,8 +62,10 @@ export default function App() {
     if (START_TAB) setTab(START_TAB)
   }, [setTab])
   const tab: Tab = isTab(savedTab) ? savedTab : 'plan' // older versions also had a Groceries tab
-  const [settings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
-  const [plan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
+  const [savedSettings, setSettings] = usePersistentState<PlanSettings>('plan-settings', defaultSettings)
+  const [savedPlan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
+  const settings = useMemo(() => readSettings(savedSettings), [savedSettings])
+  const plan = useMemo(() => readPlan(savedPlan), [savedPlan])
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   // 'one': a single recipe card, printed from the open recipe.
   const [printMode, setPrintMode] = useState<PrintMode | 'one' | null>(null)

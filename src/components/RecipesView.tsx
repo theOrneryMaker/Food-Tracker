@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { PROFILES, RECIPES, isFamilyRecipe, recipesUpdated } from '../lib/recipes'
-import { PLANNABLE_MEALS } from '../types'
+import { RECIPE_MEALS } from '../types'
 import { round } from '../lib/format'
 import { ChipGroup, toggle } from './Chips'
 import { RecipeMark, useFavorites } from '../lib/favorites'
@@ -8,7 +8,7 @@ import { Band } from './Band'
 import { Icon } from './Icon'
 import { DishIcon, toneFor } from './DishIcon'
 
-const MEALS = PLANNABLE_MEALS.map((m) => ({ id: m, label: m[0].toUpperCase() + m.slice(1) }))
+const MEALS = RECIPE_MEALS.map((m) => ({ id: m, label: m[0].toUpperCase() + m.slice(1) }))
 
 export function RecipesView({ openRecipe, addRecipe }: { openRecipe: (id: string) => void; addRecipe: () => void }) {
   const [q, setQ] = useState('')

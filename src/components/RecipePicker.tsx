@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { PlannableMeal, Recipe } from '../types'
+import type { MealType, Recipe } from '../types'
 import { RECIPES } from '../lib/recipes'
 import { candidatesFor, prepAdvice, prepCandidates } from '../lib/planner'
 import { round, storageText } from '../lib/format'
@@ -13,7 +13,7 @@ export function RecipePicker({
   onPick,
   prepDays,
 }: {
-  meal: PlannableMeal
+  meal: MealType
   profiles: string[]
   onPick: (id: string) => void
   /** Picking for a lunch prep covering these days: show how well each recipe keeps. */

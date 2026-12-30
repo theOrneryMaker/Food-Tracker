@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { Recipe, WeekPlan } from '../types'
-import { DAY_NAMES, PLANNABLE_MEALS, prepName } from '../types'
+import { DAY_NAMES, WEEK_MEALS, mealTypeOf, prepName, prepOf } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { plannedRecipes, prepAdvice } from '../lib/planner'
 import { dayRange, formatBatches, round, storageText } from '../lib/format'
@@ -120,7 +120,7 @@ export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: Print
         </h1>
         <ol className="week-rows">
           {plan.days.map((d, i) => {
-            const meals = d.enabled ? PLANNABLE_MEALS.filter((m) => d.meals[m]) : []
+            const meals = d.enabled ? WEEK_MEALS.filter((m) => d.meals[m]) : []
             const main = [...meals].reverse().map((m) => getRecipe(d.meals[m]!.recipeId)).find(Boolean)
             return (
               <li key={i} className={`day-${i % 3}${meals.length ? '' : ' blank'}`}>
@@ -128,12 +128,13 @@ export function PrintMenu({ plan, ink = 'color' }: { plan: WeekPlan; ink?: Print
                 {main ? <DishIcon recipe={main} tone="print" size={22} /> : <span className="dish tone-print" />}
                 <div className="day-meals fit">
                   {meals.map((m) => {
-                    const slot = d.meals[m]!
-                    const r = getRecipe(slot.recipeId)
+                    const r = getRecipe(d.meals[m]!.recipeId)
+                    const type = mealTypeOf(m)
+                    const prep = prepOf(m)
                     return (
                       <p key={m}>
-                        <b className={`tone-${toneFor(m)}`}>{cap(m)}</b> {r?.name ?? '—'}
-                        {slot.prep && <small> · {prepName(slot.prep)}</small>}
+                        <b className={`tone-${toneFor(type)}`}>{cap(type)}</b> {r?.name ?? '—'}
+                        {prep && <small> · {prepName(prep)}</small>}
                       </p>
                     )
                   })}
