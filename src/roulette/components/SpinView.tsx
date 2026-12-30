@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Place, PlaceCache, SpinSettings } from '../types'
+import type { HiddenEntry, Place, PlaceCache, SpinSettings } from '../types'
 import type { RefreshCheck } from '../lib/refresh'
 import { pickRandom, type Candidate } from '../lib/pool'
 import { dollars } from '../lib/format'
@@ -7,9 +7,13 @@ import { formatMiles } from '../lib/geo'
 import type { LatLng } from '../../lib/native'
 import { Icon } from '../../components/Icon'
 import { PlaceMap } from './PlaceMap'
+import { Rating } from './Stars'
 
 interface Props {
   pool: Candidate[]
+  /** When nothing matches: filter changes that would find places. */
+  wider: { label: string; patch: Partial<SpinSettings>; count: number }[]
+  hidden: Record<string, HiddenEntry>
   settings: SpinSettings
   setSettings: (s: SpinSettings) => void
   newCuisineCount: number
@@ -31,13 +35,16 @@ interface Props {
 const RADII = [5, 10, 15, 20, 30]
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown, list, here, apiKey, live }: Props) {
-  const [resultId, setResultId] = useState<string | null>(null)
+export function SpinView({ pool, wider, hidden, settings, setSettings, newCuisineCount, onOpen, onHide, noPlaces, goToPlaces, countryUnknown, list, here, apiKey, live }: Props) {
+  // The pick stays put when a filter changes; only a new spin or "Not for us" replaces it.
+  const [picked, setPicked] = useState<Candidate | null>(null)
+  const resultId = picked?.place.id ?? null
   const [rolling, setRolling] = useState<string | null>(null)
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  const result = pool.find((c) => c.place.id === resultId) ?? null
+  const matching = pool.find((c) => c.place.id === resultId)
+  const result = picked && !hidden[picked.place.id] ? (matching ?? picked) : null
   const resultRef = useRef<HTMLElement>(null)
   const rollRef = useRef<HTMLDivElement>(null)
   const rollingNow = rolling != null
@@ -52,10 +59,10 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
     timers.current.forEach(clearTimeout)
     timers.current = []
     if (reduceMotion() || pool.length < 2) {
-      setResultId(pick.place.id)
+      setPicked(pick)
       return
     }
-    setResultId(null)
+    setPicked(null)
     // Flick through names, slowing down, then land on the pick.
     let t = 0
     const steps = 16
@@ -67,7 +74,7 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
     timers.current.push(
       window.setTimeout(() => {
         setRolling(null)
-        setResultId(pick.place.id)
+        setPicked(pick)
       }, t + 250),
     )
   }
@@ -90,23 +97,25 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
     <>
       <section className="card">
         <span className="field-label">How far?</span>
-        <div className="chips">
+        <div className="radius-grid" role="group" aria-label="How far?">
           {RADII.map((r) => (
-            <button key={r} type="button" className={`chip ${settings.radiusMiles === r ? 'on' : ''}`} onClick={() => setSettings({ ...settings, radiusMiles: r })}>
+            <button key={r} type="button" className={`chip ${settings.radiusMiles === r ? 'on' : ''}`} aria-pressed={settings.radiusMiles === r} onClick={() => setSettings({ ...settings, radiusMiles: r })}>
               {r} mi
             </button>
           ))}
         </div>
-        <span className="field-label">Price</span>
-        <div className="chips">
+        <div className="row-between price-head">
+          <span className="field-label">Price</span>
+          {settings.prices.length > 0 && (
+            <button type="button" className="link small" onClick={() => setSettings({ ...settings, prices: [] })}>Any price</button>
+          )}
+        </div>
+        <div className="price-grid" role="group" aria-label="Price">
           {[1, 2, 3, 4].map((n) => (
             <button key={n} type="button" className={`chip ${settings.prices.includes(n) ? 'on' : ''}`} aria-pressed={settings.prices.includes(n)} onClick={() => togglePrice(n)}>
               {dollars(n)}
             </button>
           ))}
-          {settings.prices.length > 0 && (
-            <button type="button" className="link small" onClick={() => setSettings({ ...settings, prices: [] })}>Any price</button>
-          )}
         </div>
         <label className="check-row">
           <input type="checkbox" checked={settings.openNow} onChange={(e) => setSettings({ ...settings, openNow: e.target.checked })} />
@@ -139,8 +148,17 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
       </section>
 
       <p className="pool-count muted">
-        {pool.length === 0 ? 'Nothing matches. Try a bigger radius or fewer filters.' : `${pool.length} place${pool.length === 1 ? '' : 's'} in the spin`}
+        {pool.length === 0 ? (wider.length ? 'Nothing matches right now.' : 'Nothing left to spin. Everything nearby is tried or marked “Not for us”.') : `${pool.length} place${pool.length === 1 ? '' : 's'} in the spin`}
       </p>
+      {wider.length > 0 && (
+        <div className="chips wider">
+          {wider.map((w) => (
+            <button key={w.label} type="button" className="pill" onClick={() => setSettings({ ...settings, ...w.patch })}>
+              {w.label} ({w.count})
+            </button>
+          ))}
+        </div>
+      )}
 
       <button type="button" className="primary big spin-btn" disabled={pool.length === 0 || rolling != null} onClick={spin}>
         <Icon name="shuffle" size={22} />
@@ -153,19 +171,21 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
         </div>
       )}
 
+      <p className="sr-only" role="status">{result && !rolling ? `Tonight you’re trying ${result.place.name}, ${result.place.cuisine}` : ''}</p>
       {result && !rolling && (
-        <section ref={resultRef} className="card result" aria-live="polite">
+        <section ref={resultRef} className="card result">
           <PlaceMap place={result.place} here={here} apiKey={apiKey} live={live} />
           <p className="eyebrow">Tonight you're trying…</p>
           <button type="button" className="result-name as-link" onClick={() => onOpen(result.place)}>{result.place.name}</button>
           <p className="meta">
             <span className="tag">{result.place.cuisine}</span>
             {result.place.price != null && <span className="tag butter">{dollars(result.place.price)}</span>}
-            {result.place.rating != null && <span className="tag butter">★ {result.place.rating.toFixed(1)}</span>}
+            {result.place.rating != null && <span className="tag butter"><Rating value={result.place.rating} /></span>}
             <span className="tag plain">{formatMiles(result.miles)}</span>
             {result.open != null && <span className={result.open ? 'tag open' : 'tag closed'}>{result.open ? 'Open now' : 'Closed now'}</span>}
           </p>
           {result.again && <p className="muted">You've been here before and marked it "go again".</p>}
+          {!matching && <p className="muted">This pick doesn’t match the filters above any more.</p>}
           <div className="result-actions">
             <button type="button" className="primary" onClick={() => onOpen(result.place, true)}>
               <Icon name="check" size={18} />
@@ -175,10 +195,7 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
             <button
               type="button"
               className="secondary"
-              onClick={() => {
-                onHide(result.place)
-                setResultId(null)
-              }}
+              onClick={() => onHide(result.place)}
             >
               <Icon name="hide" size={18} />
               Not for us
@@ -212,7 +229,7 @@ export function SpinView({ pool, settings, setSettings, newCuisineCount, onOpen,
             </button>
           </div>
           {!list.loading && <p className="fine">{list.hasKey ? list.refresh.why : 'Add your Google key in Places to refresh.'}</p>}
-          {list.error && <p className="warn">{list.error}</p>}
+          <div role="alert">{list.error && <p className="warn">{list.error}</p>}</div>
         </section>
       )}
     </>

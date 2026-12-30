@@ -1,10 +1,10 @@
 import type { Recipe } from '../types'
-import { round } from './format'
+import { round, unitFor } from './format'
 import { formatAmounts, shownAsWritten, type UnitSystem } from './units'
 
 /** One ingredient's amount, scaled by `factor` (1 = as written in the recipe), with weights in `units`. */
 export function amountText(i: Recipe['ingredients'][number], factor: number, units: UnitSystem): string {
-  if (factor === 1 && i.displayQuantity && shownAsWritten(i.unit, units)) return `${i.displayQuantity} ${i.unit === 'each' ? '' : i.unit}`.trim()
+  if (factor === 1 && i.displayQuantity && shownAsWritten(i.unit, units)) return `${i.displayQuantity} ${unitFor(i.quantity, i.unit)}`.trim()
   return formatAmounts([{ quantity: i.quantity * factor, unit: i.unit }], units)
 }
 

@@ -44,7 +44,7 @@ async function blocksFromApp(url: string): Promise<{ url: string; blocks: string
 
 async function blocksFromRelay(url: string): Promise<{ url: string; blocks: string[] }> {
   const token = await (await loadSync()).idToken()
-  if (!token) throw new ImportError('On the website, importing needs family sharing. Tap 👥 Share at the top and sign in, then try again. (The Android app can import without signing in.)')
+  if (!token) throw new ImportError('On the website, importing needs family sharing. Sign in, then try again. (The Android app can import without signing in.)')
   let res: Response
   try {
     res = await fetch(`${RELAY_URL}?url=${encodeURIComponent(url)}`, { headers: { Authorization: `Bearer ${token}` } })

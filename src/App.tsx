@@ -1,11 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Theme, UsualServings, WeekPlan } from './types'
+import { useNotices } from './lib/undo'
 import { readPlan, usualFrom, type OldSettings } from './lib/planner'
 import { getRecipe, refreshRecipes, useRecipesRevision } from './lib/recipes'
 import { usePersistentState } from './lib/storage'
 import { PlanView } from './components/PlanView'
 import { RecipesView } from './components/RecipesView'
-import { RecipeDetail } from './components/RecipeDetail'
+import { RecipeDetail, type PlannedFor } from './components/RecipeDetail'
 import { Sheet } from './components/Sheet'
 import { DislikeButton, FavoriteButton, LikeButton } from './lib/favorites'
 import { printPage, onSharedText } from './lib/native'
@@ -13,6 +14,7 @@ import { findUrl } from './lib/import/page'
 import type { AddStart } from './components/AddRecipe'
 import { BackupView } from './components/BackupView'
 import { SharingView } from './components/SharingView'
+import { Discard } from './components/Discard'
 import { useSyncState } from './lib/syncStatus'
 import { EatOutView } from './roulette/EatOut'
 import { PrintMenu, PrintOneRecipe, PrintRecipes, type PrintInk, type PrintMode } from './components/PrintSheets'
@@ -67,6 +69,28 @@ export default function App() {
   const [savedPlan, setPlan] = usePersistentState<WeekPlan | null>('plan', () => null)
   const usual = useMemo(() => savedUsual ?? usualFrom(oldSettings), [savedUsual, oldSettings])
   const plan = useMemo(() => readPlan(savedPlan), [savedPlan])
+  const { show, clear } = useNotices()
+  // The last bigger change to the week can be undone until the week changes again, here or on another phone.
+  const undoable = useRef<WeekPlan | null>(null)
+  const changePlan = useCallback(
+    (next: WeekPlan, undoText?: string, alsoUndo?: () => void) => {
+      const before = savedPlan
+      setPlan(next)
+      if (!undoText) return
+      undoable.current = next
+      show(undoText, () => {
+        undoable.current = null
+        setPlan(before)
+        alsoUndo?.()
+      })
+    },
+    [savedPlan, setPlan, show],
+  )
+  useEffect(() => {
+    if (!undoable.current || undoable.current === savedPlan) return
+    undoable.current = null
+    clear()
+  }, [savedPlan, clear])
   const [theme, setTheme] = usePersistentState<Theme>('theme', () => 'light')
   // 'one': a single recipe card, printed from the open recipe.
   const [printMode, setPrintMode] = useState<PrintMode | 'one' | null>(null)
@@ -76,24 +100,27 @@ export default function App() {
   const [printed, setPrinted] = usePersistentState<string[]>('printed-cards', () => [])
   const print = (mode: PrintMode, cards?: string[]) => {
     setPrintCards(cards)
-    if (mode === 'recipes' && cards) setPrinted((was) => [...new Set([...was, ...cards.map((k) => k.split(':')[0])])])
     setPrintMode(mode)
   }
-  const [recipeId, setRecipeId] = useState<string | null>(null)
+  const [openRecipe, setOpenRecipe] = useState<{ id: string; planned?: PlannedFor } | null>(null)
+  const recipeId = openRecipe?.id ?? null
+  const setRecipeId = useCallback((id: string | null, planned?: PlannedFor) => setOpenRecipe(id ? { id, planned } : null), [])
   const [backupOpen, setBackupOpen] = useState(false)
   const [bandEl, setBandEl] = useState<HTMLElement | null>(null)
   const [addStart, setAddStart] = useState<AddStart | null>(null)
-  // Closing the editor goes back to the recipe it was editing.
+  // The editor opens over the recipe, so closing it shows the recipe again. Unsaved typing is asked about first.
+  const unsaved = useRef(false)
+  const [askDiscard, setAskDiscard] = useState(false)
   const closeAdd = useCallback(() => {
-    setAddStart((cur) => {
-      if (cur && 'editId' in cur) setRecipeId(cur.editId)
-      return null
-    })
+    unsaved.current = false
+    setAskDiscard(false)
+    setAddStart(null)
   }, [])
+  const tryCloseAdd = useCallback(() => (unsaved.current ? setAskDiscard(true) : closeAdd()), [closeAdd])
   const syncState = useSyncState()
   const closeBackup = useCallback(() => setBackupOpen(false), [])
   const recipe = getRecipe(recipeId)
-  const recipesRevision = useRecipesRevision()
+  useRecipesRevision() // show new and edited recipes as they arrive
 
   // Check the website for newer recipes when the app opens or comes back to the screen.
   useEffect(() => {
@@ -113,11 +140,13 @@ export default function App() {
       onSharedText((text) => {
         const url = findUrl(text)
         if (!url) return
+        // Never replace a recipe someone is in the middle of typing.
+        if (unsaved.current) return show('Finish or close the recipe you’re working on, then share the link again.')
         setRecipeId(null)
         setTab('recipes')
         setAddStart({ url })
       }),
-    [setTab],
+    [setTab, setRecipeId, show],
   )
 
   useEffect(() => {
@@ -141,8 +170,16 @@ export default function App() {
     const t = setTimeout(
       () =>
         void document.fonts.ready
-          .then(() => (cancelled ? undefined : printPage(name)))
-          .catch(() => {})
+          .then(async () => {
+            if (cancelled) return
+            await printPage(name)
+            if (printMode !== 'recipes' || !printCards) return
+            const ids = printCards.map((k) => k.split(':')[0]).filter((id) => !printed.includes(id))
+            if (!ids.length) return
+            setPrinted((was) => [...new Set([...was, ...ids])])
+            show(`Marked ${ids.length} ${ids.length === 1 ? 'card' : 'cards'} as printed`, () => setPrinted((was) => was.filter((id) => !ids.includes(id))))
+          })
+          .catch(() => show('Couldn’t open printing. Try again.'))
           .finally(() => !cancelled && setPrintMode(null)),
       50,
     )
@@ -182,9 +219,9 @@ export default function App() {
       </header>
       <BandContext.Provider value={bandEl}>
       <div className="app-body">
-      <main key={recipesRevision} className={recipe ? 'behind-sheet' : ''}>
+      <main>
         {tab === 'plan' && (
-          <PlanView usual={usual} setUsual={setUsual} plan={plan} setPlan={setPlan} openRecipe={setRecipeId} print={print} ink={printInk} setInk={setPrintInk} printed={printed} />
+          <PlanView usual={usual} setUsual={setUsual} plan={plan} change={changePlan} openRecipe={setRecipeId} print={print} ink={printInk} setInk={setPrintInk} printed={printed} setPrinted={setPrinted} />
         )}
         {tab === 'recipes' && <RecipesView openRecipe={setRecipeId} addRecipe={() => setAddStart({})} />}
         {tab === 'eatout' && <EatOutView />}
@@ -193,7 +230,7 @@ export default function App() {
       </BandContext.Provider>
       <nav className="tabs no-print" aria-label="Sections">
         {TABS.map((t) => (
-          <button key={t.id} type="button" className={tab === t.id ? 'on' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => setTab(t.id)}>
+          <button key={t.id} type="button" className={tab === t.id ? 'on' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => (clear(), setTab(t.id))}>
             <span className="tab-pill">
               <Icon name={t.icon} size={24} />
             </span>
@@ -217,21 +254,19 @@ export default function App() {
             </span>
           }>
           <RecipeDetail
-            key={recipe.id}
+            key={`${recipe.id}:${recipe.servings}:${openRecipe?.planned?.makes ?? ''}`}
             recipe={recipe}
+            planned={openRecipe?.planned}
             planAccess={{
               plan,
-              setPlan,
+              setPlan: changePlan,
               usual,
               showPlan: () => {
                 setRecipeId(null)
                 setTab('plan')
               },
             }}
-            onEdit={() => {
-              setRecipeId(null)
-              setAddStart({ editId: recipe.id })
-            }}
+            onEdit={() => setAddStart({ editId: recipe.id })}
             onPrint={(servings) => {
               setPrintOne({ id: recipe.id, servings })
               setPrintMode('one')
@@ -240,17 +275,26 @@ export default function App() {
         </Sheet>
       )}
       {addStart && (
-        <Sheet title={'editId' in addStart ? `Edit: ${getRecipe(addStart.editId)?.name ?? 'recipe'}` : 'Add a recipe'} onClose={closeAdd}>
+        <Sheet title={'editId' in addStart ? `Edit: ${getRecipe(addStart.editId)?.name ?? 'recipe'}` : 'Add a recipe'} onClose={tryCloseAdd}>
           <Suspense fallback={<p className="muted">Loading…</p>}>
             <AddRecipe
               start={addStart}
+              unsaved={unsaved}
+              signIn={() => setBackupOpen(true)}
               onDone={(id) => {
-                setAddStart(null)
-                setRecipeId(id ?? null)
+                closeAdd()
+                if (id !== recipeId) setRecipeId(id ?? null)
               }}
             />
           </Suspense>
         </Sheet>
+      )}
+      {addStart && askDiscard && (
+        <Discard
+          what={'editId' in addStart ? 'Your changes to this recipe haven’t been saved.' : 'This recipe hasn’t been saved.'}
+          onKeep={() => setAskDiscard(false)}
+          onDiscard={closeAdd}
+        />
       )}
     </div>
     {plan && printMode === 'menu' && <PrintMenu plan={plan} ink={printInk} />}

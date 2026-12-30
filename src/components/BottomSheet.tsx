@@ -1,26 +1,14 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { usePanel } from '../lib/panels'
+import { UndoBar } from '../lib/undo'
 import { Icon } from './Icon'
 
-/** Panel that slides up over part of the screen; closes with ×, a tap outside, Escape or the back button. */
+/** Panel that slides up over part of the screen; closes with ×, a tap outside, Escape or Back. */
 export function BottomSheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  const close = useRef(onClose)
-  useEffect(() => {
-    close.current = onClose
-  })
   const panel = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const from = document.activeElement
-    panel.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close.current()
-    window.addEventListener('keydown', onKey)
-    document.body.classList.add('sheet-open')
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.classList.remove('sheet-open')
-      if (from instanceof HTMLElement) from.focus({ preventScroll: true })
-    }
-  }, [])
-  return (
+  usePanel(panel, onClose, title)
+  return createPortal(
     <div className="bottom-sheet">
       <div className="bottom-sheet-shade" onClick={onClose} />
       <div ref={panel} className="bottom-sheet-panel" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
@@ -30,8 +18,10 @@ export function BottomSheet({ title, onClose, children }: { title: string; onClo
             <Icon name="close" />
           </button>
         </header>
+        <UndoBar inline />
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

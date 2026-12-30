@@ -1,16 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
-import type { PrepKey, UsualServings, WeekMeal, WeekPlan } from '../types'
+import type { PlannedMeal, PrepBatch, PrepKey, UsualServings, WeekMeal, WeekPlan } from '../types'
 import { DAY_NAMES, PREP_KEYS, WEEK_MEALS, mealName, mealTypeOf, prepName, prepOf } from '../types'
 import { RECIPES, getRecipe } from '../lib/recipes'
 import { emptyPlan, moveDay, newRecipes, pickPrep, pickRecipe, placeMeal, placeText, prepDays, removeMeal, rerollSlot, setPrep, slotServings, togglePrepDay, usageOf } from '../lib/planner'
-import { round } from '../lib/format'
+import { whole } from '../lib/format'
 import { GroceryView } from './GroceryView'
 import { Sheet } from './Sheet'
 import { BottomSheet } from './BottomSheet'
 import { TypeOwn } from './TypeOwn'
 import { RecipePicker } from './RecipePicker'
-import { FillSheet, KeepsLine, MealSheet, NewWeekSheet, PrepsSheet, SHORT_DAYS, UsualSheet, prepNote } from './PlanSheets'
+import { FillSheet, KeepsLine, MealSheet, NewWeekSheet, WeekSheet, PrepsSheet, SHORT_DAYS, UsualSheet, prepNote } from './PlanSheets'
 import type { PrintInk, PrintMode } from './PrintSheets'
+import type { PlannedFor } from './RecipeDetail'
+import { useNotices } from '../lib/undo'
+import { dayOfMonth, mondayOf, planWeek, weekRange, weekTitle } from '../lib/week'
+import { dropBoughtExtras } from '../lib/groceryChecks'
 import { PrintCards } from './PrintCards'
 import { Band } from './Band'
 import { Icon } from './Icon'
@@ -23,7 +27,7 @@ type Open =
   | { kind: 'addPrep'; prep: PrepKey; day?: number }
   | { kind: 'meal'; day: number; meal: WeekMeal }
   | { kind: 'preps'; day?: number }
-  | { kind: 'fill' | 'new' | 'usual' | 'print' | 'cards' | 'shopping' }
+  | { kind: 'fill' | 'new' | 'usual' | 'print' | 'cards' | 'shopping' | 'week' }
 
 /** How long to hold a day's dots before it lifts, and how far a finger may stray meanwhile. */
 const HOLD_MS = 300
@@ -35,46 +39,40 @@ export function PlanView({
   usual,
   setUsual,
   plan: saved,
-  setPlan,
+  change,
   openRecipe,
   print,
   ink,
   setInk,
   printed,
+  setPrinted,
 }: {
   usual: UsualServings
   setUsual: (u: UsualServings) => void
   plan: WeekPlan | null
-  setPlan: (p: WeekPlan | null) => void
-  openRecipe: (id: string) => void
+  /** Saves the week. With `undoText`, the change can be undone. */
+  change: (p: WeekPlan, undoText?: string, alsoUndo?: () => void) => void
+  openRecipe: (id: string, planned?: PlannedFor) => void
   print: (mode: PrintMode, cards?: string[]) => void
   ink: PrintInk
   setInk: (ink: PrintInk) => void
   /** Recipe ids whose cards were printed before. */
   printed: string[]
+  setPrinted: (update: (was: string[]) => string[]) => void
 }) {
+  const { show } = useNotices()
   const fav = useFavorites()
   const blank = useMemo(() => emptyPlan(usual), [usual])
-  const plan = saved ?? blank
+  const week = planWeek(saved ?? blank)
+  // Every change saves the week's date with it, so weeks from older versions get one.
+  const plan = useMemo(() => ({ ...(saved ?? blank), weekOf: week }), [saved, blank, week])
   const [open, setOpen] = useState<Open | null>(null)
   const close = useCallback(() => setOpen(null), [])
-
-  // The last bigger change can be undone until the week changes again.
-  const [undo, setUndo] = useState<{ text: string; before: WeekPlan | null; after: WeekPlan } | null>(null)
-  const change = (next: WeekPlan, undoText?: string) => {
-    setPlan(next)
-    setUndo(undoText ? { text: undoText, before: saved, after: next } : null)
-  }
-  useEffect(() => {
-    if (!undo) return
-    const t = setTimeout(() => setUndo(null), 12000)
-    return () => clearTimeout(t)
-  }, [undo])
 
   const move = (from: number, to: number) => change(moveDay(plan, from, to), `Traded ${DAY_NAMES[from]} and ${DAY_NAMES[to]}`)
   const placed = plan.days.some((d) => d.enabled)
   const usedIds = [...usageOf(plan).keys()]
-  const todayIndex = (new Date().getDay() + 6) % 7
+  const todayIndex = week === mondayOf(new Date()) ? (new Date().getDay() + 6) % 7 : -1
 
   // Dragging a day by its handle: hold it until the row lifts, then the row follows the finger;
   // dropping it on another day trades the two. A brush or a scroll that starts there does nothing.
@@ -82,6 +80,7 @@ export function PlanView({
   const start = useRef({ x: 0, y: 0, scroll: 0 })
   const hold = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const lifted = useRef(false)
+  const dragged = useRef(false)
   const letGo = () => {
     clearTimeout(hold.current)
     lifted.current = false
@@ -109,11 +108,12 @@ export function PlanView({
       if (e.button !== 0 || !e.isPrimary) return
       const { currentTarget: el, pointerId } = e
       start.current = { x: e.clientX, y: e.clientY, scroll: window.scrollY }
+      dragged.current = false
       clearTimeout(hold.current)
       hold.current = setTimeout(() => {
         if (!el.isConnected) return
         el.setPointerCapture(pointerId)
-        lifted.current = true
+        lifted.current = dragged.current = true
         start.current.scroll = window.scrollY
         setDrag({ from: di, dy: 0, over: null })
       }, HOLD_MS)
@@ -127,6 +127,10 @@ export function PlanView({
       else if (e.clientY > window.innerHeight - 110) window.scrollBy(0, 12)
       setDrag({ from: di, dy: e.clientY - start.current.y + window.scrollY - start.current.scroll, over: dayAt(e.clientY, di) })
     },
+    onClick: () => {
+      // A quick tap (not the end of a drag): say how the dots work.
+      if (!dragged.current) show('Hold the dots, then drag onto another day to trade them.')
+    },
     onPointerUp: () => {
       if (lifted.current && drag?.from === di && drag.over !== null) move(di, drag.over)
       letGo()
@@ -138,6 +142,8 @@ export function PlanView({
       if (to >= 0 && to < 7) {
         e.preventDefault()
         move(di, to)
+        // Stay with the day that moved, so pressing again carries it further.
+        document.querySelector<HTMLElement>(`[data-day="${to}"] .drag-handle`)?.focus()
       }
     },
   })
@@ -150,15 +156,18 @@ export function PlanView({
   const dragStyle = (di: number) => (drag?.from === di ? { transform: `translateY(${drag.dy}px)` } : undefined)
   const dragClass = (di: number) => (drag?.from === di ? ' dragging' : drag?.over === di ? ' drop-target' : '')
 
+  const nameOf = (slot: PlannedMeal | PrepBatch | undefined) => slot && (('text' in slot && slot.text) || getRecipe(slot.recipeId)?.name)
+  const replaced = (old: string | undefined | false) => (old ? `Replaced ${old}` : undefined)
   const place = (day: number, meal: WeekMeal, id: string, kinds: string[]) => {
-    change(placeMeal(plan, day, meal, id, usual[mealTypeOf(meal) as keyof UsualServings] ?? usual.dinner, kinds))
+    const old = plan.days[day].enabled ? plan.days[day].meals[meal] : undefined
+    change(placeMeal(plan, day, meal, id, usual[mealTypeOf(meal) as keyof UsualServings] ?? usual.dinner, kinds), old?.recipeId === id ? undefined : replaced(nameOf(old)))
     close()
   }
   /** A new prep starts on the day it was opened from, unless that day has a lunch by now; a changed one keeps its days. */
   const placePrep = (key: PrepKey, day: number | undefined, id: string, kinds: string[]) => {
     const next = setPrep(plan, key, id, kinds)
     const needsLunch = day !== undefined && !PREP_KEYS.some((k) => prepDays(plan.days, k).includes(day))
-    change(needsLunch && !prepDays(plan.days, key).length ? togglePrepDay(next, key, day, usual.lunch) : next)
+    change(needsLunch && !prepDays(plan.days, key).length ? togglePrepDay(next, key, day, usual.lunch) : next, plan.prep?.[key]?.recipeId === id ? undefined : replaced(nameOf(plan.prep?.[key])))
     setOpen({ kind: 'preps', day })
   }
 
@@ -223,9 +232,9 @@ export function PlanView({
             day={day}
             meal={meal}
             onChange={change}
-            openRecipe={(id) => {
+            openRecipe={(id, planned) => {
               close()
-              openRecipe(id)
+              openRecipe(id, planned)
             }}
             onSwap={() => change(rerollSlot(RECIPES, plan, day, meal, Math.random, fav.prefs), `Swapped ${name}`)}
             onChoose={() => setOpen({ kind: 'add', day, meal })}
@@ -253,13 +262,24 @@ export function PlanView({
           />
         )
       case 'new': {
-        const start = (next: WeekPlan) => {
-          change(next, 'Started a new week')
+        const start = (next: WeekPlan, weekOf: string) => {
+          change({ ...next, weekOf }, 'Started a new week', dropBoughtExtras(plan))
           close()
           window.scrollTo({ top: 0 })
         }
-        return <NewWeekSheet onSame={() => start(newRecipes(RECIPES, plan, Math.random, fav.prefs))} onEmpty={() => start(emptyPlan(usual))} onClose={close} />
+        return <NewWeekSheet plan={plan} onSame={(w) => start(newRecipes(RECIPES, plan, Math.random, fav.prefs), w)} onEmpty={(w) => start(emptyPlan(usual), w)} onClose={close} />
       }
+      case 'week':
+        return (
+          <WeekSheet
+            week={week}
+            onPick={(weekOf) => {
+              change({ ...plan, weekOf })
+              close()
+            }}
+            onClose={close}
+          />
+        )
       case 'usual':
         return <UsualSheet usual={usual} onChange={setUsual} onClose={close} />
       case 'print':
@@ -295,6 +315,7 @@ export function PlanView({
             <PrintCards
               plan={plan}
               printed={printed}
+              onForget={(ids) => setPrinted((was) => was.filter((id) => !ids.includes(id)))}
               onPrint={(keys) => {
                 close()
                 print('recipes', keys)
@@ -315,10 +336,20 @@ export function PlanView({
     <>
       <Band>
         <div className="band-head">
-          <h1>This week</h1>
+          <h1>{weekTitle(week)}</h1>
+          <button type="button" className="band-date" aria-label={`${weekRange(week)}. Change which week this is.`} onClick={() => setOpen({ kind: 'week' })}>
+            {weekRange(week)}
+            <Icon name="chevron" size={18} />
+          </button>
+        </div>
+        <div className="band-actions">
           <button type="button" className="band-pill" onClick={() => setOpen({ kind: 'fill' })}>
             <Icon name="shuffle" size={18} />
             Fill my week
+          </button>
+          <button type="button" className="band-pill ghost" onClick={() => setOpen({ kind: 'shopping' })}>
+            <Icon name="basket" size={18} />
+            Shopping list
           </button>
         </div>
       </Band>
@@ -353,7 +384,10 @@ export function PlanView({
           return (
             <section key={di} data-day={di} aria-label={DAY_NAMES[di]} className={'day-row' + dragClass(di)} style={dragStyle(di)}>
               <div className="day-side">
-                <h2 className={di === todayIndex ? 'today' : ''}>{SHORT_DAYS[di]}</h2>
+                <h2 className={di === todayIndex ? 'today' : ''} aria-current={di === todayIndex ? 'date' : undefined}>
+                  {SHORT_DAYS[di]}
+                  <small>{dayOfMonth(week, di)}</small>
+                </h2>
                 {handle(di)}
               </div>
               <div className="day-main">
@@ -381,7 +415,7 @@ export function PlanView({
                       + {mealName(a)}
                     </button>
                   ))}
-                  {meals.length > 0 && !typed && <span className="muted day-kcal">≈ {round(dayKcal)} kcal each</span>}
+                  {meals.length > 0 && !typed && <span className="muted day-kcal">≈ {whole(dayKcal)} kcal each</span>}
                 </div>
               </div>
             </section>
@@ -404,20 +438,6 @@ export function PlanView({
         </button>
       </div>
       {body()}
-      {undo && undo.after === saved && !open && (
-        <div className="undo-bar" role="status">
-          <span>{undo.text}</span>
-          <button
-            type="button"
-            onClick={() => {
-              setPlan(undo.before)
-              setUndo(null)
-            }}
-          >
-            Undo
-          </button>
-        </div>
-      )}
     </>
   )
 }

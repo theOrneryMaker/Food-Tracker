@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 import type { HiddenEntry, Place, TriedEntry } from '../types'
 import { Sheet } from '../../components/Sheet'
-import { Stars } from './Stars'
+import { Rating, Stars } from './Stars'
+import { useNotices } from '../../lib/undo'
 import { dollars, mapsLink, niceDate, today } from '../lib/format'
 import { formatMiles, isOpenAt } from '../lib/geo'
 
@@ -14,7 +15,11 @@ export interface VisitInput {
 
 interface Props {
   place: Place
+  /** Not in the restaurant list any more: only our own notes are known. */
+  notesOnly?: boolean
   miles: number
+  /** Set while the visit form has unsaved typing, so closing asks first. */
+  unsaved: RefObject<boolean>
   tried?: TriedEntry
   hidden?: HiddenEntry
   startLogging?: boolean
@@ -54,8 +59,18 @@ function HoursList({ place }: { place: Place }) {
   )
 }
 
-function VisitForm({ initial, onSave, onCancel, saveLabel }: { initial: VisitInput; onSave: (v: VisitInput) => void; onCancel: () => void; saveLabel: string }) {
+function VisitForm({ initial, onSave, onCancel, saveLabel, unsaved }: { unsaved: RefObject<boolean>; initial: VisitInput; onSave: (v: VisitInput) => void; onCancel: () => void; saveLabel: string }) {
   const [v, setV] = useState(initial)
+  const [first] = useState(initial)
+  useEffect(() => {
+    unsaved.current = JSON.stringify(v) !== JSON.stringify(first)
+  }, [v, first, unsaved])
+  useEffect(
+    () => () => {
+      unsaved.current = false
+    },
+    [unsaved],
+  )
   return (
     <form
       className="card visit-form"
@@ -75,7 +90,7 @@ function VisitForm({ initial, onSave, onCancel, saveLabel }: { initial: VisitInp
         <span>
           <strong>Go again</strong>
           <br />
-          <span className="muted">Keep it in the spin.</span>
+          <span className="muted">Keep it in the spin. Leave this off and it won’t come up again.</span>
         </span>
       </label>
       <div className="form-actions">
@@ -87,19 +102,21 @@ function VisitForm({ initial, onSave, onCancel, saveLabel }: { initial: VisitInp
 }
 
 export function PlaceSheet(props: Props) {
-  const { place, miles, tried, hidden, onClose } = props
+  const { place, miles, tried, hidden, onClose, notesOnly, unsaved } = props
+  const { show } = useNotices()
   const [mode, setMode] = useState<'view' | 'log' | 'edit'>(props.startLogging ? 'log' : 'view')
   const open = isOpenAt(place.hours, new Date())
 
   return (
     <Sheet title={place.name} onClose={onClose}>
+      <div className="eatout">
       <div className="place-detail">
         <p className="meta">
           <span className="tag">{place.cuisine}</span> {dollars(place.price)}
-          {place.rating != null && <> · ★ {place.rating.toFixed(1)}{place.ratingCount ? <span className="muted"> ({place.ratingCount})</span> : null}</>}
-          {' · '}{formatMiles(miles)}
+          {place.rating != null && <> · <Rating value={place.rating} />{place.ratingCount ? <span className="muted"> ({place.ratingCount})</span> : null}</>}
+          {!notesOnly && <>{' · '}{formatMiles(miles)}</>}
         </p>
-        <p className="muted">{place.address}</p>
+        {notesOnly ? <p className="muted">This place isn’t in your restaurant list any more, but your notes are still here.</p> : <p className="muted">{place.address}</p>}
         {open != null && <p className={open ? 'open-now' : 'closed-now'}>{open ? 'Open now' : 'Closed now'}</p>}
         <a className="button-like" href={mapsLink(place)} target="_blank" rel="noreferrer">Directions and menu</a>
 
@@ -120,7 +137,7 @@ export function PlaceSheet(props: Props) {
             {tried.notes && <p className="notes">{tried.notes}</p>}
             <label className="check-row">
               <input type="checkbox" checked={tried.goAgain} onChange={(e) => props.onUpdateTried(place.id, { goAgain: e.target.checked })} />
-              <span><strong>Go again</strong> <span className="muted">(keep it in the spin)</span></span>
+              <span><strong>Go again</strong> <span className="muted">{tried.goAgain ? '(stays in the spin)' : '(off, so it won’t come up again)'}</span></span>
             </label>
             <div className="form-actions">
               <button type="button" className="link" onClick={() => setMode('edit')}>Edit rating and notes</button>
@@ -131,17 +148,20 @@ export function PlaceSheet(props: Props) {
 
         {mode === 'log' && (
           <VisitForm
+            unsaved={unsaved}
             saveLabel={tried ? 'Add this visit' : 'Add to tried'}
             initial={{ date: today(), rating: tried?.rating ?? 0, notes: tried?.notes ?? '', goAgain: tried?.goAgain ?? false }}
             onCancel={() => (props.startLogging && !tried ? onClose() : setMode('view'))}
             onSave={(v) => {
               props.onLogVisit(place, v)
+              show(`Saved your visit to ${place.name}`)
               setMode('view')
             }}
           />
         )}
         {mode === 'edit' && tried && (
           <VisitForm
+            unsaved={unsaved}
             saveLabel="Save"
             initial={{ date: tried.visits[tried.visits.length - 1] ?? today(), rating: tried.rating, notes: tried.notes, goAgain: tried.goAgain }}
             onCancel={() => setMode('view')}
@@ -157,7 +177,7 @@ export function PlaceSheet(props: Props) {
         {mode === 'view' && (
           <div className="action-stack">
             {!tried && <button type="button" className="primary big" onClick={() => setMode('log')}>We went here</button>}
-            {!hidden && <button type="button" className="secondary" onClick={() => props.onHide(place)}>Not for us</button>}
+            {!hidden && !notesOnly && <button type="button" className="secondary" onClick={() => props.onHide(place)}>Not for us</button>}
             {tried && (
               <button type="button" className="link danger" onClick={() => props.onRemoveTried(place.id)}>
                 Remove from tried list
@@ -166,8 +186,13 @@ export function PlaceSheet(props: Props) {
           </div>
         )}
 
-        <h3>Hours</h3>
-        <HoursList place={place} />
+        {!notesOnly && (
+          <>
+            <h3>Hours</h3>
+            <HoursList place={place} />
+          </>
+        )}
+      </div>
       </div>
     </Sheet>
   )

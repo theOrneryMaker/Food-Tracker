@@ -101,7 +101,7 @@ export function groceryText(
   extras: ExtraItem[],
   units: UnitSystem,
 ): string {
-  const lines: string[] = ['Grocery list', '']
+  const lines: string[] = ['Shopping list', '']
   for (const { aisle, items } of aisles) {
     const need = items.filter((i) => !have[i.key])
     if (!need.length) continue

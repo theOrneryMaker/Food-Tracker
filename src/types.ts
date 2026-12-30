@@ -126,6 +126,8 @@ export interface DayPlan {
 
 export interface WeekPlan {
   createdAt: string
+  /** The Monday this week starts on, "YYYY-MM-DD". Missing on weeks from older versions; see lib/week.ts. */
+  weekOf?: string
   people: number
   days: DayPlan[] // 7, Monday first
   /** Lunch preps; every slot of a prep has its batch's recipe. A prep can wait here without days. */

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Macros, Recipe } from '../types'
 import { NUTRITION_SOURCE, isFamilyRecipe, profileLabel, starterRecipe } from '../lib/recipes'
-import { round, storageText } from '../lib/format'
+import { round, storageText, whole } from '../lib/format'
 import { useFavorites } from '../lib/favorites'
 import { AddToPlan, type PlanAccess } from './AddToPlan'
 import { Icon } from './Icon'
@@ -30,7 +30,7 @@ function MacroRow({ label, m, sub }: { label: string; m: Macros; sub?: string })
         {label}
         {sub && <small>{sub}</small>}
       </th>
-      <td className="kcal">{round(m.kcal)}</td>
+      <td className="kcal">{whole(m.kcal)}</td>
       <td>{round(m.protein)}</td>
       <td>{round(m.carbs)}</td>
       <td>{round(m.fat)}</td>
@@ -40,13 +40,23 @@ function MacroRow({ label, m, sub }: { label: string; m: Macros; sub?: string })
 
 const scale = (m: Macros, f: number): Macros => ({ kcal: m.kcal * f, protein: m.protein * f, carbs: m.carbs * f, fat: m.fat * f, fiber: m.fiber * f })
 
+/** The planned meal a recipe was opened from: it opens at the amount the shopping list buys for. */
+export interface PlannedFor {
+  /** "Monday dinner" */
+  label: string
+  planned: number
+  makes: number
+}
+
 export function RecipeDetail({
   recipe,
+  planned,
   planAccess,
   onEdit,
   onPrint,
 }: {
   recipe: Recipe
+  planned?: PlannedFor
   planAccess?: PlanAccess
   onEdit?: () => void
   /** Print this recipe as one card, at the servings shown. */
@@ -55,7 +65,7 @@ export function RecipeDetail({
   const [units] = useUnits()
   const [portion, setPortion] = useState('')
   useEffect(() => setPortion(''), [units]) // 200 g must not turn into 200 oz
-  const [servings, setServings] = useState(recipe.servings)
+  const [servings, setServings] = useState(planned?.makes ?? recipe.servings)
   const factor = servings / recipe.servings
   const scaled = servings !== recipe.servings
   const g = parseFloat(portion) * (units === 'imperial' ? G_PER_OZ : 1)
@@ -109,12 +119,16 @@ export function RecipeDetail({
   return (
     <article className="recipe-detail">
       {isDisliked(recipe.id) && (
-        <p className="kept-out">👎 Kept out of the random rotation. You can still pick it by hand. Tap 👎 again to put it back.</p>
+        <p className="kept-out with-icon">
+          <Icon name="thumbdown" size={18} />
+          <span>Kept out of random picks. You can still choose it yourself. Tap the thumbs-down again to put it back.</span>
+        </p>
       )}
       {recipe.description && <p className="lead">{recipe.description}</p>}
       {isFamilyRecipe(recipe.id) && (
         <p className="family-note">
-          🏠 {starterRecipe(recipe.id) ? 'Starter recipe, changed by the family' : 'Family recipe'}
+          <Icon name="home" size={16} className="inline-icon" />
+          {starterRecipe(recipe.id) ? 'Starter recipe, changed by the family' : 'Family recipe'}
           {recipe.addedBy && ` · ${starterRecipe(recipe.id) ? 'changed' : 'added'} by ${recipe.addedBy}`}
           {recipe.sourceUrl && (
             <>
@@ -129,6 +143,7 @@ export function RecipeDetail({
       <p className="meta">
         {recipe.cuisine} · {time} min ({recipe.prepMinutes} prep, {recipe.cookMinutes} cook) · serves {recipe.servings}
         {recipe.servingNote && ` (${recipe.servingNote})`}
+        {recipe.nutrition.perServing.kcal > 0 && <strong>{whole(recipe.nutrition.perServing.kcal)} kcal per serving</strong>}
       </p>
       <div className="tags">
         {recipe.profiles.map((p) => (
@@ -140,12 +155,65 @@ export function RecipeDetail({
       {recipe.allergens.length > 0 && (
         <p className="allergens">Contains: {recipe.allergens.map((a) => ALLERGEN_LABELS[a] ?? a).join(', ')}</p>
       )}
-      <p className="keeps">
-        🥡 {storageText(recipe)}
-        {recipe.storage.tip && <span className="muted"> {recipe.storage.tip}</span>}
+      <p className="keeps with-icon">
+        <Icon name="takeout" size={18} />
+        <span>
+          {storageText(recipe).replace(/\.?$/, '.')}
+          {recipe.storage.tip && <span className="muted"> {recipe.storage.tip}</span>}
+        </span>
       </p>
       {planAccess && <AddToPlan recipe={recipe} access={planAccess} />}
 
+      <div className="ingredients-head">
+        <h3>Ingredients</h3>
+        <div className="scaler">
+          <span>Servings</span>
+          <div className="stepper">
+            <button type="button" aria-label="Fewer servings" aria-disabled={servings <= 1} onClick={() => setServings(Math.min(servings, Math.max(1, Math.ceil(servings) - 1)))}>
+              −
+            </button>
+            <output aria-label="Servings">{round(servings, 1)}</output>
+            <button type="button" aria-label="More servings" aria-disabled={servings >= 60} onClick={() => setServings(Math.min(60, Math.floor(servings) + 1))}>
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+      <UnitSwitch />
+      {planned && servings === planned.makes && (
+        <p className="planned-note">
+          Set for {planned.label}: makes {round(planned.makes, 1)} {planned.makes === 1 ? 'serving' : 'servings'}
+          {round(planned.makes, 1) !== round(planned.planned, 1) && ` for the ${round(planned.planned, 1)} planned`}, the same as your shopping list.
+        </p>
+      )}
+      {scaled && (
+        <p className="scaled-note">
+          Scaled ×{round(factor, 2)} from {recipe.servings} servings. Steps still say the original amounts.{' '}
+          <button type="button" className="link" onClick={() => setServings(recipe.servings)}>
+            Show the original
+          </button>
+        </p>
+      )}
+      <ul className="ingredients">
+        {recipe.ingredients.map((i, idx) => (
+          <li key={idx}>
+            <span className="amt">
+              {amountText(i, factor, units)}
+            </span>{' '}
+            {i.name}
+            {i.note && <span className="note">, {i.note}</span>}
+            {i.optional && <span className="note"> (optional)</span>}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Steps</h3>
+      <ol className="steps">
+        {recipe.steps.map((s, idx) => (
+          <li key={idx}>{s}</li>
+        ))}
+      </ol>
+      {recipe.notes && <p className="fine">Note: {recipe.notes}</p>}
       <h3>Calories</h3>
       <table className="macros">
         <thead>
@@ -160,7 +228,7 @@ export function RecipeDetail({
         <tbody>
           <MacroRow label="Per serving" m={recipe.nutrition.perServing} sub={`about ${formatWeight(recipe.servingWeightG, units)}`} />
           <MacroRow
-            label={scaled ? `For ${servings} servings` : 'Whole recipe'}
+            label={scaled ? `For ${round(servings, 1)} servings` : 'Whole recipe'}
             m={scale(recipe.nutrition.total, factor)}
             sub={`about ${formatWeight(recipe.totalWeightG * factor, units)}`}
           />
@@ -191,50 +259,6 @@ export function RecipeDetail({
         </p>
       )}
 
-      <div className="ingredients-head">
-        <h3>Ingredients</h3>
-        <div className="scaler">
-          <span>Servings</span>
-          <div className="stepper">
-            <button type="button" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setServings(Math.max(1, servings - 1))}>
-              −
-            </button>
-            <output aria-label="Servings">{servings}</output>
-            <button type="button" aria-label="More servings" disabled={servings >= 60} onClick={() => setServings(Math.min(60, servings + 1))}>
-              +
-            </button>
-          </div>
-        </div>
-      </div>
-      <UnitSwitch />
-      {scaled && (
-        <p className="scaled-note">
-          Scaled ×{round(factor, 2)} from {recipe.servings} servings. Steps still say the original amounts.{' '}
-          <button type="button" className="link" onClick={() => setServings(recipe.servings)}>
-            Reset
-          </button>
-        </p>
-      )}
-      <ul className="ingredients">
-        {recipe.ingredients.map((i, idx) => (
-          <li key={idx}>
-            <span className="amt">
-              {amountText(i, factor, units)}
-            </span>{' '}
-            {i.name}
-            {i.note && <span className="note">, {i.note}</span>}
-            {i.optional && <span className="note"> (optional)</span>}
-          </li>
-        ))}
-      </ul>
-
-      <h3>Steps</h3>
-      <ol className="steps">
-        {recipe.steps.map((s, idx) => (
-          <li key={idx}>{s}</li>
-        ))}
-      </ol>
-      {recipe.notes && <p className="fine">Note: {recipe.notes}</p>}
       <div className="recipe-actions no-print">
         {onPrint && (
           <button type="button" className="chip" onClick={() => onPrint(servings)}>
@@ -263,7 +287,7 @@ export function RecipeDetail({
           </button>
         </div>
       )}
-      {shareNote && <p className="muted share-note" role="status">{shareNote}</p>}
+      <p className="muted share-note" role="status">{shareNote}</p>
       {makingPdf && (
         <div className="pdf-capture" ref={pdfBox} aria-hidden="true">
           <PrintOneRecipe recipe={recipe} servings={servings} />

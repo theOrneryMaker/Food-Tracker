@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Icon } from './Icon'
 import { loadSync, useSyncState } from '../lib/syncStatus'
 
 /** Family sharing: sign in so both phones keep the same plan, favorites and Eat Out lists. */
@@ -7,7 +8,7 @@ export function SharingView() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
+  const [message, setMessage] = useState<{ text: string; ok?: boolean } | null>(null)
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -15,13 +16,14 @@ export function SharingView() {
     setMessage(null)
     const error = await (await loadSync()).signIn(email, password)
     setBusy(false)
-    if (error) setMessage(error)
+    if (error) setMessage({ text: error })
     else setPassword('')
   }
 
   async function reset() {
-    if (!email.trim()) return setMessage('Type your email above first, then tap "Forgot password?" again.')
-    setMessage(await (await loadSync()).resetPassword(email))
+    if (!email.trim()) return setMessage({ text: 'Type your email above first, then tap "Forgot password?" again.' })
+    const text = await (await loadSync()).resetPassword(email)
+    setMessage({ text, ok: /sent|on its way/i.test(text) })
   }
 
   if (state.kind === 'loading') return <p className="fine">Checking sign-in…</p>
@@ -31,8 +33,11 @@ export function SharingView() {
     const when = state.lastSync ? new Date(state.lastSync).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : null
     return (
       <div className="sharing">
-        <p>
-          <span aria-hidden="true">✅</span> Signed in as <strong>{state.email}</strong>. Your week plan, groceries, favorites, liked and hidden recipes and Eat Out lists are shared with the family.
+        <p className="with-icon">
+          <Icon name="check" className="ok-icon" />
+          <span>
+            Signed in as <strong>{state.email}</strong>. Your week plan, shopping list, favorites, liked and kept-out recipes and Eat Out lists are shared with the family.
+          </span>
         </p>
         <p className="fine">
           {state.online ? `Up to date${when ? ` (checked ${when})` : ''}.` : "Offline right now. Changes are kept and sent when you're back online."}
@@ -46,7 +51,7 @@ export function SharingView() {
   return (
     <form className="sharing" onSubmit={(e) => void submit(e)}>
       <p className="intro">
-        Sign in to share the week plan, groceries, favorites, liked and hidden recipes and Eat Out lists between your phones. Changes on one phone show up on the other.
+        Sign in to share the week plan, shopping list, favorites, liked and kept-out recipes and Eat Out lists with your family. Changes show up on everyone’s devices.
       </p>
       <p className="fine">
         Lists already shared replace the ones on this phone. Anything not shared yet (say, your tried list) is added from this phone.
@@ -55,7 +60,7 @@ export function SharingView() {
       <input id="share-email" type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
       <label className="field-label" htmlFor="share-password">Password</label>
       <input id="share-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-      {message && <p className="warn">{message}</p>}
+      <div role="alert">{message && <p className={message.ok ? 'ok-note' : 'warn'}>{message.text}</p>}</div>
       <div className="button-row">
         <button type="submit" className="primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         <button type="button" className="link" onClick={() => void reset()}>Forgot password?</button>

@@ -27,17 +27,22 @@ const PLURALS: Record<string, string> = {
   pkg: 'pkgs', jar: 'jars', packet: 'packets', leaf: 'leaves', pint: 'pints', bag: 'bags',
 }
 
+/** "slices" for 4, "slice" for 1. */
+export const unitFor = (quantity: number, unit: string) => (NO_UNIT.has(unit) ? '' : quantity > 1 ? (PLURALS[unit] ?? unit) : unit)
+
 export function formatAmount(quantity: number, unit: string): string {
   const q = formatQuantity(quantity)
   if (!q) return ''
-  if (NO_UNIT.has(unit)) return q
-  return `${q} ${quantity > 1 ? (PLURALS[unit] ?? unit) : unit}`
+  return `${q} ${unitFor(quantity, unit)}`.trim()
 }
 
 export function round(n: number, digits = 0): number {
   const f = 10 ** digits
   return Math.round(n * f) / f
 }
+
+/** "1,019": calories and other whole numbers people read. */
+export const whole = (n: number) => Math.round(n).toLocaleString()
 
 export function formatBatches(b: number): string {
   if (b === 1) return ''

@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.tsx'
 import { FavoritesProvider } from './lib/favorites.tsx'
 import { setupBackButton } from './lib/native'
+import { NoticeProvider } from './lib/undo'
 import { loadSync } from './lib/syncStatus'
 
 setupBackButton()
@@ -14,7 +15,9 @@ void loadSync()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <FavoritesProvider>
-      <App />
+      <NoticeProvider>
+        <App />
+      </NoticeProvider>
     </FavoritesProvider>
   </StrictMode>,
 )
