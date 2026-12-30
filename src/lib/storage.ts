@@ -13,7 +13,8 @@ export type StoragePrefix = (typeof STORAGE_PREFIXES)[number]
 /** Saved data both phones share once signed in. Theme, open tab and the like stay per phone. */
 export const SHARED_KEYS = [
   'food-tracker:v1:plan',
-  'food-tracker:v1:plan-settings',
+  'food-tracker:v1:plan-settings', // from versions with a week setup; read for the usual servings
+  'food-tracker:v1:usual-servings',
   'food-tracker:v1:favorites',
   'food-tracker:v1:liked',
   'food-tracker:v1:disliked',

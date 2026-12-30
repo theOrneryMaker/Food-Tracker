@@ -1,21 +1,10 @@
-import type { DayPlan, DaySettings, PlanSettings, PlannableMeal, PlannedMeal, PrepKey, Recipe, WeekPlan } from '../types'
-import { PLANNABLE_MEALS, PREP_KEYS } from '../types'
+import type { DayPlan, MealType, PlannableMeal, PlannedMeal, PrepKey, Recipe, UsualServings, WeekMeal, WeekPlan } from '../types'
+import { PREP_KEYS, WEEK_MEALS, mealTypeOf, prepOf, prepSlot } from '../types'
 
 export type Rng = () => number
 
-export function defaultSettings(): PlanSettings {
-  return {
-    people: 4,
-    days: Array.from({ length: 7 }, () => ({
-      enabled: true,
-      meals: ['dinner'] as PlannableMeal[],
-      profiles: [],
-    })),
-  }
-}
-
-/** Recipes that can fill a meal slot on a day with the given profiles (all must match). */
-export function candidatesFor(recipes: Recipe[], meal: PlannableMeal, profiles: string[]): Recipe[] {
+/** Recipes that can fill a meal slot and match every one of the given profiles. */
+export function candidatesFor(recipes: Recipe[], meal: MealType, profiles: string[]): Recipe[] {
   return recipes.filter(
     (r) => r.mealTypes.includes(meal) && profiles.every((p) => r.profiles.includes(p)),
   )
@@ -54,30 +43,24 @@ function pickFrom(pool: Recipe[], usage: Map<string, number>, rng: Rng, exclude?
 /** Picks a recipe for a slot; see pickFrom. */
 export function pickRecipe(
   recipes: Recipe[],
-  meal: PlannableMeal,
+  meal: WeekMeal,
   profiles: string[],
   usage: Map<string, number>,
   rng: Rng,
   exclude?: string | null,
   prefs?: Prefs,
 ): string | null {
-  return pickFrom(candidatesFor(recipes, meal, profiles), usage, rng, exclude, prefs)
+  return pickFrom(candidatesFor(recipes, mealTypeOf(meal), profiles), usage, rng, exclude, prefs)
 }
 
-/** Servings for a meal on a day in the setup. */
-export function servingsFor(settings: PlanSettings, dayIndex: number, meal: PlannableMeal): number {
-  return settings.days[dayIndex].servings?.[meal] ?? settings.people
-}
+/** The usual servings for a meal. */
+export const usualFor = (usual: UsualServings, meal: PlannableMeal) => (prepOf(meal) ? usual.lunch : usual[meal as 'breakfast' | 'dinner'])
 
 export const slotServings = (plan: WeekPlan, slot: PlannedMeal) => slot.servings ?? plan.people
 
-export const DEFAULT_PREP_PEOPLE = 2
-
-/** Days (Monday = 0) whose lunch comes from a prep, in the setup or in a plan. */
-export function prepDays(days: (DaySettings | DayPlan)[], key: PrepKey): number[] {
-  const isPrep = (d: DaySettings | DayPlan) =>
-    d.enabled && (Array.isArray(d.meals) ? (d as DaySettings).prep === key : (d as DayPlan).meals.lunch?.prep === key)
-  return days.map((d, i) => (isPrep(d) ? i : -1)).filter((i) => i >= 0)
+/** Days (Monday = 0) a prep covers. */
+export function prepDays(days: DayPlan[], key: PrepKey): number[] {
+  return days.flatMap((d, i) => (d.enabled && d.meals[prepSlot(key)] ? [i] : []))
 }
 
 export interface PrepAdvice {
@@ -106,14 +89,10 @@ export function prepCandidates(recipes: Recipe[], profiles: string[]): Recipe[] 
   return candidatesFor(recipes, 'lunch', profiles).filter((r) => r.storage.fridgeDays >= 1)
 }
 
-/** Every profile on any of the prep's days must match. */
-function prepProfiles(days: { profiles: string[] }[], dayIdx: number[]): string[] {
-  return [...new Set(dayIdx.flatMap((i) => days[i].profiles))]
-}
-
-function pickPrep(recipes: Recipe[], days: { profiles: string[] }[], dayIdx: number[], usage: Map<string, number>, rng: Rng, exclude: string | null, prefs?: Prefs) {
-  const pool = prepCandidates(recipes, prepProfiles(days, dayIdx))
-  const holds = pool.filter((r) => prepAdvice(r, dayIdx).status !== 'bad' && !prefs?.disliked?.includes(r.id))
+/** Picks a lunch to prep, one that keeps for all its days when there is any. */
+export function pickPrep(recipes: Recipe[], days: number[], kinds: string[], usage: Map<string, number>, rng: Rng, exclude?: string | null, prefs?: Prefs) {
+  const pool = prepCandidates(recipes, kinds)
+  const holds = pool.filter((r) => prepAdvice(r, days).status !== 'bad' && !prefs?.disliked?.includes(r.id))
   return pickFrom(holds.length ? holds : pool, usage, rng, exclude, prefs)
 }
 
@@ -122,135 +101,157 @@ export function usageOf(plan: WeekPlan): Map<string, number> {
   const add = (id: string | null | undefined) => id && usage.set(id, (usage.get(id) ?? 0) + 1)
   for (const day of plan.days) {
     if (!day.enabled) continue
-    for (const m of Object.values(day.meals)) if (!m?.prep) add(m?.recipeId)
+    for (const m of WEEK_MEALS) if (!prepOf(m)) add(day.meals[m]?.recipeId)
   }
-  for (const key of PREP_KEYS) if (prepDays(plan.days, key).length) add(plan.prep?.[key]?.recipeId)
+  for (const key of PREP_KEYS) add(plan.prep?.[key]?.recipeId)
   return usage
 }
 
-/**
- * Builds a new week. Meals and preps locked in `previous` stay put when their
- * day and meal are still being planned; everything else is picked fresh.
- */
-export function generatePlan(
-  recipes: Recipe[],
-  settings: PlanSettings,
-  rng: Rng = Math.random,
-  previous?: WeekPlan | null,
-  prefs?: Prefs,
-): WeekPlan {
-  const usage = new Map<string, number>()
-  const count = (id: string | null) => id && usage.set(id, (usage.get(id) ?? 0) + 1)
-  const planned = (d: DaySettings, meal: PlannableMeal) => d.enabled && d.meals.includes(meal) && !(meal === 'lunch' && d.prep)
-  const kept = (di: number, meal: PlannableMeal) => {
-    const slot = previous?.days[di]?.meals[meal]
-    return planned(settings.days[di], meal) && slot?.locked && !slot.prep && slot.recipeId ? slot : null
+/** A week with nothing planned. */
+export function emptyPlan(usual: UsualServings): WeekPlan {
+  return {
+    createdAt: new Date().toISOString(),
+    people: usual.dinner,
+    days: Array.from({ length: 7 }, () => ({ enabled: false, profiles: [], meals: {} })),
   }
-  settings.days.forEach((_, di) => {
-    for (const meal of PLANNABLE_MEALS) count(kept(di, meal)?.recipeId ?? null)
-  })
-
-  const prep: NonNullable<WeekPlan['prep']> = {}
-  for (const key of PREP_KEYS) {
-    const dayIdx = prepDays(settings.days, key)
-    if (!dayIdx.length) continue
-    const prev = previous?.prep?.[key]
-    if (prev?.locked && prev.recipeId) prep[key] = { ...prev }
-    else prep[key] = { recipeId: pickPrep(recipes, settings.days, dayIdx, usage, rng, null, prefs) }
-    count(prep[key].recipeId)
-  }
-  const prepPeople = settings.prepPeople ?? DEFAULT_PREP_PEOPLE
-
-  const days = settings.days.map((d: DaySettings, di) => {
-    const meals: DayPlan['meals'] = {}
-    if (d.enabled) {
-      for (const meal of PLANNABLE_MEALS) {
-        if (meal === 'lunch' && d.prep) {
-          meals.lunch = { recipeId: prep[d.prep]?.recipeId ?? null, prep: d.prep, servings: prepPeople }
-          continue
-        }
-        if (!planned(d, meal)) continue
-        const servings = servingsFor(settings, di, meal)
-        const k = kept(di, meal)
-        if (k) {
-          meals[meal] = { ...k, servings }
-          continue
-        }
-        const recipeId = pickRecipe(recipes, meal, d.profiles, usage, rng, null, prefs)
-        count(recipeId)
-        meals[meal] = { recipeId, servings }
-      }
-    }
-    return { enabled: d.enabled, profiles: [...d.profiles], meals }
-  })
-  return { createdAt: new Date().toISOString(), people: settings.people, days, ...(Object.keys(prep).length ? { prep } : {}) }
 }
 
-/** Swap one slot for a different random recipe that fits the same day. */
-export function rerollSlot(
-  recipes: Recipe[],
-  plan: WeekPlan,
-  dayIndex: number,
-  meal: PlannableMeal,
-  rng: Rng = Math.random,
-  prefs?: Prefs,
-): WeekPlan {
-  const day = plan.days[dayIndex]
-  if (day.meals[meal]?.prep) return rerollPrep(recipes, plan, day.meals[meal]!.prep!, rng, prefs)
-  const current = day.meals[meal]?.recipeId ?? null
-  const usage = usageOf(plan)
-  if (current) usage.set(current, (usage.get(current) ?? 1) - 1)
-  const recipeId = pickRecipe(recipes, meal, day.profiles, usage, rng, current, prefs)
-  return setSlot(plan, dayIndex, meal, recipeId)
-}
-
-export function setSlot(plan: WeekPlan, dayIndex: number, meal: PlannableMeal, recipeId: string | null): WeekPlan {
-  const slot = plan.days[dayIndex].meals[meal]
-  if (slot?.prep) return setPrep(plan, slot.prep, recipeId)
-  return updateSlot(plan, dayIndex, meal, { ...slot, recipeId, locked: false })
-}
-
-export function toggleSlotLock(plan: WeekPlan, dayIndex: number, meal: PlannableMeal): WeekPlan {
-  const slot = plan.days[dayIndex].meals[meal]
-  if (!slot) return plan
-  if (slot.prep) return togglePrepLock(plan, slot.prep)
-  return updateSlot(plan, dayIndex, meal, { ...slot, locked: !slot.locked })
-}
-
-function updateSlot(plan: WeekPlan, dayIndex: number, meal: PlannableMeal, slot: PlannedMeal): WeekPlan {
+/** Changes one slot; undefined takes it off the day. */
+function updateSlot(plan: WeekPlan, dayIndex: number, meal: WeekMeal, slot: PlannedMeal | undefined): WeekPlan {
   return {
     ...plan,
-    days: plan.days.map((d, i) => (i === dayIndex ? { ...d, meals: { ...d.meals, [meal]: slot } } : d)),
+    days: plan.days.map((d, i) => {
+      if (i !== dayIndex) return d
+      const meals = { ...(d.enabled ? d.meals : {}), [meal]: slot }
+      if (!slot) delete meals[meal]
+      return { ...d, enabled: Object.keys(meals).length > 0, meals }
+    }),
   }
 }
+
+/** Only written when there are any, to keep saved weeks small. */
+const withKinds = (kinds?: string[]) => (kinds?.length ? { kinds } : {})
 
 /** Puts a recipe on a prep and on every lunch it covers. */
-export function setPrep(plan: WeekPlan, key: PrepKey, recipeId: string | null, locked = false): WeekPlan {
+export function setPrep(plan: WeekPlan, key: PrepKey, recipeId: string | null, kinds?: string[]): WeekPlan {
+  const slot = prepSlot(key)
   return {
     ...plan,
-    prep: { ...plan.prep, [key]: { recipeId, locked } },
-    days: plan.days.map((d) =>
-      d.meals.lunch?.prep === key ? { ...d, meals: { ...d.meals, lunch: { ...d.meals.lunch, recipeId } } } : d,
-    ),
+    prep: { ...plan.prep, [key]: { recipeId, ...withKinds(kinds) } },
+    days: plan.days.map((d) => (d.meals[slot] ? { ...d, meals: { ...d.meals, [slot]: { ...d.meals[slot], recipeId } } } : d)),
   }
 }
 
-export function togglePrepLock(plan: WeekPlan, key: PrepKey): WeekPlan {
-  const batch = plan.prep?.[key]
-  if (!batch) return plan
-  return { ...plan, prep: { ...plan.prep, [key]: { ...batch, locked: !batch.locked } } }
+/**
+ * Puts a recipe on a day's meal, adding the meal or replacing what's there (its
+ * servings stay). On a lunch prep it becomes the whole prep's recipe.
+ */
+export function placeMeal(plan: WeekPlan, dayIndex: number, meal: WeekMeal, recipeId: string, servings: number, kinds?: string[]): WeekPlan {
+  const day = plan.days[dayIndex]
+  const old = day.enabled ? day.meals[meal] : undefined
+  const key = prepOf(meal)
+  const placed = { recipeId, servings: old?.recipeId ? slotServings(plan, old) : servings, ...(key ? {} : withKinds(kinds)) }
+  const next = updateSlot(plan, dayIndex, meal, placed)
+  return key ? setPrep(next, key, recipeId, kinds) : next
 }
 
-export function rerollPrep(recipes: Recipe[], plan: WeekPlan, key: PrepKey, rng: Rng = Math.random, prefs?: Prefs): WeekPlan {
-  const current = plan.prep?.[key]?.recipeId ?? null
+/** Puts the person's own words on a meal instead of a recipe. Nothing goes on the shopping list for it. */
+export function placeText(plan: WeekPlan, dayIndex: number, meal: 'breakfast' | 'lunch' | 'dinner', text: string): WeekPlan {
+  return updateSlot(plan, dayIndex, meal, { recipeId: null, text })
+}
+
+/** Takes a meal off a day. A prep that loses its last day goes too. */
+export function removeMeal(plan: WeekPlan, dayIndex: number, meal: WeekMeal): WeekPlan {
+  const next = updateSlot(plan, dayIndex, meal, undefined)
+  const key = prepOf(meal)
+  return key && !prepDays(next.days, key).length ? clearPrep(next, key) : next
+}
+
+export function setServings(plan: WeekPlan, dayIndex: number, meal: WeekMeal, servings: number): WeekPlan {
+  const slot = plan.days[dayIndex].meals[meal]
+  return slot ? updateSlot(plan, dayIndex, meal, { ...slot, servings }) : plan
+}
+
+/** Puts a prep on a day or takes it off. The prep keeps its recipe without any days, so days can be changed freely. */
+export function togglePrepDay(plan: WeekPlan, key: PrepKey, dayIndex: number, servings: number): WeekPlan {
+  const slot = prepSlot(key)
+  const on = prepDays(plan.days, key).includes(dayIndex)
+  return updateSlot(plan, dayIndex, slot, on ? undefined : { recipeId: plan.prep?.[key]?.recipeId ?? null, servings })
+}
+
+/** Takes a prep off the week altogether. */
+export function clearPrep(plan: WeekPlan, key: PrepKey): WeekPlan {
+  const off = prepDays(plan.days, key).reduce((p, di) => updateSlot(p, di, prepSlot(key), undefined), plan)
+  const prep = { ...off.prep }
+  delete prep[key]
+  return { ...off, prep }
+}
+
+/** Swaps a meal for a different random recipe of the same kind. */
+export function rerollSlot(recipes: Recipe[], plan: WeekPlan, dayIndex: number, meal: WeekMeal, rng: Rng = Math.random, prefs?: Prefs): WeekPlan {
+  const slot = plan.days[dayIndex].meals[meal]
+  if (!slot || prepOf(meal)) return plan
   const usage = usageOf(plan)
-  if (current) usage.set(current, (usage.get(current) ?? 1) - 1)
-  return setPrep(plan, key, pickPrep(recipes, plan.days, prepDays(plan.days, key), usage, rng, current, prefs))
+  if (slot.recipeId) usage.set(slot.recipeId, (usage.get(slot.recipeId) ?? 1) - 1)
+  const recipeId = pickRecipe(recipes, meal, slot.kinds ?? [], usage, rng, slot.recipeId, prefs)
+  return recipeId ? updateSlot(plan, dayIndex, meal, { ...slot, recipeId }) : plan
 }
 
-/** Total servings a prep makes: its people times its days. */
+export interface Spot {
+  day: number
+  meal: 'breakfast' | 'dinner'
+}
+
+/** The chosen meals and days that have nothing planned. */
+export function emptySpots(plan: WeekPlan, meals: Spot['meal'][], days: number[]): Spot[] {
+  return days.flatMap((day) => meals.filter((m) => !plan.days[day].enabled || !plan.days[day].meals[m]).map((meal) => ({ day, meal })))
+}
+
+/** Fills empty spots with random recipes of the chosen kinds. Nothing already planned changes. */
+export function fillSpots(recipes: Recipe[], plan: WeekPlan, spots: Spot[], kinds: string[], usual: UsualServings, rng: Rng = Math.random, prefs?: Prefs): WeekPlan {
+  let next = plan
+  for (const { day, meal } of spots) {
+    const id = pickRecipe(recipes, meal, kinds, usageOf(next), rng, null, prefs)
+    if (id) next = placeMeal(next, day, meal, id, usual[meal], kinds)
+  }
+  return next
+}
+
+/**
+ * A new week with the same days, meals, servings and kinds of food, and recipes
+ * that weren't in the old one as long as there are enough. Typed meals belong to
+ * the old week, so their spots start empty. Fresh lunches and snacks from older
+ * versions aren't carried over.
+ */
+export function newRecipes(recipes: Recipe[], plan: WeekPlan, rng: Rng = Math.random, prefs?: Prefs): WeekPlan {
+  const usage = usageOf(plan)
+  const count = (id: string | null) => id && usage.set(id, (usage.get(id) ?? 0) + 1)
+  const prep: NonNullable<WeekPlan['prep']> = {}
+  for (const key of PREP_KEYS) {
+    const old = plan.prep?.[key]
+    const covered = prepDays(plan.days, key)
+    if (!old || !covered.length) continue
+    prep[key] = { ...old, recipeId: pickPrep(recipes, covered, old.kinds ?? [], usage, rng, old.recipeId, prefs) ?? old.recipeId }
+    count(prep[key].recipeId)
+  }
+  const days = plan.days.map((d) => {
+    const meals: DayPlan['meals'] = {}
+    for (const m of ['breakfast', 'prepA', 'prepB', 'dinner'] as const) {
+      const slot = d.enabled ? d.meals[m] : undefined
+      if (!slot || slot.text) continue
+      const key = prepOf(m)
+      const recipeId = key ? (prep[key]?.recipeId ?? null) : (pickRecipe(recipes, m, slot.kinds ?? [], usage, rng, slot.recipeId, prefs) ?? slot.recipeId)
+      if (!key) count(recipeId)
+      meals[m] = { ...slot, recipeId }
+    }
+    return { enabled: Object.keys(meals).length > 0, profiles: [], meals }
+  })
+  return { createdAt: new Date().toISOString(), people: plan.people, days, prep }
+}
+
+/** Total servings a prep makes: each of its days' servings added up. */
 export function prepServings(plan: WeekPlan, key: PrepKey): number {
-  return plan.days.reduce((sum, d) => (d.enabled && d.meals.lunch?.prep === key ? sum + slotServings(plan, d.meals.lunch) : sum), 0)
+  return prepDays(plan.days, key).reduce((sum, di) => sum + slotServings(plan, plan.days[di].meals[prepSlot(key)]!), 0)
 }
 
 export interface Cook {
@@ -261,7 +262,7 @@ export interface Cook {
   servings: number
   /** How many separate times it's cooked this week (a prep is cooked once). */
   times: number
-  servedAt: { day: number; meal: PlannableMeal }[]
+  servedAt: { day: number; meal: WeekMeal }[]
   prep?: PrepKey
 }
 
@@ -273,14 +274,15 @@ export function plannedRecipes(plan: WeekPlan, getRecipe: (id: string) => Recipe
   const out = new Map<string, Cook>()
   plan.days.forEach((day, di) => {
     if (!day.enabled) return
-    for (const meal of PLANNABLE_MEALS) {
+    for (const meal of WEEK_MEALS) {
       const slot = day.meals[meal]
+      const prep = prepOf(meal)
       const recipe = slot?.recipeId ? getRecipe(slot.recipeId) : undefined
       if (!slot || !recipe) continue
-      const servings = slot.prep ? prepServings(plan, slot.prep) : slotServings(plan, slot)
-      const key = slot.prep ? `prep:${slot.prep}` : `${recipe.id}:${servings}`
-      const entry = out.get(key) ?? { recipe, servings, batches: batchesFor(recipe, servings), times: 0, servedAt: [], prep: slot.prep }
-      if (!slot.prep || entry.times === 0) entry.times++
+      const servings = prep ? prepServings(plan, prep) : slotServings(plan, slot)
+      const key = prep ? `prep:${prep}` : `${recipe.id}:${servings}`
+      const entry = out.get(key) ?? { recipe, servings, batches: batchesFor(recipe, servings), times: 0, servedAt: [], prep }
+      if (!prep || entry.times === 0) entry.times++
       entry.servedAt.push({ day: di, meal })
       out.set(key, entry)
     }
@@ -297,24 +299,23 @@ export function batchesFor(recipe: Recipe, people: number): number {
   return Math.max(0.5, Math.ceil(exact * 2 - 1e-9) / 2)
 }
 
+/** A day's meals that move with it when it's dragged: all but the prepped lunches, which stay on their weekdays. */
+const splitMeals = (meals: DayPlan['meals']) => {
+  const pick = (prepped: boolean) => Object.fromEntries(WEEK_MEALS.filter((m) => meals[m] && !!prepOf(m) === prepped).map((m) => [m, meals[m]])) as DayPlan['meals']
+  return { moves: pick(false), stays: pick(true) }
+}
+
 /**
- * Drops one day onto another: the two trade their meals and food profiles,
- * planned or not. Prepped lunches stay on the weekdays chosen in the setup.
+ * Drops one day onto another: the two trade their meals, planned or
+ * not. Prepped lunches stay on the weekdays chosen for them.
  */
 export function moveDay(plan: WeekPlan, from: number, to: number): WeekPlan {
   if (from === to) return plan
-  const movable = (d: DayPlan) => {
-    const meals = Object.fromEntries(Object.entries(d.meals).filter(([, slot]) => d.enabled && !slot?.prep)) as DayPlan['meals']
-    return { profiles: d.profiles, meals, planned: Object.keys(meals).length > 0 }
-  }
   const take = (target: DayPlan, src: DayPlan): DayPlan => {
-    const c = movable(src)
-    const prep = target.enabled && target.meals.lunch?.prep ? target.meals.lunch : undefined
-    return {
-      enabled: c.planned || !!prep,
-      profiles: c.planned ? c.profiles : target.profiles,
-      meals: { ...c.meals, ...(prep ? { lunch: prep } : {}) },
-    }
+    const { moves } = splitMeals(src.enabled ? src.meals : {})
+    const { stays } = splitMeals(target.enabled ? target.meals : {})
+    const meals = { ...moves, ...stays }
+    return { enabled: Object.keys(meals).length > 0, profiles: [], meals }
   }
   const days = [...plan.days]
   days[to] = take(plan.days[to], plan.days[from])
@@ -322,42 +323,46 @@ export function moveDay(plan: WeekPlan, from: number, to: number): WeekPlan {
   return { ...plan, days }
 }
 
-/** A week with nothing planned yet, for placing recipes by hand before generating. */
-export function emptyPlan(settings: PlanSettings): WeekPlan {
+/** What versions with a week setup saved about servings. */
+export interface OldSettings {
+  people?: number
+  prepPeople?: number
+  servings?: { breakfast?: number; prepA?: number; dinner?: number }
+}
+
+/** The usual servings to start from: what the old week setup had, if there was one. */
+export function usualFrom(old: OldSettings | null): UsualServings {
+  const people = old?.people ?? 4
   return {
-    createdAt: new Date().toISOString(),
-    people: settings.people,
-    days: settings.days.map((d) => ({ enabled: false, profiles: [...d.profiles], meals: {} })),
+    breakfast: old?.servings?.breakfast ?? people,
+    lunch: old?.servings?.prepA ?? old?.prepPeople ?? 2,
+    dinner: old?.servings?.dinner ?? people,
   }
 }
 
 /**
- * Puts a recipe on a day's meal and locks it (from the recipe list). A prepped
- * lunch takes it for the whole prep. The setup gains that day and meal if it
- * didn't have them, so generating a new week keeps it.
+ * Reads a saved week, older kinds included: a lunch that came from a prep moves
+ * to that prep's own slot, meals nothing matched become empty, and locks go.
  */
-export function placeRecipe(
-  plan: WeekPlan | null,
-  settings: PlanSettings,
-  dayIndex: number,
-  meal: PlannableMeal,
-  recipeId: string,
-): { plan: WeekPlan; settings: PlanSettings } {
-  const base = plan ?? emptyPlan(settings)
-  const sd = settings.days[dayIndex]
-  const daySettings: DaySettings = !sd.enabled
-    ? { ...sd, enabled: true, meals: [meal], prep: null }
-    : sd.meals.includes(meal) || (meal === 'lunch' && sd.prep)
-      ? sd
-      : { ...sd, meals: PLANNABLE_MEALS.filter((m) => m === meal || sd.meals.includes(m)) }
-  const nextSettings = daySettings === sd ? settings : { ...settings, days: settings.days.map((d, i) => (i === dayIndex ? daySettings : d)) }
-
-  const day = base.days[dayIndex]
-  const slot = day.enabled ? day.meals[meal] : undefined
-  if (slot?.prep) return { plan: setPrep(base, slot.prep, recipeId, true), settings: nextSettings }
-  const placed: PlannedMeal = { recipeId, locked: true, servings: slot?.servings ?? servingsFor(nextSettings, dayIndex, meal) }
-  const nextDay: DayPlan = day.enabled
-    ? { ...day, meals: { ...day.meals, [meal]: placed } }
-    : { enabled: true, profiles: [...daySettings.profiles], meals: { [meal]: placed } }
-  return { plan: { ...base, days: base.days.map((d, i) => (i === dayIndex ? nextDay : d)) }, settings: nextSettings }
+export function readPlan(saved: WeekPlan | null): WeekPlan | null {
+  type OldSlot = PlannedMeal & { prep?: PrepKey; locked?: boolean }
+  type OldPlan = WeekPlan & { locked?: boolean }
+  const slots = (d: DayPlan) => Object.entries(d.meals) as [WeekMeal, OldSlot][]
+  const isOld = (x: OldSlot | undefined) => !!x && ((!x.recipeId && !x.text) || 'locked' in x || !!x.prep)
+  if (!saved) return null
+  const old = 'locked' in saved || saved.days.some((d) => slots(d).some(([, x]) => isOld(x))) || PREP_KEYS.some((k) => isOld(saved.prep?.[k]))
+  if (!old) return saved
+  const { locked: _, prep: oldPrep, ...rest } = saved as OldPlan
+  const days = saved.days.map((d) => {
+    const meals: DayPlan['meals'] = {}
+    if (d.enabled)
+      for (const [m, { prep, locked: _, ...slot }] of slots(d)) if (slot.recipeId || slot.text) meals[prep ? prepSlot(prep) : m] = slot
+    return { ...d, enabled: Object.keys(meals).length > 0, meals }
+  })
+  const prep: NonNullable<WeekPlan['prep']> = {}
+  for (const k of PREP_KEYS) {
+    const batch = oldPrep?.[k]
+    if (batch?.recipeId) prep[k] = { recipeId: batch.recipeId, ...withKinds(batch.kinds) }
+  }
+  return { ...rest, days, prep }
 }

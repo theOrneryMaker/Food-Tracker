@@ -68,7 +68,7 @@ export async function printPage(name: string): Promise<void> {
 export function setupBackButton() {
   if (!isNativeApp) return
   void App.addListener('backButton', () => {
-    if (document.querySelector('.sheet')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    if (document.querySelector('.sheet, .bottom-sheet')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     else void App.minimizeApp()
   })
 }

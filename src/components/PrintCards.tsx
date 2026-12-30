@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { WeekPlan } from '../types'
-import { DAY_NAMES, prepName } from '../types'
+import { DAY_NAMES, mealTypeOf, prepName } from '../types'
 import { getRecipe } from '../lib/recipes'
 import { plannedRecipes } from '../lib/planner'
 import { cardKey } from './PrintSheets'
@@ -48,7 +48,7 @@ export function PrintCards({ plan, printed, onPrint }: { plan: WeekPlan; printed
                     {c.recipe.name}
                   </strong>
                   <span className="muted">
-                    {c.servedAt.map((s) => `${DAY_NAMES[s.day].slice(0, 3)} ${cap(s.meal)}`).join(' · ')}
+                    {c.servedAt.map((s) => `${DAY_NAMES[s.day].slice(0, 3)} ${cap(mealTypeOf(s.meal))}`).join(' · ')}
                     {printed.includes(c.recipe.id) && <span className="printed-tag"> · Printed before</span>}
                   </span>
                 </span>
