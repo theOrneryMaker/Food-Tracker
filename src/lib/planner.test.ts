@@ -16,6 +16,12 @@ import {
   usageOf,
   moveDay,
   placeRecipe,
+  applyToEveryDay,
+  dinnerDays,
+  everyDayTemplate,
+  prepDays,
+  toggleDinnerDay,
+  togglePrepDay,
 } from './planner'
 import { plannedBatches } from './grocery'
 import type { PlanSettings } from '../types'
@@ -307,5 +313,47 @@ describe('placeRecipe', () => {
     expect(r.plan.prep?.A).toEqual({ recipeId: lunch, locked: true })
     expect([0, 1, 2].map((i) => r.plan.days[i].meals.lunch?.recipeId)).toEqual([lunch, lunch, lunch])
     expect(r.settings).toBe(s)
+  })
+})
+
+describe('prepped lunch and dinner are separate choices', () => {
+  const off = () => {
+    const s = defaultSettings()
+    s.days[0].enabled = false
+    return s
+  }
+
+  it('a prep on a day that was off plans only lunch', () => {
+    const s = togglePrepDay(off(), 0, 'A')
+    expect(Object.keys(generatePlan(RECIPES, s, seeded(1)).days[0].meals)).toEqual(['lunch'])
+    expect(togglePrepDay(s, 0, 'A').days[0].enabled).toBe(false)
+  })
+
+  it('a prep on a day with dinner keeps dinner, and dinner can come off by itself', () => {
+    const both = togglePrepDay(defaultSettings(), 0, 'A')
+    expect(both.days[0].meals.sort()).toEqual(['dinner', 'lunch'])
+    const lunchOnly = toggleDinnerDay(both, 0)
+    expect(prepDays(lunchOnly.days, 'A')).toEqual([0])
+    expect(dinnerDays(lunchOnly.days)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(dinnerDays(toggleDinnerDay(lunchOnly, 0).days)).toContain(0)
+    expect(dinnerDays(togglePrepDay(both, 0, 'A').days)).toContain(0)
+  })
+
+  it('an Every day change to the food profile leaves each day its own meals', () => {
+    const s = toggleDinnerDay(togglePrepDay(defaultSettings(), 0, 'A'), 0)
+    const t = everyDayTemplate(s)
+    expect(t.meals).toEqual(['dinner'])
+    const next = applyToEveryDay(s, t, { ...t, profiles: ['vegetarian'] })
+    expect(next.days.map((d) => d.meals)).toEqual(s.days.map((d) => d.meals))
+    expect(next.days.every((d) => d.profiles[0] === 'vegetarian')).toBe(true)
+  })
+
+  it('an Every day meal change reaches every planned day but keeps prepped lunches', () => {
+    const s = togglePrepDay(defaultSettings(), 0, 'A')
+    const t = everyDayTemplate(s)
+    const none = applyToEveryDay(s, t, { ...t, meals: [] })
+    expect(none.days.map((d) => d.meals)).toEqual([['lunch'], [], [], [], [], [], []])
+    const t2 = everyDayTemplate(none)
+    expect(dinnerDays(applyToEveryDay(none, t2, { ...t2, meals: ['dinner'] }).days)).toHaveLength(7)
   })
 })

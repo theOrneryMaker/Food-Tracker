@@ -80,6 +80,71 @@ export function prepDays(days: (DaySettings | DayPlan)[], key: PrepKey): number[
   return days.map((d, i) => (isPrep(d) ? i : -1)).filter((i) => i >= 0)
 }
 
+/** Drops a meal from a day; a day left with nothing to plan is switched off. */
+function withoutMeal(d: DaySettings, meal: PlannableMeal): DaySettings {
+  const meals = d.meals.filter((m) => m !== meal)
+  const next = { ...d, meals, prep: meal === 'lunch' ? null : d.prep }
+  return { ...next, enabled: d.enabled && (meals.length > 0 || !!next.prep) }
+}
+
+const editDay = (settings: PlanSettings, di: number, edit: (d: DaySettings) => DaySettings): PlanSettings => ({
+  ...settings,
+  days: settings.days.map((d, i) => (i === di ? edit(d) : d)),
+})
+
+/**
+ * Puts a day's lunch on a prep, or takes it off. Only lunch changes: a day that
+ * wasn't planned becomes a lunch-only day, without its old dinner coming back.
+ */
+export function togglePrepDay(settings: PlanSettings, di: number, key: PrepKey): PlanSettings {
+  return editDay(settings, di, (d) => {
+    if (!d.enabled) return { ...d, enabled: true, prep: key, meals: ['lunch'] }
+    if (d.prep === key) return withoutMeal(d, 'lunch')
+    return { ...d, prep: key, meals: d.meals.includes('lunch') ? d.meals : [...d.meals, 'lunch'] }
+  })
+}
+
+/** Days (Monday = 0) with a dinner in the setup. */
+export const dinnerDays = (days: DaySettings[]): number[] =>
+  days.map((d, i) => (d.enabled && d.meals.includes('dinner') ? i : -1)).filter((i) => i >= 0)
+
+/** Adds or removes a day's dinner, leaving its other meals and prep alone. */
+export function toggleDinnerDay(settings: PlanSettings, di: number): PlanSettings {
+  return editDay(settings, di, (d) => {
+    if (!d.enabled) return { ...d, enabled: true, prep: null, meals: ['dinner'] }
+    if (d.meals.includes('dinner')) return withoutMeal(d, 'dinner')
+    return { ...d, meals: [...d.meals, 'dinner'] }
+  })
+}
+
+/** What "Every day" shows: a meal is on when any planned day has it (prepped lunches aside). */
+export function everyDayTemplate(settings: PlanSettings): DaySettings {
+  const planned = settings.days.filter((d) => d.enabled)
+  const meals = PLANNABLE_MEALS.filter((m) => planned.some((d) => d.meals.includes(m) && !(m === 'lunch' && d.prep)))
+  return { ...(planned[0] ?? settings.days[0]), meals, prep: null }
+}
+
+/**
+ * Copies an "Every day" edit to all planned days. Only what was changed is
+ * copied, so days with different meals keep them. Prepped lunches stay.
+ */
+export function applyToEveryDay(settings: PlanSettings, before: DaySettings, after: DaySettings): PlanSettings {
+  const added = after.meals.filter((m) => !before.meals.includes(m))
+  const removed = before.meals.filter((m) => !after.meals.includes(m))
+  return {
+    ...settings,
+    days: settings.days.map((d) => {
+      if (!d.enabled) return d
+      return {
+        ...d,
+        meals: PLANNABLE_MEALS.filter((m) => added.includes(m) || (d.meals.includes(m) && (!removed.includes(m) || (m === 'lunch' && !!d.prep)))),
+        profiles: after.profiles === before.profiles ? d.profiles : after.profiles,
+        servings: after.servings === before.servings ? d.servings : after.servings,
+      }
+    }),
+  }
+}
+
 export interface PrepAdvice {
   /** ok: keeps in the fridge for every day; freeze: freeze some portions; bad: won't hold up. */
   status: 'ok' | 'freeze' | 'bad'

@@ -1,9 +1,19 @@
 import { Icon } from './Icon'
 import { useState } from 'react'
-import type { DaySettings, PlanSettings, PlannableMeal, PrepKey } from '../types'
+import type { DaySettings, PlanSettings, PlannableMeal } from '../types'
 import { DAY_NAMES, PLANNABLE_MEALS, PREP_KEYS, prepName } from '../types'
 import { PROFILES, RECIPES, profileLabel } from '../lib/recipes'
-import { DEFAULT_PREP_PEOPLE, candidatesFor, prepCandidates, prepDays } from '../lib/planner'
+import {
+  DEFAULT_PREP_PEOPLE,
+  applyToEveryDay,
+  candidatesFor,
+  dinnerDays,
+  everyDayTemplate,
+  prepCandidates,
+  prepDays,
+  toggleDinnerDay,
+  togglePrepDay,
+} from '../lib/planner'
 import { ChipGroup, toggle } from './Chips'
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
@@ -97,20 +107,23 @@ function DayEditor({ day, people, onChange }: { day: DaySettings; people: number
   )
 }
 
+/** Which days get a dinner, chosen apart from the prepped lunches. */
+function DinnerDays({ settings, onChange }: { settings: PlanSettings; onChange: (s: PlanSettings) => void }) {
+  return (
+    <div className="card">
+      <h2 className="with-icon">
+        <Icon name="plan" />
+        Dinner days
+      </h2>
+      <p className="muted small">Pick the days you want a dinner. This doesn’t change prepped lunches.</p>
+      <ChipGroup label="Dinner days" options={DAY_OPTIONS} selected={dinnerDays(settings.days).map(String)} onToggle={(id) => onChange(toggleDinnerDay(settings, Number(id)))} />
+    </div>
+  )
+}
+
 /** Bulk lunches: who eats them and which days each prep covers. */
 function PrepEditor({ settings, onChange }: { settings: PlanSettings; onChange: (s: PlanSettings) => void }) {
   const people = settings.prepPeople ?? DEFAULT_PREP_PEOPLE
-  const setDay = (key: PrepKey, di: number) => {
-    const on = settings.days[di].prep === key && settings.days[di].enabled
-    onChange({
-      ...settings,
-      days: settings.days.map((d, i) => {
-        if (i !== di) return d
-        if (on) return { ...d, prep: null, meals: d.meals.filter((m) => m !== 'lunch') }
-        return { ...d, enabled: true, prep: key, meals: d.meals.includes('lunch') ? d.meals : [...d.meals, 'lunch'] }
-      }),
-    })
-  }
   const anyPrep = PREP_KEYS.some((k) => prepDays(settings.days, k).length > 0)
   return (
     <div className="card prep-setup">
@@ -118,7 +131,7 @@ function PrepEditor({ settings, onChange }: { settings: PlanSettings; onChange: 
         <Icon name="takeout" />
         Lunch prep
       </h2>
-      <p className="muted small">Cook lunch once and pack it for several days. Pick the days each prep covers.</p>
+      <p className="muted small">Cook lunch once and pack it for several days. Pick the days each prep covers. This doesn’t change dinners.</p>
       <div className="row-between">
         <label>People eating prepped lunch</label>
         <Stepper label="People eating prepped lunch" value={people} onChange={(n) => onChange({ ...settings, prepPeople: n })} />
@@ -132,7 +145,7 @@ function PrepEditor({ settings, onChange }: { settings: PlanSettings; onChange: 
             <span className="field-label">
               {prepName(key)} days{days.length > 0 && ` · ${people * days.length} servings`}
             </span>
-            <ChipGroup label={`${prepName(key)} days`} options={DAY_OPTIONS} selected={days.map(String)} onToggle={(id) => setDay(key, Number(id))} />
+            <ChipGroup label={`${prepName(key)} days`} options={DAY_OPTIONS} selected={days.map(String)} onToggle={(id) => onChange(togglePrepDay(settings, Number(id), key))} />
             {n === 0 && <p className="warn">No lunch recipes match the food profiles on these days.</p>}
           </div>
         )
@@ -154,8 +167,7 @@ export function PlanSetup({
   const [open, setOpen] = useState<number | 'all' | null>(null)
   const setDay = (i: number, d: DaySettings) =>
     onChange({ ...settings, days: settings.days.map((x, j) => (j === i ? d : x)) })
-  // "Every day" edits start from the first planned day's choices and copy to all planned days.
-  const template = settings.days.find((d) => d.enabled) ?? settings.days[0]
+  const template = everyDayTemplate(settings)
   const anything = settings.days.some((d) => d.enabled && (d.meals.length > 0 || d.prep))
 
   return (
@@ -179,16 +191,9 @@ export function PlanSetup({
         </button>
         {open === 'all' && (
           <DayEditor
-            day={{ ...template, prep: null }}
+            day={template}
             people={settings.people}
-            onChange={(d) =>
-              onChange({
-                ...settings,
-                days: settings.days.map((x) =>
-                  x.enabled ? { ...x, meals: x.prep && !d.meals.includes('lunch') ? [...d.meals, 'lunch'] : d.meals, profiles: d.profiles, servings: d.servings } : x,
-                ),
-              })
-            }
+            onChange={(d) => onChange(applyToEveryDay(settings, template, d))}
           />
         )}
       </div>
@@ -201,7 +206,7 @@ export function PlanSetup({
               <span className="muted">{summary(day, settings.people)}</span>
             </button>
             <label className="switch">
-              <input type="checkbox" checked={day.enabled} onChange={(e) => setDay(i, { ...day, enabled: e.target.checked })} />
+              <input type="checkbox" checked={day.enabled} onChange={(e) => setDay(i, { ...day, enabled: e.target.checked, meals: day.meals.length || day.prep ? day.meals : ['dinner'] })} />
               <span className="sr-only">Plan {DAY_NAMES[i]}</span>
             </label>
           </div>
@@ -209,6 +214,8 @@ export function PlanSetup({
           {open !== i && thinMeals(day).length > 0 && <p className="warn">{thinMeals(day).join('; ')}</p>}
         </div>
       ))}
+
+      <DinnerDays settings={settings} onChange={onChange} />
 
       <PrepEditor settings={settings} onChange={onChange} />
 
